@@ -910,5 +910,4 @@
 }
 @media(max-width:700px){
   .diet-section::after{height:82px;margin-top:14px}
-}  .diet-section::after{height:82px;margin-top:14px;background-size:100% 1px,92px auto}
-}
+}  
