@@ -1069,3 +1069,24 @@
 @media(max-width:520px){
   .profile-avatar{width:72px;height:72px;min-width:72px;min-height:72px}
 }
+
+
+/* Dark filled state for the selected dietary preference */
+.diet-preference-switch .veg.active{
+  background:#27663b;
+  border-color:#1e512f;
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(39,102,59,.18);
+}
+.diet-preference-switch .egg.active{
+  background:#9a6a08;
+  border-color:#805706;
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(154,106,8,.18);
+}
+.diet-preference-switch .nonveg.active{
+  background:#a33731;
+  border-color:#842a25;
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(163,55,49,.18);
+}
