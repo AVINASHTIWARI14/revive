@@ -307,7 +307,7 @@ function App({ user: externalUser }) {
       ].map(meal=>{
         const selected=weeklyDiet[selectedDietDay]?.[meal.key]||{};
         return <section className="meal-choice-section" key={meal.key}>
-          <div className="meal-choice-heading"><div><span className="meal-choice-icon"><img src={`/images/${meal.key}.png`} alt="" /></span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><span className="meal-choice-count">{selected.id?"1 selected":"Choose 1 option"}</span></div>
+          <div className="meal-choice-heading"><div><span className="meal-choice-icon">{meal.key === "snacks" ? meal.icon : <img src={`/images/${meal.key}.png`} alt="" />}</span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><span className="meal-choice-count">{selected.id?"1 selected":"Choose 1 option"}</span></div>
           {(() => {
             const mode = mealModes[meal.key] || "suggest";
             const allowed = mealOptions[meal.key].filter(option => dietPreference === "veg" ? (!option.diet || option.diet === "veg") : dietPreference === "egg" ? (!option.diet || option.diet === "veg" || option.diet === "egg") : true);
