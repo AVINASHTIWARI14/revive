@@ -84,6 +84,25 @@ function App({ user: externalUser }) {
     try { return JSON.parse(localStorage.getItem("revive-weekly-diet") || "{}"); }
     catch { return {}; }
   });
+  const selectedDayMeals = weeklyDiet[selectedDietDay] || {};
+  const mealKeys = ["breakfast","lunch","dinner","snacks"];
+  const dailyCalories = mealKeys.reduce((sum,key)=>sum+(Number(selectedDayMeals[key]?.calories)||0),0);
+  const dailyProtein = mealKeys.reduce((sum,key)=>sum+(Number(selectedDayMeals[key]?.protein)||0),0);
+  const mealsSelected = mealKeys.filter(key=>!!selectedDayMeals[key]?.id).length;
+  const profileWeight = Number(profile.weight);
+  const profileHeight = Number(profile.height);
+  const profileAge = Number(profile.age);
+  const validProfileForTargets = profileWeight>0 && profileHeight>0 && profileAge>0 && profileAge<=120 && ["Male","Female"].includes(profile.gender);
+  const bmrEstimate = validProfileForTargets
+    ? (10*profileWeight + 6.25*profileHeight - 5*profileAge + (profile.gender==="Male" ? 5 : -161))
+    : null;
+  const maintenanceCalories = bmrEstimate ? Math.round(bmrEstimate*1.2) : null;
+  const proteinTarget = profileWeight>0 ? Math.ceil(profileWeight*(profileAge>=65 ? 1 : 0.8)) : null;
+  const calorieStatus = maintenanceCalories && dailyCalories>0
+    ? (dailyCalories>=maintenanceCalories*0.95 && dailyCalories<=maintenanceCalories*1.05 ? "good" : "low")
+    : "unknown";
+  const calorieValueStatus = maintenanceCalories && dailyCalories>maintenanceCalories*1.05 ? "high" : calorieStatus;
+  const proteinStatus = proteinTarget && dailyProtein>0 ? (dailyProtein>=proteinTarget ? "good" : "low") : "unknown";
   const updateDietMeal = (meal, field, value) => {
     setWeeklyDiet(current => {
       const day = current[selectedDietDay] || {};
@@ -274,10 +293,11 @@ function App({ user: externalUser }) {
     <section className="daily-macros">
       <h4>Daily macros</h4>
       <div className="daily-diet-stats-inline">
-        <div className="daily-macro-item"><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong><span>Calories</span></div>
-        <div className="daily-macro-item"><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.protein)||0),0)} <small>g</small></strong><span>Protein</span></div>
-        <div className="daily-macro-item"><strong>{["breakfast","lunch","dinner","snacks"].filter(key=>!!weeklyDiet[selectedDietDay]?.[key]?.id).length} <small>/ 4</small></strong><span>Meals selected</span></div>
+        <div className={`daily-macro-item ${calorieValueStatus}`}><strong>{dailyCalories.toLocaleString("en-IN")} <small>kcal</small></strong><span>Calories</span>{maintenanceCalories ? <em>Target: ~{maintenanceCalories.toLocaleString("en-IN")} kcal</em> : <em>Add age, gender, height & weight in profile</em>}</div>
+        <div className={`daily-macro-item ${proteinStatus}`}><strong>{dailyProtein} <small>g</small></strong><span>Protein</span>{proteinTarget ? <em>Target: {proteinTarget} g</em> : <em>Add weight in profile</em>}</div>
+        <div className="daily-macro-item"><strong>{mealsSelected} <small>/ 4</small></strong><span>Meals selected</span></div>
       </div>
+      <p className="daily-macros-note">Targets are estimates: maintenance calories use the Mifflin–St Jeor equation with a sedentary activity assumption; protein uses 0.8 g/kg for adults and 1.0 g/kg from age 65. Medical conditions may require an individual target.</p>
     </section>
     <div className="daily-meal-stack">
       {[
