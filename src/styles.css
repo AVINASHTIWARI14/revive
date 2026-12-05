@@ -912,3 +912,24 @@
 @media(max-width:700px){
   .diet-section::after{height:82px;margin-top:14px}
 }  
+
+/* Individual breakfast, lunch and dinner planner */
+.week-strip-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.week-strip-heading span{font-size:10px;font-weight:500;color:#9aa596}
+.week-strip-day{border:1px solid transparent;padding:0;font-family:inherit;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.week-strip-day:hover{background:#edf3e9;border-color:#dce8d7}
+.week-strip-day.active{background:#e8f0e4;color:#527456;border:1px solid #b9d0b2;outline:none}
+.week-strip-day.today:not(.active){border-color:#cbd9c5}
+.daily-diet-editor{margin-top:14px;padding:21px 22px 22px;background:#fff;border:1px solid #e7ece4;border-radius:13px;box-shadow:0 8px 24px rgba(42,70,48,.035)}
+.daily-diet-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.daily-diet-heading span{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#94a28e}
+.daily-diet-heading h3{margin:5px 0 0;color:#344d3a;font:700 19px Manrope,sans-serif}
+.daily-diet-heading small{font-size:10px;color:#91a08e}
+.daily-meal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.daily-meal-card{min-width:0;display:grid;gap:9px;padding:14px;border:1px solid #e8eee5;border-radius:10px;background:#fafbf8}
+.daily-meal-card>span{font-size:12px;font-weight:700;color:#48634a}
+.daily-meal-card textarea{width:100%;min-height:86px;resize:vertical;border:1px solid #e0e8dc;border-radius:8px;padding:10px;background:#fff;color:#405342;font:400 11px/1.6 "DM Sans",sans-serif;outline:none}
+.daily-meal-card textarea::placeholder{color:#a4afa0}
+.daily-meal-card textarea:focus{border-color:#91ae87;box-shadow:0 0 0 3px rgba(145,174,135,.13)}
+@media(max-width:700px){.daily-meal-grid{grid-template-columns:1fr}.daily-diet-editor{padding:17px 14px}.daily-meal-card textarea{min-height:72px}}
+@media(max-width:420px){.week-strip-heading{align-items:flex-start;flex-direction:column}.week-strip-heading span{font-size:9px}}
