@@ -1207,3 +1207,27 @@ button:focus-within{
 .meal-option-wrap.recipe-open .meal-recipe-scroll small{color:#d0dfcd}
 .meal-recipe-toggle{background:#f2c94c;color:#29452f;border-top:0;border-radius:0 0 12px 12px;font-weight:900}
 .meal-recipe-toggle:hover{background:#e9bd35}
+
+
+/* Keep recipe mode the same size as the original meal image card */
+.meal-option-wrap{height:205px;min-height:205px;flex:0 0 205px}
+.meal-option-wrap.recipe-open{height:205px;min-height:205px}
+.meal-option-wrap.recipe-open .meal-recipe-panel{height:163px;overflow:hidden}
+.meal-option-wrap.recipe-open .meal-recipe-scroll{height:100%;max-height:none;overflow-y:auto}
+@media(max-width:560px){
+  .meal-option-wrap{height:205px;min-height:205px;flex-basis:205px}
+  .meal-option-wrap.recipe-open{height:205px;min-height:205px}
+}
+
+/* Yellow weekday tiles on the dark-green weekly planner */
+.week-strip-day,
+.week-strip-day.active{
+  background:#f2c94c;
+  color:#29452f;
+  border-color:#e3b936;
+}
+.week-strip-day span,
+.week-strip-day strong,
+.week-strip-day.active strong{color:#29452f}
+.week-strip-day:hover{background:#e9bd35;border-color:#d9aa25}
+.week-strip-day.today:not(.active){border-color:#d9aa25}
