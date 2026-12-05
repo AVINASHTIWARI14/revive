@@ -892,21 +892,12 @@
 
 
 /* Matching divider at the end of the diet section */
-/* Full-width healthy-food artwork across the Diet section's closing boundary */
 .diet-section::after{
   content:"";
   display:block;
-  height:104px;
-  width:100%;
-  margin-top:18px;
-  background-image:
-    linear-gradient(90deg,rgba(58,112,69,.08),rgba(58,112,69,.32),rgba(58,112,69,.08)),
-    url("https://w7.pngwing.com/pngs/841/799/png-transparent-flat-illustration-of-modern-ceramic-bowl-with-fruit-clean-simple-shapes-pastel-palette-minimalist-table-setting.png");
-  background-size:100% 1px,100% 100%;
-  background-position:center bottom,center center;
-  background-repeat:no-repeat;
-  opacity:.24;
-  pointer-events:none;
+  height:1px;
+  margin-top:28px;
+  background:linear-gradient(90deg,rgba(58,112,69,.08),rgba(58,112,69,.32),rgba(58,112,69,.08));
 }
 @media(max-width:700px){
   .diet-section::after{height:82px;margin-top:14px}
