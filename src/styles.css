@@ -1042,29 +1042,6 @@
 @media(max-width:700px){.diet-heading-row{align-items:flex-start;flex-direction:column}.diet-preference-switch{width:100%}.diet-preference-switch button{flex:1;padding:0 8px;font-size:10px}.meal-mode-actions{display:grid;grid-template-columns:1fr}.meal-mode-actions button{width:100%}}
 
 
-/* Consistent site-wide button treatment */
-button:not(.meal-option-card){
-  width:fit-content;
-  min-width:100px;
-  height:45px;
-  padding:8px;
-  border-radius:5px;
-  border:2.5px solid #E0E1E4;
-  box-shadow:0 0 20px -20px;
-  cursor:pointer;
-  transition:all .2s ease-in-out 0ms;
-  user-select:none;
-  font-family:'Poppins',sans-serif;
-}
-button:not(.meal-option-card):hover{
-  background-color:#F2F2F2;
-  box-shadow:0 0 20px -18px;
-}
-button:not(.meal-option-card):active{
-  transform:scale(.95);
-}
-
-
 /* Keep the profile photo perfectly circular despite global button styles */
 .profile-avatar{
   width:132px;
