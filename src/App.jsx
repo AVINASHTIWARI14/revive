@@ -270,7 +270,7 @@ function App({ user: externalUser }) {
     </div>
   </div>
   <div className="daily-diet-editor">
-    <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3><p>Choose a healthy option for each meal. Nutrition updates automatically.</p></div><small><span className="diet-saved-dot"></span> Saved automatically</small></div>
+    <div className="daily-diet-heading"><div><h3>{dietDays[selectedDietDay]}</h3></div></div>
     <div className="daily-diet-summary">
       <div><span>DAILY CALORIES</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong></div>
       <div><span>PROTEIN</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.protein)||0),0)} <small>g</small></strong></div>
