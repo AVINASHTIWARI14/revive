@@ -1171,3 +1171,10 @@ button:focus-within{
   .daily-macro-item strong small{font-size:13px}
   .daily-macro-item span{font-size:11px}
 }
+
+
+/* Remove dark-green outlines from the main Breakfast, Lunch and Dinner meal sections */
+.meal-choice-section{
+  border-color:transparent !important;
+  outline:none !important;
+}
