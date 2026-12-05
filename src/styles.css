@@ -778,3 +778,32 @@
 .logout-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:0 20px;border:1px solid #b9433c;border-radius:999px;background:#b9433c;color:#fff;font:700 10px "DM Sans",sans-serif;letter-spacing:.7px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
 .logout-button:hover{background:#98342f;border-color:#98342f;transform:translateY(-50%);box-shadow:none}
 .logout-button span{font-size:14px}
+
+
+/* Cleaner, roomier personal health profile */
+.profile-overview{
+  grid-template-columns:82px minmax(0,1fr) auto;
+  gap:22px 24px;
+  padding:30px 34px;
+  align-items:center;
+}
+.profile-avatar{width:76px;height:76px}
+.profile-main h2{font-size:24px;margin:0 0 7px}
+.profile-main p{font-size:13px}
+.profile-edit{font-size:12px;padding:12px 17px}
+.profile-stats{
+  padding:22px 0;
+  gap:18px;
+}
+.profile-stats>div{gap:8px;padding-left:22px}
+.profile-stats span{font-size:10px;letter-spacing:1.2px}
+.profile-stats strong{font-size:25px}
+.profile-stats small{font-size:12px}
+.profile-stats .bmi-status{font-size:11px;padding:5px 11px}
+@media(max-width:700px){
+  .profile-overview{grid-template-columns:64px minmax(0,1fr);gap:17px;padding:22px}
+  .profile-avatar{width:62px;height:62px}
+  .profile-edit{grid-column:1/-1;justify-self:start}
+  .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:18px 0}
+  .profile-stats>div:nth-child(3){border-left:0;padding-left:0}
+}
