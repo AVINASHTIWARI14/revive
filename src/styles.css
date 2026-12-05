@@ -863,3 +863,21 @@
 /* Green styling for profile photo actions */
 .avatar-menu>button:not(.remove-photo-button),.avatar-menu>label{background:#2f7548;color:#fff}
 .avatar-menu>button:not(.remove-photo-button):hover,.avatar-menu>label:hover{background:#245f39}
+
+
+/* Enlarge the circular profile photo */
+.profile-overview{grid-template-columns:clamp(120px,13vw,148px) minmax(0,1fr) auto}
+.profile-avatar{width:132px;height:132px}
+.profile-avatar svg{width:clamp(52px,6vw,68px);height:clamp(52px,6vw,68px)}
+@media(max-width:900px){
+  .profile-overview{grid-template-columns:108px minmax(0,1fr) auto}
+  .profile-avatar{width:104px;height:104px}
+}
+@media(max-width:700px){
+  .profile-overview{grid-template-columns:84px minmax(0,1fr)}
+  .profile-avatar{width:80px;height:80px}
+}
+@media(max-width:560px){
+  .profile-overview{grid-template-columns:76px minmax(0,1fr)}
+  .profile-avatar{width:72px;height:72px}
+}
