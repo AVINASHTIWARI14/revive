@@ -1000,3 +1000,19 @@
 .diet-planner-disclaimer{margin:16px 2px 0;color:#9aa596;font-size:10px;line-height:1.6}
 @media(max-width:700px){.daily-diet-editor{padding:17px 12px}.daily-diet-summary{gap:7px}.daily-diet-summary>div{padding:12px 9px}.daily-diet-summary span{font-size:8px}.daily-diet-summary strong{font-size:18px}.meal-choice-section{padding:13px 10px}.meal-choice-grid{grid-template-columns:1fr}.meal-option-card{min-height:190px}.meal-choice-heading h4{font-size:15px}}
 @media(max-width:390px){.daily-diet-summary{grid-template-columns:1fr}.meal-choice-count{font-size:9px}}
+
+
+/* Diet planner mode switch */
+.diet-mode-switch{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 20px}
+.diet-mode-button{min-height:54px;padding:0 26px;border:1px solid transparent;border-radius:15px;font:inherit;font-size:15px;font-weight:750;letter-spacing:.01em;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.diet-mode-button:hover{transform:translateY(-2px)}
+.diet-mode-button.suggest{background:#f4c84b;color:#26351f}
+.diet-mode-button.suggest.active{box-shadow:0 0 0 3px rgba(244,200,75,.25),0 8px 20px rgba(125,93,13,.13)}
+.diet-mode-button.custom{background:#397b54;color:#fff}
+.diet-mode-button.custom.active{box-shadow:0 0 0 3px rgba(57,123,84,.2),0 8px 20px rgba(31,86,52,.15)}
+.custom-meal-form{padding:20px;border:1px solid rgba(58,91,66,.16);border-radius:16px;background:rgba(239,246,237,.7)}
+.custom-meal-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.custom-meal-fields input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #d6e1d4;border-radius:10px;background:#fff;color:#263b2d;font:inherit;font-size:13px;outline:none}
+.custom-meal-fields input:focus{border-color:#397b54;box-shadow:0 0 0 3px rgba(57,123,84,.1)}
+.custom-meal-save{margin-top:14px;padding:11px 18px;border:0;border-radius:10px;background:#397b54;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:640px){.diet-mode-switch{display:grid;grid-template-columns:1fr}.diet-mode-button{width:100%}.custom-meal-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
