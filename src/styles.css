@@ -976,7 +976,7 @@
 .meal-choice-section{min-width:0;padding:19px;border:1px solid #e6ece2;border-radius:15px;background:#fbfcfa}
 .meal-choice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
 .meal-choice-heading>div{display:flex;align-items:center;gap:12px}
-.meal-choice-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#eaf2e6;color:#426b46;font-size:19px}
+.meal-choice-icon{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:12px;background:#eaf2e6;color:#426b46;font-size:19px}.meal-choice-icon img{display:block;width:100%;height:100%;object-fit:cover}
 .meal-choice-heading h4{margin:0;color:#344f39;font-size:17px;font-weight:800}
 .meal-choice-heading small{display:block;margin-top:4px;color:#94a08f;font-size:10px}
 .meal-choice-count{padding:7px 10px;border-radius:30px;background:#f0f4ed;color:#70836d;font-size:10px;font-weight:700;white-space:nowrap}
