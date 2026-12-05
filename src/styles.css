@@ -967,3 +967,36 @@
 .diet-planner-disclaimer{margin:16px 2px 0;color:#9aa596;font-size:10px;line-height:1.6}
 @media(max-width:700px){.daily-diet-editor{padding:17px 13px}.daily-diet-summary{gap:7px}.daily-diet-summary>div{padding:12px 9px}.daily-diet-summary span{font-size:8px}.daily-diet-summary strong{font-size:18px}.daily-meal-card{padding:15px 12px}.meal-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-diet-heading{flex-direction:column}}
 @media(max-width:390px){.daily-diet-summary{grid-template-columns:1fr}.meal-detail-grid{grid-template-columns:1fr}}
+
+
+/* Visual meal picker with full-width vertical meal sections */
+.daily-diet-editor{padding:25px}
+.daily-diet-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+.daily-meal-stack{display:grid;grid-template-columns:1fr;gap:23px}
+.meal-choice-section{min-width:0;padding:19px;border:1px solid #e6ece2;border-radius:15px;background:#fbfcfa}
+.meal-choice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.meal-choice-heading>div{display:flex;align-items:center;gap:12px}
+.meal-choice-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#eaf2e6;color:#426b46;font-size:19px}
+.meal-choice-heading h4{margin:0;color:#344f39;font-size:17px;font-weight:800}
+.meal-choice-heading small{display:block;margin-top:4px;color:#94a08f;font-size:10px}
+.meal-choice-count{padding:7px 10px;border-radius:30px;background:#f0f4ed;color:#70836d;font-size:10px;font-weight:700;white-space:nowrap}
+.meal-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.meal-option-card{position:relative;display:flex;align-items:flex-end;min-height:205px;overflow:hidden;padding:16px;border:2px solid transparent;border-radius:13px;background-color:#72836d;background-size:cover;background-position:center;color:#fff;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.meal-option-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(29,58,35,.16)}
+.meal-option-card.selected{border-color:#b6d99f;box-shadow:0 0 0 2px rgba(82,126,69,.16)}
+.meal-option-check{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(15,40,24,.42);backdrop-filter:blur(5px);font-size:16px;font-weight:800}
+.meal-option-card.selected .meal-option-check{background:#d9edc9;color:#31583a;border-color:#d9edc9}
+.meal-option-copy{display:grid;gap:5px;max-width:100%;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.meal-option-copy strong{font-size:15px;line-height:1.25}
+.meal-option-copy>small{font-size:10px;color:rgba(255,255,255,.83)}
+.meal-option-macros{display:inline-flex;width:max-content;max-width:100%;margin-top:5px;padding:6px 8px;border-radius:6px;background:rgba(9,26,15,.55);backdrop-filter:blur(6px);font-size:9px;font-weight:700;letter-spacing:.1px}
+.selected-meal-detail{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:13px;padding:12px 13px;border:1px solid #dfe9d9;border-radius:10px;background:#f3f8ef}
+.selected-meal-detail>div{display:grid;gap:4px;flex:1;min-width:160px}
+.selected-meal-detail strong{color:#385b3e;font-size:12px}
+.selected-meal-detail span{color:#859381;font-size:10px}
+.selected-meal-detail label{display:flex;align-items:center;gap:6px;color:#668064;font-size:10px;font-weight:700}
+.selected-meal-detail input{accent-color:#4d8052}
+.selected-meal-detail button{border:0;background:transparent;color:#a14e45;font-size:10px;font-weight:700;cursor:pointer}
+.diet-planner-disclaimer{margin:16px 2px 0;color:#9aa596;font-size:10px;line-height:1.6}
+@media(max-width:700px){.daily-diet-editor{padding:17px 12px}.daily-diet-summary{gap:7px}.daily-diet-summary>div{padding:12px 9px}.daily-diet-summary span{font-size:8px}.daily-diet-summary strong{font-size:18px}.meal-choice-section{padding:13px 10px}.meal-choice-grid{grid-template-columns:1fr}.meal-option-card{min-height:190px}.meal-choice-heading h4{font-size:15px}}
+@media(max-width:390px){.daily-diet-summary{grid-template-columns:1fr}.meal-choice-count{font-size:9px}}
