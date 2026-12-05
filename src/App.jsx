@@ -271,6 +271,11 @@ function App({ user: externalUser }) {
   </div>
   <div className="daily-diet-editor">
     <div className="daily-diet-heading"><div><h3>{dietDays[selectedDietDay]}</h3></div></div>
+    <div className="daily-diet-stats-inline">
+      <div><span>DAILY CALORIES</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong></div>
+      <div><span>PROTEIN</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.protein)||0),0)} <small>g</small></strong></div>
+      <div><span>MEALS SELECTED</span><strong>{["breakfast","lunch","dinner","snacks"].filter(key=>!!weeklyDiet[selectedDietDay]?.[key]?.id).length} <small>/ 4</small></strong></div>
+    </div>
     <div className="daily-meal-stack">
       {[
         {key:"breakfast",title:"Breakfast",time:"7:00 – 9:00 AM",icon:"☀"},
