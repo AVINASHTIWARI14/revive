@@ -1,3 +1,19 @@
+
+/* Indian meal suggestion cards with expandable, scrollable recipes */
+.meal-option-wrap{min-width:0;overflow:hidden;border:1px solid #e3ebdf;border-radius:14px;background:#fff;display:flex;flex-direction:column}
+.meal-option-wrap.selected{border-color:#a9c99e}
+.meal-option-wrap .meal-option-card{width:100%;min-height:205px;border:0;border-radius:0;flex:1}
+.meal-option-wrap .meal-option-card:hover{transform:none}
+.meal-recipe-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border:0;border-top:1px solid #edf1e9;border-radius:0;background:#f7faf4;color:#315d3b;font-size:11px;font-weight:800;text-align:left;cursor:pointer}
+.meal-recipe-toggle span{font-size:16px;line-height:1}
+.meal-recipe-panel{padding:0 12px 12px;background:#f7faf4}
+.meal-recipe-scroll{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding:11px 12px;border-radius:9px;background:#fff;color:#455b48;font-size:11px;line-height:1.55;scrollbar-width:thin;scrollbar-color:#a9bea1 #edf2e9}
+.meal-recipe-scroll strong{display:block;margin:0 0 5px;color:#285b36;font-size:11px}
+.meal-recipe-scroll ul,.meal-recipe-scroll ol{margin:0 0 12px;padding-left:18px}
+.meal-recipe-scroll li{padding:2px 0}
+.meal-recipe-scroll small{display:block;padding-top:5px;color:#899688;font-size:9px}
+@media(max-width:560px){.meal-choice-grid{grid-template-columns:1fr}.meal-option-wrap .meal-option-card{min-height:190px}.meal-recipe-scroll{max-height:220px}}
+
 @import url("https://fonts.googleapis.com/css2?family=Lobster&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Italianno&family=Jacques+Francois+Shadow&display=swap");
