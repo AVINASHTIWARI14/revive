@@ -42,11 +42,16 @@ function App({ user: externalUser }) {
     try { return JSON.parse(localStorage.getItem("revive-weekly-diet") || "{}"); }
     catch { return {}; }
   });
-  const updateDietMeal = (meal, value) => {
-    setWeeklyDiet(current => ({
-      ...current,
-      [selectedDietDay]: { ...(current[selectedDietDay] || {}), [meal]: value }
-    }));
+  const updateDietMeal = (meal, field, value) => {
+    setWeeklyDiet(current => {
+      const day = current[selectedDietDay] || {};
+      const previous = day[meal];
+      const mealData = typeof previous === "string" ? { description: previous } : (previous || {});
+      return {
+        ...current,
+        [selectedDietDay]: { ...day, [meal]: { ...mealData, [field]: value } }
+      };
+    });
   };
   useEffect(() => {
     try { localStorage.setItem("revive-weekly-diet", JSON.stringify(weeklyDiet)); } catch {}
@@ -224,14 +229,37 @@ function App({ user: externalUser }) {
     </div>
   </div>
   <div className="daily-diet-editor">
-    <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3></div><small>Saved automatically</small></div>
-    <div className="daily-meal-grid">
-      {[
-        {key:"breakfast",title:"Breakfast",hint:"e.g. Oats, fruit, milk..."},
-        {key:"lunch",title:"Lunch",hint:"e.g. Roti, dal, seasonal sabzi..."},
-        {key:"dinner",title:"Dinner",hint:"e.g. Vegetable khichdi, curd..."}
-      ].map(meal=><label className="daily-meal-card" key={meal.key}><span>{meal.title}</span><textarea value={weeklyDiet[selectedDietDay]?.[meal.key] || ""} onChange={event=>updateDietMeal(meal.key,event.target.value)} placeholder={meal.hint} rows="3"/></label>)}
+    <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3><p>Build a balanced day, one meal at a time.</p></div><small><span className="diet-saved-dot"></span> Saved automatically</small></div>
+    <div className="daily-diet-summary">
+      <div><span>PLANNED CALORIES</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong></div>
+      <div><span>PROTEIN</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.protein)||0),0)} <small>g</small></strong></div>
+      <div><span>MEALS PLANNED</span><strong>{["breakfast","lunch","dinner","snacks"].filter(key=>String(weeklyDiet[selectedDietDay]?.[key]?.description || (typeof weeklyDiet[selectedDietDay]?.[key] === "string" ? weeklyDiet[selectedDietDay][key] : "")).trim()).length} <small>/ 4</small></strong></div>
     </div>
+    <div className="daily-meal-stack">
+      {[
+        {key:"breakfast",title:"Breakfast",time:"7:00 – 9:00 AM",hint:"e.g. Vegetable poha, curd and a seasonal fruit"},
+        {key:"lunch",title:"Lunch",time:"12:30 – 2:00 PM",hint:"e.g. 2 rotis, dal, seasonal sabzi and salad"},
+        {key:"dinner",title:"Dinner",time:"7:00 – 8:30 PM",hint:"e.g. Moong dal khichdi, vegetables and curd"},
+        {key:"snacks",title:"Snacks & hydration",time:"Between meals",hint:"e.g. A handful of nuts, fruit, buttermilk"}
+      ].map(meal=>{
+        const raw=weeklyDiet[selectedDietDay]?.[meal.key];
+        const data=typeof raw==="string"?{description:raw}:(raw||{});
+        return <article className={`daily-meal-card ${data.completed?"meal-completed":""}`} key={meal.key}>
+          <div className="daily-meal-card-top"><div><span className="daily-meal-number">{["breakfast","lunch","dinner","snacks"].indexOf(meal.key)+1}</span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><label className="meal-complete-toggle"><input type="checkbox" checked={!!data.completed} onChange={e=>updateDietMeal(meal.key,"completed",e.target.checked)}/><span>{data.completed?"Completed":"Mark done"}</span></label></div>
+          <label className="meal-description-field">Meal / food items<textarea value={data.description||""} onChange={e=>updateDietMeal(meal.key,"description",e.target.value)} placeholder={meal.hint} rows="2"/></label>
+          <div className="meal-detail-grid">
+            <label>Time<input type="time" value={data.time||""} onChange={e=>updateDietMeal(meal.key,"time",e.target.value)}/></label>
+            <label>Portion size<input value={data.portion||""} onChange={e=>updateDietMeal(meal.key,"portion",e.target.value)} placeholder="e.g. 1 bowl / 2 rotis"/></label>
+            <label>Calories (kcal)<input type="number" min="0" value={data.calories||""} onChange={e=>updateDietMeal(meal.key,"calories",e.target.value)} placeholder="e.g. 350"/></label>
+            <label>Protein (g)<input type="number" min="0" value={data.protein||""} onChange={e=>updateDietMeal(meal.key,"protein",e.target.value)} placeholder="e.g. 12"/></label>
+            <label>Carbs (g)<input type="number" min="0" value={data.carbs||""} onChange={e=>updateDietMeal(meal.key,"carbs",e.target.value)} placeholder="e.g. 45"/></label>
+            <label>Fat (g)<input type="number" min="0" value={data.fat||""} onChange={e=>updateDietMeal(meal.key,"fat",e.target.value)} placeholder="e.g. 10"/></label>
+          </div>
+          <label className="meal-notes-field">Notes / ingredients / preparation<textarea value={data.notes||""} onChange={e=>updateDietMeal(meal.key,"notes",e.target.value)} placeholder="Add ingredients, dietary preferences, or preparation notes..." rows="2"/></label>
+        </article>;
+      })}
+    </div>
+    <p className="diet-planner-disclaimer">Nutrition values are entered manually and are estimates, not medical targets. Individual needs vary; consult a qualified professional for condition-specific dietary advice.</p>
   </div>
 </section>
 {editingProfile && <div className="profile-modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setEditingProfile(false); }}><form className="profile-modal" onSubmit={saveProfile}><div className="profile-modal-heading"><div><h2>Personal health profile</h2></div><button type="button" className="modal-close" onClick={() => setEditingProfile(false)} aria-label="Close">×</button></div><div className="profile-form-grid"><label>Full name<input value={profileDraft.name} onChange={e => setProfileDraft({...profileDraft,name:e.target.value})} placeholder="Enter full name"/></label><label>Age<input type="number" min="1" max="120" value={profileDraft.age} onChange={e => setProfileDraft({...profileDraft,age:e.target.value})} placeholder="Years"/></label><label>Gender<select value={profileDraft.gender || ""} onChange={e => setProfileDraft({...profileDraft,gender:e.target.value})}><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></label><label>Weight (kg)<input type="number" min="1" step="0.1" value={profileDraft.weight} onChange={e => setProfileDraft({...profileDraft,weight:e.target.value})} placeholder="e.g. 65"/></label><label>Height (cm)<input type="number" min="1" step="0.1" value={profileDraft.height} onChange={e => setProfileDraft({...profileDraft,height:e.target.value})} placeholder="e.g. 165"/></label><label>Blood group<select value={profileDraft.bloodGroup} onChange={e => setProfileDraft({...profileDraft,bloodGroup:e.target.value})}><option value="">Select blood group</option>{["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(group => <option key={group}>{group}</option>)}</select></label></div><p className="profile-privacy-note">Your details are saved in this browser on this device. BMI is calculated from height and weight.</p><div className="profile-modal-actions"><button type="button" className="modal-cancel" onClick={() => setEditingProfile(false)}>Cancel</button><button type="submit" className="modal-save">Save profile <Icon name="arrow" size={15}/></button></div></form></div>}
