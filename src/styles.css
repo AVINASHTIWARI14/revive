@@ -1149,3 +1149,24 @@ button:focus-within{
   outline:none !important;
   box-shadow:none !important;
 }
+
+
+/* Show daily nutrition metrics as a simple inline row, without individual cards */
+.daily-diet-stats-inline{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:26px;
+  margin:0 0 20px;
+  padding:0 2px;
+}
+.daily-diet-stats-inline>div{display:flex;align-items:baseline;gap:8px}
+.daily-diet-stats-inline span{font-size:9px;font-weight:800;letter-spacing:1px;color:#879783}
+.daily-diet-stats-inline strong{font-size:21px;color:#35563b}
+.daily-diet-stats-inline strong small{font-size:11px;font-weight:600;color:#81917e}
+@media(max-width:560px){
+  .daily-diet-stats-inline{gap:12px 18px}
+  .daily-diet-stats-inline>div{gap:5px}
+  .daily-diet-stats-inline strong{font-size:18px}
+  .daily-diet-stats-inline span{font-size:8px}
+}
