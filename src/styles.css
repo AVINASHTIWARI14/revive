@@ -1213,3 +1213,21 @@ button:focus-within{
 @media(max-width:560px){
   .meal-option-wrap.recipe-open{height:190px;min-height:190px;flex-basis:190px}
 }
+
+/* Fixed dimensions for every meal tile, whether its recipe is open or closed */
+.meal-choice-grid{grid-auto-rows:205px;align-items:stretch}
+.meal-choice-grid .meal-option-wrap{
+  height:205px !important;
+  min-height:205px !important;
+  max-height:205px !important;
+  align-self:stretch;
+}
+.meal-choice-grid .meal-option-wrap .meal-option-card{min-height:0;flex:1 1 auto}
+@media(max-width:700px){
+  .meal-choice-grid{grid-auto-rows:190px}
+  .meal-choice-grid .meal-option-wrap{
+    height:190px !important;
+    min-height:190px !important;
+    max-height:190px !important;
+  }
+}
