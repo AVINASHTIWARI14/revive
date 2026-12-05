@@ -66,6 +66,8 @@ function App({ user: externalUser }) {
   const dietDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   const todayDietDay = (new Date().getDay() + 6) % 7;
   const [selectedDietDay, setSelectedDietDay] = useState(todayDietDay);
+  const [dietMode, setDietMode] = useState("suggest");
+  const [customMealDrafts, setCustomMealDrafts] = useState({});
   const [weeklyDiet, setWeeklyDiet] = useState(() => {
     try { return JSON.parse(localStorage.getItem("revive-weekly-diet") || "{}"); }
     catch { return {}; }
@@ -257,6 +259,7 @@ function App({ user: externalUser }) {
   </div>
   <div className="daily-diet-editor">
     <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3><p>Choose a healthy option for each meal. Nutrition updates automatically.</p></div><small><span className="diet-saved-dot"></span> Saved automatically</small></div>
+    <div className="diet-mode-switch" role="group" aria-label="Choose meal planning mode"><button type="button" className={`diet-mode-button suggest ${dietMode==="suggest"?"active":""}`} onClick={()=>setDietMode("suggest")} aria-pressed={dietMode==="suggest"}>✦ Suggest meals</button><button type="button" className={`diet-mode-button custom ${dietMode==="custom"?"active":""}`} onClick={()=>setDietMode("custom")} aria-pressed={dietMode==="custom"}>＋ Create your own meal</button></div>
     <div className="daily-diet-summary">
       <div><span>DAILY CALORIES</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong></div>
       <div><span>PROTEIN</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.protein)||0),0)} <small>g</small></strong></div>
@@ -272,11 +275,11 @@ function App({ user: externalUser }) {
         const selected=weeklyDiet[selectedDietDay]?.[meal.key]||{};
         return <section className="meal-choice-section" key={meal.key}>
           <div className="meal-choice-heading"><div><span className="meal-choice-icon">{meal.icon}</span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><span className="meal-choice-count">{selected.id?"1 selected":"Choose 1 option"}</span></div>
-          <div className="meal-choice-grid">
+          {dietMode==="suggest" ? <div className="meal-choice-grid">
             {mealOptions[meal.key].map(option=><button type="button" key={option.id} className={`meal-option-card ${selected.id===option.id?"selected":""}`} style={{backgroundImage:`linear-gradient(180deg,rgba(10,24,15,.05) 5%,rgba(8,23,14,.82) 100%),url("${option.image}")`}} onClick={()=>updateDietMeal(meal.key,"selection",{...option,completed:selected.completed||false})} aria-pressed={selected.id===option.id}>
               <span className="meal-option-check">{selected.id===option.id?"✓":"＋"}</span><span className="meal-option-copy"><strong>{option.title}</strong><small>{option.subtitle}</small><span className="meal-option-macros">{option.calories} kcal · P {option.protein}g · C {option.carbs}g · F {option.fat}g</span></span>
             </button>)}
-          </div>
+          </div> : <form className="custom-meal-form" onSubmit={e=>{e.preventDefault();const draft=customMealDrafts[meal.key]||{};if(!draft.title?.trim())return;updateDietMeal(meal.key,"selection",{id:`custom-${meal.key}`,title:draft.title.trim(),subtitle:"Custom meal",portion:draft.portion||"1 serving",calories:Number(draft.calories)||0,protein:Number(draft.protein)||0,carbs:Number(draft.carbs)||0,fat:Number(draft.fat)||0,completed:false});}}><div className="custom-meal-fields"><input aria-label="Meal name" placeholder="Meal name (e.g. homemade dal)" value={customMealDrafts[meal.key]?.title||""} onChange={e=>setCustomMealDrafts(v=>({...v,[meal.key]:{...v[meal.key],title:e.target.value}}))}/><input aria-label="Serving size" placeholder="Serving size" value={customMealDrafts[meal.key]?.portion||""} onChange={e=>setCustomMealDrafts(v=>({...v,[meal.key]:{...v[meal.key],portion:e.target.value}}))}/>{["calories","protein","carbs","fat"].map(field=><input key={field} type="number" min="0" placeholder={field==="calories"?"Calories (kcal)":field[0].toUpperCase()+field.slice(1)+" (g)"} aria-label={field} value={customMealDrafts[meal.key]?.[field]||""} onChange={e=>setCustomMealDrafts(v=>({...v,[meal.key]:{...v[meal.key],[field]:e.target.value}}))}/>)}</div><button type="submit" className="custom-meal-save">Add to {meal.title}</button></form>}
           {selected.id && <div className="selected-meal-detail"><div><strong>Selected: {selected.title}</strong><span>{selected.portion} · Approx. {selected.calories} kcal</span></div><label><input type="checkbox" checked={!!selected.completed} onChange={e=>updateDietMeal(meal.key,"selection",{...selected,completed:e.target.checked})}/> Mark completed</label><button type="button" onClick={()=>updateDietMeal(meal.key,"selection",{})}>Remove</button></div>}
         </section>;
       })}
