@@ -1151,22 +1151,19 @@ button:focus-within{
 }
 
 
-/* Show daily nutrition metrics as a simple inline row, without individual cards */
-.daily-diet-stats-inline{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:26px;
-  margin:0 0 20px;
-  padding:0 2px;
-}
-.daily-diet-stats-inline>div{display:flex;align-items:baseline;gap:8px}
-.daily-diet-stats-inline span{font-size:9px;font-weight:800;letter-spacing:1px;color:#879783}
-.daily-diet-stats-inline strong{font-size:21px;color:#35563b}
-.daily-diet-stats-inline strong small{font-size:11px;font-weight:600;color:#81917e}
+/* Daily macros: prominent values with clean labels, no individual cards */
+.daily-macros{margin:4px 0 24px;padding:0 2px}
+.daily-macros h4{margin:0 0 18px;color:#263d2b;font-size:19px;font-weight:800;letter-spacing:.1px;text-transform:capitalize}
+.daily-diet-stats-inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.daily-macro-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.daily-macro-item strong{color:#245b35;font-size:clamp(48px,5vw,76px);font-weight:800;line-height:1;letter-spacing:-2.5px;font-variant-numeric:tabular-nums}
+.daily-macro-item strong small{font-size:clamp(18px,1.7vw,25px);font-weight:650;letter-spacing:-.3px;color:#245b35}
+.daily-macro-item span{font-size:15px;font-weight:500;letter-spacing:0;color:#171d18}
 @media(max-width:560px){
-  .daily-diet-stats-inline{gap:12px 18px}
-  .daily-diet-stats-inline>div{gap:5px}
-  .daily-diet-stats-inline strong{font-size:18px}
-  .daily-diet-stats-inline span{font-size:8px}
+  .daily-macros{margin-bottom:20px}
+  .daily-macros h4{font-size:17px;margin-bottom:14px}
+  .daily-diet-stats-inline{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .daily-macro-item strong{font-size:clamp(32px,9vw,48px);letter-spacing:-1.5px}
+  .daily-macro-item strong small{font-size:13px}
+  .daily-macro-item span{font-size:11px}
 }
