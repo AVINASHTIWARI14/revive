@@ -779,3 +779,6 @@
 .logout-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:0 20px;border:1px solid #b9433c;border-radius:999px;background:#b9433c;color:#fff;font:700 10px "DM Sans",sans-serif;letter-spacing:.7px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
 .logout-button:hover{background:#98342f;border-color:#98342f;transform:translateY(-50%);box-shadow:none}
 .logout-button span{font-size:14px}
+
+/* Final override for the REVIVE wordmark */
+.top-brand{font-family:'Petit Formal Script',cursive!important;font-size:38px!important;font-weight:400!important;letter-spacing:0!important;line-height:1!important}
