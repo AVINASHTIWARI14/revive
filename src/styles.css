@@ -881,3 +881,11 @@
   .profile-overview{grid-template-columns:76px minmax(0,1fr)}
   .profile-avatar{width:72px;height:72px}
 }
+
+
+/* Diet section directly below the personal profile card */
+.diet-section{margin:34px 0 42px}
+.diet-section-divider{height:1px;width:100%;background:linear-gradient(90deg,rgba(58,112,69,.08),rgba(58,112,69,.32),rgba(58,112,69,.08));margin-bottom:28px}
+.diet-section .dash-section-heading{margin-bottom:18px}
+.diet-section .dash-section-heading h2{font-size:25px}
+@media(max-width:700px){.diet-section{margin:26px 0 34px}.diet-section-divider{margin-bottom:22px}}
