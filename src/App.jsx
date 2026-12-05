@@ -98,11 +98,10 @@ function App({ user: externalUser }) {
     : null;
   const maintenanceCalories = bmrEstimate ? Math.round(bmrEstimate*1.2) : null;
   const proteinTarget = profileWeight>0 ? Math.ceil(profileWeight*(profileAge>=65 ? 1 : 0.8)) : null;
-  const calorieStatus = maintenanceCalories && dailyCalories>0
-    ? (dailyCalories>=maintenanceCalories*0.95 && dailyCalories<=maintenanceCalories*1.05 ? "good" : "low")
+  const calorieValueStatus = maintenanceCalories
+    ? (Math.abs(dailyCalories-maintenanceCalories)<=Math.max(25,maintenanceCalories*0.02) ? "good" : dailyCalories>maintenanceCalories ? "high" : "low")
     : "unknown";
-  const calorieValueStatus = maintenanceCalories && dailyCalories>maintenanceCalories*1.05 ? "high" : calorieStatus;
-  const proteinStatus = proteinTarget && dailyProtein>0 ? (dailyProtein>=proteinTarget ? "good" : "low") : "unknown";
+  const proteinStatus = proteinTarget ? (dailyProtein>=proteinTarget ? "good" : "low") : "unknown";
   const updateDietMeal = (meal, field, value) => {
     setWeeklyDiet(current => {
       const day = current[selectedDietDay] || {};
