@@ -74,11 +74,10 @@ function App({ user: externalUser }) {
     setWeeklyDiet(current => {
       const day = current[selectedDietDay] || {};
       const previous = day[meal];
-      const mealData = typeof previous === "string" ? { description: previous } : (previous || {});
-      return {
-        ...current,
-        [selectedDietDay]: { ...day, [meal]: { ...mealData, [field]: value } }
-      };
+      const nextMeal = field === "selection"
+        ? value
+        : { ...(typeof previous === "string" ? { description: previous } : (previous || {})), [field]: value };
+      return { ...current, [selectedDietDay]: { ...day, [meal]: nextMeal } };
     });
   };
   useEffect(() => {
