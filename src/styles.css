@@ -1105,3 +1105,30 @@
 .week-strip-day.active{background:#2f7548;color:#fff;border-color:#245f39}
 .week-strip-day.active strong{color:#fff}
 .week-strip-day.today:not(.active){border-color:#8fb58b}
+
+
+/* Dark green weekly card; retain the original day-button palette */
+.week-strip-card{
+  background:#285c37;
+  border-color:#214d2f;
+  box-shadow:0 8px 24px rgba(20,55,31,.14);
+}
+.week-strip-heading{color:#fff}
+.week-strip-day{
+  background:#f7f9f5;
+  color:#778575;
+  border-color:transparent;
+}
+.week-strip-day span{color:#778575}
+.week-strip-day strong{color:#3f5542}
+.week-strip-day:hover{
+  background:#edf3e9;
+  border-color:#dce8d7;
+}
+.week-strip-day.active{
+  background:#e8f0e4;
+  color:#527456;
+  border-color:#b9d0b2;
+}
+.week-strip-day.active strong{color:#355d3d}
+.week-strip-day.today:not(.active){border-color:#cbd9c5}
