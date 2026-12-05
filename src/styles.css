@@ -1139,14 +1139,13 @@
 .week-strip-day strong{font-size:20px;font-weight:800}
 
 
-/* Remove visible outline rings from buttons while preserving their fill colors */
+/* Remove outlines and ring/shadow effects from every button */
+button,
+button:hover,
+button:active,
 button:focus,
 button:focus-visible,
-.week-strip-day.active,
-.diet-preference-switch button.active,
-.meal-option-card.selected,
-.diet-mode-button.active,
-.meal-mode-actions button.active{
+button:focus-within{
   outline:none !important;
   box-shadow:none !important;
 }
