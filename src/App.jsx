@@ -18,28 +18,28 @@ const Icon = ({ name, size = 19 }) => {
 
 const mealOptions = {
   breakfast: [
-    {id:"egg-toast",title:"Egg & wholegrain toast",subtitle:"Protein-rich · Eggetarian",portion:"2 eggs + 2 toast slices",calories:340,protein:21,carbs:31,fat:13,diet:"egg",image:"/images/breakfast.png"},
-    {id:"chicken-breakfast-wrap",title:"Chicken breakfast wrap",subtitle:"High-protein · Non-vegetarian",portion:"1 medium wrap",calories:390,protein:29,carbs:38,fat:12,diet:"nonveg",image:"/images/breakfast.png"},
-    {id:"oats-fruit",title:"Oats, nuts & fruit bowl",subtitle:"Fiber-rich · Heart-friendly",portion:"1 medium bowl",calories:320,protein:12,carbs:48,fat:9,image:"/images/breakfast.png"},
-    {id:"moong-chilla",title:"Moong dal chilla",subtitle:"Protein-rich · Savoury",portion:"2 medium chillas",calories:280,protein:17,carbs:35,fat:7,image:"/images/breakfast.png"},
-    {id:"idli-sambar",title:"Idli & sambar",subtitle:"Steamed · Balanced",portion:"3 idlis + 1 bowl sambar",calories:310,protein:11,carbs:57,fat:4,image:"/images/breakfast.png"},
-    {id:"veg-poha",title:"Vegetable poha",subtitle:"Light · Vegetable-packed",portion:"1.5 cups",calories:290,protein:7,carbs:48,fat:8,image:"/images/breakfast.png"}
+    {id:"egg-toast",title:"Egg & wholegrain toast",subtitle:"Protein-rich · Eggetarian",portion:"2 eggs + 2 toast slices",calories:340,protein:21,carbs:31,fat:13,diet:"egg",image:"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=85"},
+    {id:"chicken-breakfast-wrap",title:"Chicken breakfast wrap",subtitle:"High-protein · Non-vegetarian",portion:"1 medium wrap",calories:390,protein:29,carbs:38,fat:12,diet:"nonveg",image:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85"},
+    {id:"oats-fruit",title:"Oats, nuts & fruit bowl",subtitle:"Fiber-rich · Heart-friendly",portion:"1 medium bowl",calories:320,protein:12,carbs:48,fat:9,image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85"},
+    {id:"moong-chilla",title:"Moong dal chilla",subtitle:"Protein-rich · Savoury",portion:"2 medium chillas",calories:280,protein:17,carbs:35,fat:7,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"idli-sambar",title:"Idli & sambar",subtitle:"Steamed · Balanced",portion:"3 idlis + 1 bowl sambar",calories:310,protein:11,carbs:57,fat:4,image:"https://images.unsplash.com/photo-1589301760014-d929f3979da4?auto=format&fit=crop&w=900&q=85"},
+    {id:"veg-poha",title:"Vegetable poha",subtitle:"Light · Vegetable-packed",portion:"1.5 cups",calories:290,protein:7,carbs:48,fat:8,image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"}
   ],
   lunch: [
-    {id:"egg-curry-rice",title:"Egg curry & rice",subtitle:"Protein-rich · Eggetarian",portion:"2 eggs + 1 cup rice",calories:440,protein:20,carbs:58,fat:14,diet:"egg",image:"/images/lunch.png"},
-    {id:"chicken-rice-bowl",title:"Chicken & rice bowl",subtitle:"Lean protein · Non-vegetarian",portion:"1 medium bowl",calories:480,protein:34,carbs:55,fat:12,diet:"nonveg",image:"/images/lunch.png"},
-    {id:"dal-roti",title:"Dal, roti & seasonal sabzi",subtitle:"Everyday balanced plate",portion:"1 bowl dal + 2 rotis + sabzi",calories:460,protein:19,carbs:68,fat:12,image:"/images/lunch.png"},
-    {id:"rajma-rice",title:"Rajma & brown rice",subtitle:"Plant protein · Fiber",portion:"1 bowl rajma + 1 cup rice",calories:430,protein:17,carbs:72,fat:8,image:"/images/lunch.png"},
-    {id:"millet-thali",title:"Millet roti thali",subtitle:"Whole grains · Seasonal vegetables",portion:"2 rotis + dal + vegetables",calories:440,protein:16,carbs:65,fat:11,image:"/images/lunch.png"},
-    {id:"grilled-paneer",title:"Paneer & vegetable bowl",subtitle:"Protein-rich vegetarian",portion:"1 large bowl",calories:410,protein:24,carbs:34,fat:18,image:"/images/lunch.png"}
+    {id:"egg-curry-rice",title:"Egg curry & rice",subtitle:"Protein-rich · Eggetarian",portion:"2 eggs + 1 cup rice",calories:440,protein:20,carbs:58,fat:14,diet:"egg",image:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85"},
+    {id:"chicken-rice-bowl",title:"Chicken & rice bowl",subtitle:"Lean protein · Non-vegetarian",portion:"1 medium bowl",calories:480,protein:34,carbs:55,fat:12,diet:"nonveg",image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85"},
+    {id:"dal-roti",title:"Dal, roti & seasonal sabzi",subtitle:"Everyday balanced plate",portion:"1 bowl dal + 2 rotis + sabzi",calories:460,protein:19,carbs:68,fat:12,image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85"},
+    {id:"rajma-rice",title:"Rajma & brown rice",subtitle:"Plant protein · Fiber",portion:"1 bowl rajma + 1 cup rice",calories:430,protein:17,carbs:72,fat:8,image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85"},
+    {id:"millet-thali",title:"Millet roti thali",subtitle:"Whole grains · Seasonal vegetables",portion:"2 rotis + dal + vegetables",calories:440,protein:16,carbs:65,fat:11,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"grilled-paneer",title:"Paneer & vegetable bowl",subtitle:"Protein-rich vegetarian",portion:"1 large bowl",calories:410,protein:24,carbs:34,fat:18,image:"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85"}
   ],
   dinner: [
-    {id:"egg-bhurji-roti",title:"Egg bhurji & roti",subtitle:"Simple · Eggetarian",portion:"2 eggs + 2 rotis",calories:390,protein:22,carbs:39,fat:15,diet:"egg",image:"/images/dinner.png"},
-    {id:"grilled-fish",title:"Grilled fish & vegetables",subtitle:"Lean protein · Non-vegetarian",portion:"1 fish fillet + vegetables",calories:420,protein:35,carbs:24,fat:18,diet:"nonveg",image:"/images/dinner.png"},
-    {id:"khichdi",title:"Moong dal vegetable khichdi",subtitle:"Comforting · Easy to customise",portion:"1.5 bowls + curd",calories:360,protein:15,carbs:56,fat:8,image:"/images/dinner.png"},
-    {id:"soup-roti",title:"Vegetable soup & roti",subtitle:"Light · Vegetable-rich",portion:"1 bowl soup + 2 rotis",calories:330,protein:11,carbs:52,fat:7,image:"/images/dinner.png"},
-    {id:"tofu-bowl",title:"Tofu & sautéed vegetables",subtitle:"Protein-rich · Lower-carb option",portion:"1 large bowl",calories:340,protein:22,carbs:25,fat:16,image:"/images/dinner.png"},
-    {id:"curd-rice",title:"Curd rice & vegetable side",subtitle:"Simple · Mild flavour",portion:"1 bowl + vegetables",calories:350,protein:10,carbs:54,fat:9,image:"/images/dinner.png"}
+    {id:"egg-bhurji-roti",title:"Egg bhurji & roti",subtitle:"Simple · Eggetarian",portion:"2 eggs + 2 rotis",calories:390,protein:22,carbs:39,fat:15,diet:"egg",image:"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=85"},
+    {id:"grilled-fish",title:"Grilled fish & vegetables",subtitle:"Lean protein · Non-vegetarian",portion:"1 fish fillet + vegetables",calories:420,protein:35,carbs:24,fat:18,diet:"nonveg",image:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=85"},
+    {id:"khichdi",title:"Moong dal vegetable khichdi",subtitle:"Comforting · Easy to customise",portion:"1.5 bowls + curd",calories:360,protein:15,carbs:56,fat:8,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"soup-roti",title:"Vegetable soup & roti",subtitle:"Light · Vegetable-rich",portion:"1 bowl soup + 2 rotis",calories:330,protein:11,carbs:52,fat:7,image:"https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=85"},
+    {id:"tofu-bowl",title:"Tofu & sautéed vegetables",subtitle:"Protein-rich · Lower-carb option",portion:"1 large bowl",calories:340,protein:22,carbs:25,fat:16,image:"https://images.unsplash.com/photo-1512621776951-a57141f2e?auto=format&fit=crop&w=900&q=85"},
+    {id:"curd-rice",title:"Curd rice & vegetable side",subtitle:"Simple · Mild flavour",portion:"1 bowl + vegetables",calories:350,protein:10,carbs:54,fat:9,image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85"}
   ],
   snacks: [
     {id:"boiled-eggs",title:"Boiled eggs",subtitle:"Protein-rich · Eggetarian",portion:"2 eggs",calories:155,protein:13,carbs:1,fat:11,diet:"egg",image:"https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=900&q=85"},
@@ -307,7 +307,7 @@ function App({ user: externalUser }) {
       ].map(meal=>{
         const selected=weeklyDiet[selectedDietDay]?.[meal.key]||{};
         return <section className="meal-choice-section" key={meal.key}>
-          <div className="meal-choice-heading"><div><span className="meal-choice-icon">{meal.icon}</span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><span className="meal-choice-count">{selected.id?"1 selected":"Choose 1 option"}</span></div>
+          <div className="meal-choice-heading"><div><span className="meal-choice-icon"><img src={`/images/${meal.key}.png`} alt="" /></span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><span className="meal-choice-count">{selected.id?"1 selected":"Choose 1 option"}</span></div>
           {(() => {
             const mode = mealModes[meal.key] || "suggest";
             const allowed = mealOptions[meal.key].filter(option => dietPreference === "veg" ? (!option.diet || option.diet === "veg") : dietPreference === "egg" ? (!option.diet || option.diet === "veg" || option.diet === "egg") : true);
