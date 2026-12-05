@@ -853,3 +853,8 @@
   .profile-stats strong{font-size:25px}
   .profile-stats small{font-size:13px}
 }
+
+
+/* Destructive action styling for removing a profile photo */
+.avatar-menu .remove-photo-button{background:#dc4545;color:#fff}
+.avatar-menu .remove-photo-button:hover{background:#c73535}
