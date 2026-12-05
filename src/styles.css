@@ -858,3 +858,8 @@
 /* Destructive action styling for removing a profile photo */
 .avatar-menu .remove-photo-button{background:#dc4545;color:#fff}
 .avatar-menu .remove-photo-button:hover{background:#c73535}
+
+
+/* Green styling for profile photo actions */
+.avatar-menu>button:not(.remove-photo-button),.avatar-menu>label{background:#2f7548;color:#fff}
+.avatar-menu>button:not(.remove-photo-button):hover,.avatar-menu>label:hover{background:#245f39}
