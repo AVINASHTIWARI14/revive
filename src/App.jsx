@@ -35,6 +35,22 @@ function App({ user: externalUser }) {
   });
   const [profileDraft, setProfileDraft] = useState(profile);
   const [editingProfile, setEditingProfile] = useState(false);
+  const dietDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const todayDietDay = (new Date().getDay() + 6) % 7;
+  const [selectedDietDay, setSelectedDietDay] = useState(todayDietDay);
+  const [weeklyDiet, setWeeklyDiet] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("revive-weekly-diet") || "{}"); }
+    catch { return {}; }
+  });
+  const updateDietMeal = (meal, value) => {
+    setWeeklyDiet(current => ({
+      ...current,
+      [selectedDietDay]: { ...(current[selectedDietDay] || {}), [meal]: value }
+    }));
+  };
+  useEffect(() => {
+    try { localStorage.setItem("revive-weekly-diet", JSON.stringify(weeklyDiet)); } catch {}
+  }, [weeklyDiet]);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const [photoError, setPhotoError] = useState("");
   const [cameraStream, setCameraStream] = useState(null);
@@ -202,9 +218,19 @@ function App({ user: externalUser }) {
   <div className="diet-section-divider"></div>
   <div className="dash-section-heading"><div><h2>Diet</h2></div></div>
   <div className="week-strip-card">
-    <div className="week-strip-heading">This week</div>
+    <div className="week-strip-heading">This week <span>Select a day to plan its meals</span></div>
     <div className="week-strip-days">
-      {Array.from({length:7},(_,index)=>{const today=new Date();const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));const date=new Date(monday);date.setDate(monday.getDate()+index);return <div className={`week-strip-day ${date.toDateString()===today.toDateString()?"active":""}`} key={index}><span>{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][index]}</span><strong>{date.getDate()}</strong></div>;})}
+      {Array.from({length:7},(_,index)=>{const today=new Date();const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));const date=new Date(monday);date.setDate(monday.getDate()+index);return <button type="button" className={`week-strip-day ${selectedDietDay===index?"active":""} ${date.toDateString()===today.toDateString()?"today":""}`} key={index} onClick={()=>setSelectedDietDay(index)} aria-pressed={selectedDietDay===index}><span>{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][index]}</span><strong>{date.getDate()}</strong></button>;})}
+    </div>
+  </div>
+  <div className="daily-diet-editor">
+    <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3></div><small>Saved automatically</small></div>
+    <div className="daily-meal-grid">
+      {[
+        {key:"breakfast",title:"Breakfast",hint:"e.g. Oats, fruit, milk..."},
+        {key:"lunch",title:"Lunch",hint:"e.g. Roti, dal, seasonal sabzi..."},
+        {key:"dinner",title:"Dinner",hint:"e.g. Vegetable khichdi, curd..."}
+      ].map(meal=><label className="daily-meal-card" key={meal.key}><span>{meal.title}</span><textarea value={weeklyDiet[selectedDietDay]?.[meal.key] || ""} onChange={event=>updateDietMeal(meal.key,event.target.value)} placeholder={meal.hint} rows="3"/></label>)}
     </div>
   </div>
 </section>
