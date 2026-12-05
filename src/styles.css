@@ -1193,3 +1193,17 @@ button:focus-within{
   border-color:transparent !important;
   outline:none !important;
 }
+
+
+/* Recipe view stays inside the meal card instead of expanding the grid */
+.meal-option-wrap{position:relative;min-height:205px}
+.meal-option-wrap.recipe-open{background:#24583d;border-color:#24583d}
+.meal-option-wrap.recipe-open .meal-option-card{display:none}
+.meal-option-wrap.recipe-open .meal-recipe-toggle{position:absolute;left:0;right:0;bottom:0;z-index:2;height:42px;padding:10px 14px;background:#f2c94c;color:#29452f;border:0;border-radius:0 0 12px 12px;font-weight:900}
+.meal-option-wrap.recipe-open .meal-recipe-panel{position:absolute;inset:0 0 42px;padding:12px;background:#24583d;display:block;min-height:0}
+.meal-option-wrap.recipe-open .meal-recipe-scroll{height:100%;max-height:none;overflow-y:auto;background:transparent;color:#f2f6ed;padding:4px 8px 10px;scrollbar-color:#a9c69b #315f47}
+.meal-option-wrap.recipe-open .meal-recipe-scroll strong{color:#e5efc9;font-size:12px}
+.meal-option-wrap.recipe-open .meal-recipe-scroll li{color:#f2f6ed}
+.meal-option-wrap.recipe-open .meal-recipe-scroll small{color:#d0dfcd}
+.meal-recipe-toggle{background:#f2c94c;color:#29452f;border-top:0;border-radius:0 0 12px 12px;font-weight:900}
+.meal-recipe-toggle:hover{background:#e9bd35}
