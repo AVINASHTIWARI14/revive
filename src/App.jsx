@@ -15,6 +15,34 @@ const Icon = ({ name, size = 19 }) => {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 };
 
+
+const mealOptions = {
+  breakfast: [
+    {id:"oats-fruit",title:"Oats, nuts & fruit bowl",subtitle:"Fiber-rich · Heart-friendly",portion:"1 medium bowl",calories:320,protein:12,carbs:48,fat:9,image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85"},
+    {id:"moong-chilla",title:"Moong dal chilla",subtitle:"Protein-rich · Savoury",portion:"2 medium chillas",calories:280,protein:17,carbs:35,fat:7,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"idli-sambar",title:"Idli & sambar",subtitle:"Steamed · Balanced",portion:"3 idlis + 1 bowl sambar",calories:310,protein:11,carbs:57,fat:4,image:"https://images.unsplash.com/photo-1589301760014-d929f3979da4?auto=format&fit=crop&w=900&q=85"},
+    {id:"veg-poha",title:"Vegetable poha",subtitle:"Light · Vegetable-packed",portion:"1.5 cups",calories:290,protein:7,carbs:48,fat:8,image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"}
+  ],
+  lunch: [
+    {id:"dal-roti",title:"Dal, roti & seasonal sabzi",subtitle:"Everyday balanced plate",portion:"1 bowl dal + 2 rotis + sabzi",calories:460,protein:19,carbs:68,fat:12,image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85"},
+    {id:"rajma-rice",title:"Rajma & brown rice",subtitle:"Plant protein · Fiber",portion:"1 bowl rajma + 1 cup rice",calories:430,protein:17,carbs:72,fat:8,image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85"},
+    {id:"millet-thali",title:"Millet roti thali",subtitle:"Whole grains · Seasonal vegetables",portion:"2 rotis + dal + vegetables",calories:440,protein:16,carbs:65,fat:11,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"grilled-paneer",title:"Paneer & vegetable bowl",subtitle:"Protein-rich vegetarian",portion:"1 large bowl",calories:410,protein:24,carbs:34,fat:18,image:"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85"}
+  ],
+  dinner: [
+    {id:"khichdi",title:"Moong dal vegetable khichdi",subtitle:"Comforting · Easy to customise",portion:"1.5 bowls + curd",calories:360,protein:15,carbs:56,fat:8,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"soup-roti",title:"Vegetable soup & roti",subtitle:"Light · Vegetable-rich",portion:"1 bowl soup + 2 rotis",calories:330,protein:11,carbs:52,fat:7,image:"https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=85"},
+    {id:"tofu-bowl",title:"Tofu & sautéed vegetables",subtitle:"Protein-rich · Lower-carb option",portion:"1 large bowl",calories:340,protein:22,carbs:25,fat:16,image:"https://images.unsplash.com/photo-1512621776951-a57141f2e?auto=format&fit=crop&w=900&q=85"},
+    {id:"curd-rice",title:"Curd rice & vegetable side",subtitle:"Simple · Mild flavour",portion:"1 bowl + vegetables",calories:350,protein:10,carbs:54,fat:9,image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85"}
+  ],
+  snacks: [
+    {id:"fruit-nuts",title:"Seasonal fruit & nuts",subtitle:"Fiber · Healthy fats",portion:"1 fruit + 15 g nuts",calories:190,protein:5,carbs:25,fat:10,image:"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=85"},
+    {id:"sprouts",title:"Mixed sprouts chaat",subtitle:"Plant protein · Fresh",portion:"1 medium bowl",calories:160,protein:11,carbs:25,fat:3,image:"https://images.unsplash.com/photo-1512621776951-a57141f2e?auto=format&fit=crop&w=900&q=85"},
+    {id:"buttermilk",title:"Buttermilk & roasted chana",subtitle:"Refreshing · Protein + fiber",portion:"1 glass + 25 g chana",calories:170,protein:8,carbs:22,fat:5,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"},
+    {id:"yogurt-bowl",title:"Plain yogurt & berries",subtitle:"Calcium · Protein",portion:"1 bowl",calories:150,protein:10,carbs:18,fat:4,image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"}
+  ]
+};
+
 function App({ user: externalUser }) {
   const [demoUser, setDemoUser] = useState(() => {
     try { return JSON.parse(localStorage.getItem('revive-demo-user') || 'null'); }
@@ -229,37 +257,32 @@ function App({ user: externalUser }) {
     </div>
   </div>
   <div className="daily-diet-editor">
-    <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3><p>Build a balanced day, one meal at a time.</p></div><small><span className="diet-saved-dot"></span> Saved automatically</small></div>
+    <div className="daily-diet-heading"><div><span>YOUR MEAL PLAN</span><h3>{dietDays[selectedDietDay]}</h3><p>Choose a healthy option for each meal. Nutrition updates automatically.</p></div><small><span className="diet-saved-dot"></span> Saved automatically</small></div>
     <div className="daily-diet-summary">
-      <div><span>PLANNED CALORIES</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong></div>
+      <div><span>DAILY CALORIES</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.calories)||0),0).toLocaleString("en-IN")} <small>kcal</small></strong></div>
       <div><span>PROTEIN</span><strong>{["breakfast","lunch","dinner","snacks"].reduce((sum,key)=>sum+(Number(weeklyDiet[selectedDietDay]?.[key]?.protein)||0),0)} <small>g</small></strong></div>
-      <div><span>MEALS PLANNED</span><strong>{["breakfast","lunch","dinner","snacks"].filter(key=>String(weeklyDiet[selectedDietDay]?.[key]?.description || (typeof weeklyDiet[selectedDietDay]?.[key] === "string" ? weeklyDiet[selectedDietDay][key] : "")).trim()).length} <small>/ 4</small></strong></div>
+      <div><span>MEALS SELECTED</span><strong>{["breakfast","lunch","dinner","snacks"].filter(key=>!!weeklyDiet[selectedDietDay]?.[key]?.id).length} <small>/ 4</small></strong></div>
     </div>
     <div className="daily-meal-stack">
       {[
-        {key:"breakfast",title:"Breakfast",time:"7:00 – 9:00 AM",hint:"e.g. Vegetable poha, curd and a seasonal fruit"},
-        {key:"lunch",title:"Lunch",time:"12:30 – 2:00 PM",hint:"e.g. 2 rotis, dal, seasonal sabzi and salad"},
-        {key:"dinner",title:"Dinner",time:"7:00 – 8:30 PM",hint:"e.g. Moong dal khichdi, vegetables and curd"},
-        {key:"snacks",title:"Snacks & hydration",time:"Between meals",hint:"e.g. A handful of nuts, fruit, buttermilk"}
+        {key:"breakfast",title:"Breakfast",time:"7:00 – 9:00 AM",icon:"☀"},
+        {key:"lunch",title:"Lunch",time:"12:30 – 2:00 PM",icon:"◉"},
+        {key:"dinner",title:"Dinner",time:"7:00 – 8:30 PM",icon:"☾"},
+        {key:"snacks",title:"Snacks & hydration",time:"Between meals",icon:"✦"}
       ].map(meal=>{
-        const raw=weeklyDiet[selectedDietDay]?.[meal.key];
-        const data=typeof raw==="string"?{description:raw}:(raw||{});
-        return <article className={`daily-meal-card ${data.completed?"meal-completed":""}`} key={meal.key}>
-          <div className="daily-meal-card-top"><div><span className="daily-meal-number">{["breakfast","lunch","dinner","snacks"].indexOf(meal.key)+1}</span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><label className="meal-complete-toggle"><input type="checkbox" checked={!!data.completed} onChange={e=>updateDietMeal(meal.key,"completed",e.target.checked)}/><span>{data.completed?"Completed":"Mark done"}</span></label></div>
-          <label className="meal-description-field">Meal / food items<textarea value={data.description||""} onChange={e=>updateDietMeal(meal.key,"description",e.target.value)} placeholder={meal.hint} rows="2"/></label>
-          <div className="meal-detail-grid">
-            <label>Time<input type="time" value={data.time||""} onChange={e=>updateDietMeal(meal.key,"time",e.target.value)}/></label>
-            <label>Portion size<input value={data.portion||""} onChange={e=>updateDietMeal(meal.key,"portion",e.target.value)} placeholder="e.g. 1 bowl / 2 rotis"/></label>
-            <label>Calories (kcal)<input type="number" min="0" value={data.calories||""} onChange={e=>updateDietMeal(meal.key,"calories",e.target.value)} placeholder="e.g. 350"/></label>
-            <label>Protein (g)<input type="number" min="0" value={data.protein||""} onChange={e=>updateDietMeal(meal.key,"protein",e.target.value)} placeholder="e.g. 12"/></label>
-            <label>Carbs (g)<input type="number" min="0" value={data.carbs||""} onChange={e=>updateDietMeal(meal.key,"carbs",e.target.value)} placeholder="e.g. 45"/></label>
-            <label>Fat (g)<input type="number" min="0" value={data.fat||""} onChange={e=>updateDietMeal(meal.key,"fat",e.target.value)} placeholder="e.g. 10"/></label>
+        const selected=weeklyDiet[selectedDietDay]?.[meal.key]||{};
+        return <section className="meal-choice-section" key={meal.key}>
+          <div className="meal-choice-heading"><div><span className="meal-choice-icon">{meal.icon}</span><div><h4>{meal.title}</h4><small>{meal.time}</small></div></div><span className="meal-choice-count">{selected.id?"1 selected":"Choose 1 option"}</span></div>
+          <div className="meal-choice-grid">
+            {mealOptions[meal.key].map(option=><button type="button" key={option.id} className={`meal-option-card ${selected.id===option.id?"selected":""}`} style={{backgroundImage:`linear-gradient(180deg,rgba(10,24,15,.05) 5%,rgba(8,23,14,.82) 100%),url("${option.image}")`}} onClick={()=>updateDietMeal(meal.key,"selection",{...option,completed:selected.completed||false})} aria-pressed={selected.id===option.id}>
+              <span className="meal-option-check">{selected.id===option.id?"✓":"＋"}</span><span className="meal-option-copy"><strong>{option.title}</strong><small>{option.subtitle}</small><span className="meal-option-macros">{option.calories} kcal · P {option.protein}g · C {option.carbs}g · F {option.fat}g</span></span>
+            </button>)}
           </div>
-          <label className="meal-notes-field">Notes / ingredients / preparation<textarea value={data.notes||""} onChange={e=>updateDietMeal(meal.key,"notes",e.target.value)} placeholder="Add ingredients, dietary preferences, or preparation notes..." rows="2"/></label>
-        </article>;
+          {selected.id && <div className="selected-meal-detail"><div><strong>Selected: {selected.title}</strong><span>{selected.portion} · Approx. {selected.calories} kcal</span></div><label><input type="checkbox" checked={!!selected.completed} onChange={e=>updateDietMeal(meal.key,"selection",{...selected,completed:e.target.checked})}/> Mark completed</label><button type="button" onClick={()=>updateDietMeal(meal.key,"selection",{})}>Remove</button></div>}
+        </section>;
       })}
     </div>
-    <p className="diet-planner-disclaimer">Nutrition values are entered manually and are estimates, not medical targets. Individual needs vary; consult a qualified professional for condition-specific dietary advice.</p>
+    <p className="diet-planner-disclaimer">Nutrition values are approximate per suggested serving and can vary by recipe, ingredients and portion size. These options are general ideas, not personalised medical diets.</p>
   </div>
 </section>
 {editingProfile && <div className="profile-modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setEditingProfile(false); }}><form className="profile-modal" onSubmit={saveProfile}><div className="profile-modal-heading"><div><h2>Personal health profile</h2></div><button type="button" className="modal-close" onClick={() => setEditingProfile(false)} aria-label="Close">×</button></div><div className="profile-form-grid"><label>Full name<input value={profileDraft.name} onChange={e => setProfileDraft({...profileDraft,name:e.target.value})} placeholder="Enter full name"/></label><label>Age<input type="number" min="1" max="120" value={profileDraft.age} onChange={e => setProfileDraft({...profileDraft,age:e.target.value})} placeholder="Years"/></label><label>Gender<select value={profileDraft.gender || ""} onChange={e => setProfileDraft({...profileDraft,gender:e.target.value})}><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></label><label>Weight (kg)<input type="number" min="1" step="0.1" value={profileDraft.weight} onChange={e => setProfileDraft({...profileDraft,weight:e.target.value})} placeholder="e.g. 65"/></label><label>Height (cm)<input type="number" min="1" step="0.1" value={profileDraft.height} onChange={e => setProfileDraft({...profileDraft,height:e.target.value})} placeholder="e.g. 165"/></label><label>Blood group<select value={profileDraft.bloodGroup} onChange={e => setProfileDraft({...profileDraft,bloodGroup:e.target.value})}><option value="">Select blood group</option>{["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(group => <option key={group}>{group}</option>)}</select></label></div><p className="profile-privacy-note">Your details are saved in this browser on this device. BMI is calculated from height and weight.</p><div className="profile-modal-actions"><button type="button" className="modal-cancel" onClick={() => setEditingProfile(false)}>Cancel</button><button type="submit" className="modal-save">Save profile <Icon name="arrow" size={15}/></button></div></form></div>}
