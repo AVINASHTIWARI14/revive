@@ -1207,3 +1207,9 @@ button:focus-within{
 .meal-option-wrap.recipe-open .meal-recipe-scroll small{color:#d0dfcd}
 .meal-recipe-toggle{background:#f2c94c;color:#29452f;border-top:0;border-radius:0 0 12px 12px;font-weight:900}
 .meal-recipe-toggle:hover{background:#e9bd35}
+
+/* Prevent an opened recipe from collapsing when its grid row has a single card */
+.meal-option-wrap.recipe-open{height:205px;min-height:205px;flex:0 0 205px}
+@media(max-width:560px){
+  .meal-option-wrap.recipe-open{height:190px;min-height:190px;flex-basis:190px}
+}
