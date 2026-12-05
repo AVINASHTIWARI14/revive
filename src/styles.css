@@ -1135,4 +1135,5 @@
 
 
 /* Make weekday labels larger and bold */
-.week-strip-day span{font-size:36px;font-weight:900}
+.week-strip-day span{font-size:30px;font-weight:900}
+.week-strip-day strong{font-size:20px;font-weight:800}
