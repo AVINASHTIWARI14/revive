@@ -1137,3 +1137,16 @@
 /* Make weekday labels larger and bold */
 .week-strip-day span{font-size:30px;font-weight:900}
 .week-strip-day strong{font-size:20px;font-weight:800}
+
+
+/* Remove visible outline rings from buttons while preserving their fill colors */
+button:focus,
+button:focus-visible,
+.week-strip-day.active,
+.diet-preference-switch button.active,
+.meal-option-card.selected,
+.diet-mode-button.active,
+.meal-mode-actions button.active{
+  outline:none !important;
+  box-shadow:none !important;
+}
