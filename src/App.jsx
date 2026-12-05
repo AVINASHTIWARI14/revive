@@ -264,7 +264,7 @@ function App({ user: externalUser }) {
   <div className="diet-section-divider"></div>
   <div className="dash-section-heading diet-heading-row"><div><h2>Diet</h2></div><div className="diet-preference-switch" role="group" aria-label="Food preference"><button type="button" className={dietPreference==="veg"?"active veg":"veg"} onClick={()=>setDietPreference("veg")} aria-pressed={dietPreference==="veg"}>Veg</button><button type="button" className={dietPreference==="egg"?"active egg":"egg"} onClick={()=>setDietPreference("egg")} aria-pressed={dietPreference==="egg"}>Eggetarian</button><button type="button" className={dietPreference==="nonveg"?"active nonveg":"nonveg"} onClick={()=>setDietPreference("nonveg")} aria-pressed={dietPreference==="nonveg"}>Non-Veg</button></div></div>
   <div className="week-strip-card">
-    <div className="week-strip-heading">This week <span>Select a day to plan its meals</span></div>
+    <div className="week-strip-heading">This week</div>
     <div className="week-strip-days">
       {Array.from({length:7},(_,index)=>{const today=new Date();const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));const date=new Date(monday);date.setDate(monday.getDate()+index);return <button type="button" className={`week-strip-day ${selectedDietDay===index?"active":""} ${date.toDateString()===today.toDateString()?"today":""}`} key={index} onClick={()=>setSelectedDietDay(index)} aria-pressed={selectedDietDay===index}><span>{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][index]}</span><strong>{date.getDate()}</strong></button>;})}
     </div>
