@@ -1090,3 +1090,18 @@
   color:#fff;
   box-shadow:0 0 0 3px rgba(163,55,49,.18);
 }
+
+
+/* Green treatment for the weekly meal planner card */
+.week-strip-card{
+  background:#e5f0e2;
+  border:1px solid #c7ddc2;
+  box-shadow:0 8px 24px rgba(42,70,48,.07);
+}
+.week-strip-heading{color:#285c37}
+.week-strip-day{background:rgba(255,255,255,.68);color:#54735a}
+.week-strip-day strong{color:#315b3a}
+.week-strip-day:hover{background:#d2e6cf;border-color:#a9c9a4}
+.week-strip-day.active{background:#2f7548;color:#fff;border-color:#245f39}
+.week-strip-day.active strong{color:#fff}
+.week-strip-day.today:not(.active){border-color:#8fb58b}
