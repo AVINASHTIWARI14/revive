@@ -889,3 +889,8 @@
 .diet-section .dash-section-heading{margin-bottom:18px}
 .diet-section .dash-section-heading h2{font-size:25px}
 @media(max-width:700px){.diet-section{margin:26px 0 34px}.diet-section-divider{margin-bottom:22px}}
+
+
+/* Matching divider at the end of the diet section */
+.diet-section::after{content:"";display:block;height:1px;width:100%;margin-top:30px;background:linear-gradient(90deg,rgba(58,112,69,.08),rgba(58,112,69,.32),rgba(58,112,69,.08))}
+@media(max-width:700px){.diet-section::after{margin-top:24px}}
