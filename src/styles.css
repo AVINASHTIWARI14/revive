@@ -1156,9 +1156,13 @@ button:focus-within{
 .daily-macros h4{margin:0 0 18px;color:#263d2b;font-size:19px;font-weight:800;letter-spacing:.1px;text-transform:capitalize}
 .daily-diet-stats-inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
 .daily-macro-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-.daily-macro-item strong{color:#245b35;font-size:clamp(48px,5vw,76px);font-weight:800;line-height:1;letter-spacing:-2.5px;font-variant-numeric:tabular-nums}
-.daily-macro-item strong small{font-size:clamp(18px,1.7vw,25px);font-weight:650;letter-spacing:-.3px;color:#245b35}
+.daily-macro-item strong{color:#245b35;font-size:clamp(48px,5vw,76px);font-weight:800;line-height:1;letter-spacing:-2.5px;font-variant-numeric:tabular-nums;transition:color .2s}
+.daily-macro-item strong small{font-size:clamp(18px,1.7vw,25px);font-weight:650;letter-spacing:-.3px;color:inherit}
 .daily-macro-item span{font-size:15px;font-weight:500;letter-spacing:0;color:#171d18}
+.daily-macro-item.good strong{color:#218044}
+.daily-macro-item.low strong,.daily-macro-item.high strong{color:#d0443e}
+.daily-macro-item em{margin-top:3px;color:#788579;font-size:11px;font-style:normal;line-height:1.4}
+.daily-macros-note{margin:14px 0 0;color:#899489;font-size:10px;line-height:1.5}
 @media(max-width:560px){
   .daily-macros{margin-bottom:20px}
   .daily-macros h4{font-size:17px;margin-bottom:14px}
