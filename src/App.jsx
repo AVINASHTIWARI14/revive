@@ -235,12 +235,15 @@ function App({ user: externalUser }) {
   const toggleDietPreference = (preference) => setDietPreferences(current => {
     if (preference === "all") return ["all"];
     const selected = current.includes("all") ? [] : [...current];
-    let next = selected.includes(preference)
-      ? selected.filter(item => item !== preference)
-      : [...selected, preference];
-    if (next.includes("nonveg") && !next.includes("egg")) next.push("egg");
-    if (next.includes("veg") && next.includes("egg") && next.includes("nonveg")) return ["all"];
-    return next.length ? next : ["all"];
+    if (selected.includes(preference)) {
+      if (selected.length === 1) return current;
+      const remaining = selected.filter(item => item !== preference);
+      return remaining.length ? remaining : current;
+    }
+    const updated = [...selected, preference];
+    if (updated.includes("nonveg") && !updated.includes("egg")) updated.push("egg");
+    if (updated.includes("veg") && updated.includes("egg") && updated.includes("nonveg")) return ["all"];
+    return updated;
   });
   const [mealModes, setMealModes] = useState({});
   const [openRecipes, setOpenRecipes] = useState({});
