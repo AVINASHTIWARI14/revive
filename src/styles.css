@@ -1606,7 +1606,7 @@ button:focus-within{
 
 /* Daily macro goal boosters */
 .macro-boosters{margin:18px 0 8px}
-.macro-boosters-toggle{border:0;border-radius:999px;background:#f2c94c;color:#263d2b;padding:11px 18px;font:600 13px inherit;cursor:pointer;transition:background .2s}
+.macro-boosters-toggle{border:0;border-radius:999px;background:#f2c94c;color:#263d2b;padding:11px 18px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
 .macro-boosters-toggle:hover{background:#e8bb37}
 .macro-boosters-panel{margin-top:12px;padding:16px;border:1px solid #c9ddc4;border-radius:16px;background:#f8fbf6}
 .macro-boosters-panel h5{margin:0 0 10px;color:#244d30;font-size:15px}
