@@ -235,13 +235,12 @@ function App({ user: externalUser }) {
   const toggleDietPreference = (preference) => setDietPreferences(current => {
     if (preference === "all") return ["all"];
     const selected = current.includes("all") ? [] : [...current];
-    if (selected.includes(preference)) {
-      const next = selected.filter(item => item !== preference);
-      return next.length ? next : ["all"];
-    }
-    const next = [...selected, preference];
-    if (preference === "nonveg" && !next.includes("egg")) next.push("egg");
-    return next;
+    let next = selected.includes(preference)
+      ? selected.filter(item => item !== preference)
+      : [...selected, preference];
+    if (next.includes("nonveg") && !next.includes("egg")) next.push("egg");
+    if (next.includes("veg") && next.includes("egg") && next.includes("nonveg")) return ["all"];
+    return next.length ? next : ["all"];
   });
   const [mealModes, setMealModes] = useState({});
   const [openRecipes, setOpenRecipes] = useState({});
@@ -593,7 +592,7 @@ function App({ user: externalUser }) {
 <section className="profile-overview"><div className="profile-avatar-wrap" ref={avatarMenuRef}><button className="profile-avatar" type="button" onClick={() => { setAvatarMenuOpen(open => !open); setPhotoError(""); }} aria-label="Change profile photo" aria-expanded={avatarMenuOpen}>{profile.photoDataUrl ? <img src={profile.photoDataUrl} alt="Your profile"/> : <Icon name="users" size={25}/>}<span className="avatar-camera"><Icon name="plus" size={15}/></span></button>{avatarMenuOpen && <div className="avatar-menu"><strong>Profile photo</strong>{cameraStream ? <div className="camera-panel"><video ref={videoRef} autoPlay playsInline muted/><div className="camera-actions"><button type="button" onClick={captureCameraPhoto}>Capture photo</button><button type="button" onClick={closeCamera}>Cancel</button></div></div> : <><button type="button" onClick={startCamera}><Icon name="camera" size={17}/> Take a photo</button><label><Icon name="plus" size={17}/> Choose from device<input type="file" accept="image/*" onChange={saveProfilePhoto}/></label>{profile.photoDataUrl && <button type="button" className="remove-photo-button" onClick={removeProfilePhoto}>Remove photo</button>}</>}{photoError && <small>{photoError}</small>}</div>}</div><div className="profile-main"><h2>{profile.name || "Your profile"}{profile.gender && <span className="profile-gender"> ({profile.gender})</span>}</h2><p>{profile.age ? `Age ${profile.age}` : "Age not added"}</p></div><div className="profile-actions"><button className="outline-action profile-edit" type="button" onClick={() => { setProfileDraft(profile); setEditingProfile(true); }}>{profile.name || profile.age ? "Edit profile" : "Complete profile"} <Icon name="arrow" size={15}/></button></div><div className="profile-stats"><div><span>WEIGHT</span><strong>{profile.weight || "—"} <small>kg</small></strong></div><div><span>HEIGHT</span><strong>{profile.height || "—"} <small>cm</small></strong></div><div className="bmi-stat"><span>BMI</span><strong>{bmi}</strong><small className={`bmi-status ${bmiClass}`}>{bmiCategory}</small></div><div><span>BLOOD GROUP</span><strong>{profile.bloodGroup || "—"}</strong></div></div></section>
 <section className="diet-section">
   <div className="diet-section-divider"></div>
-  <div className="dash-section-heading diet-heading-row"><div><h2>Diet</h2></div><div className="diet-preference-switch" role="group" aria-label="Food preference"><button type="button" className={dietPreferences.includes("all")?"active all":"all"} onClick={()=>toggleDietPreference("all")} aria-pressed={dietPreferences.includes("all")}>All</button><button type="button" className={dietPreferences.includes("veg")?"active veg":"veg"} onClick={()=>toggleDietPreference("veg")} aria-pressed={dietPreferences.includes("veg")}>Veg</button><button type="button" className={dietPreferences.includes("egg")?"active egg":"egg"} onClick={()=>toggleDietPreference("egg")} aria-pressed={dietPreferences.includes("egg")}>Egg</button><button type="button" className={dietPreferences.includes("nonveg")?"active nonveg":"nonveg"} onClick={()=>toggleDietPreference("nonveg")} aria-pressed={dietPreferences.includes("nonveg")}>Non-Veg</button></div></div>
+  <div className="dash-section-heading diet-heading-row"><div><h2>Diet</h2></div><div className="diet-preference-switch" role="group" aria-label="Food preference"><button type="button" className={dietPreferences.includes("all")?"active all":"all"} onClick={()=>toggleDietPreference("all")} aria-pressed={dietPreferences.includes("all")}>All</button><button type="button" className={dietPreferences.includes("all") || dietPreferences.includes("veg")?"active veg":"veg"} onClick={()=>toggleDietPreference("veg")} aria-pressed={dietPreferences.includes("all") || dietPreferences.includes("veg")}>Veg</button><button type="button" className={dietPreferences.includes("all") || dietPreferences.includes("egg")?"active egg":"egg"} onClick={()=>toggleDietPreference("egg")} aria-pressed={dietPreferences.includes("all") || dietPreferences.includes("egg")}>Egg</button><button type="button" className={dietPreferences.includes("all") || dietPreferences.includes("nonveg")?"active nonveg":"nonveg"} onClick={()=>toggleDietPreference("nonveg")} aria-pressed={dietPreferences.includes("all") || dietPreferences.includes("nonveg")}>Non-Veg</button></div></div>
   <div className="week-strip-card">
     <div className="week-strip-heading">This week</div>
     <div className="week-strip-days">
