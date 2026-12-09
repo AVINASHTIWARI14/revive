@@ -1249,3 +1249,15 @@ button:focus-within{
 .meal-option-wrap.recipe-veg .meal-diet-tag{background:rgba(47,117,72,.92)}
 .meal-option-wrap.recipe-egg .meal-diet-tag{background:rgba(242,201,76,.96);color:#29452f}
 .meal-option-wrap.recipe-nonveg .meal-diet-tag{background:rgba(217,75,69,.94);color:#fff}
+
+
+/* Stack logout directly beneath Edit profile inside the profile card */
+.profile-actions{grid-column:3;grid-row:1;justify-self:end;align-self:center;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.profile-actions .profile-edit{justify-self:stretch}
+.profile-logout-button{width:100%;min-height:38px;transform:none}
+.profile-logout-button:hover{transform:none}
+@media(max-width:700px){
+  .profile-actions{grid-column:1/-1;grid-row:auto;justify-self:start;align-items:flex-start}
+  .profile-actions .profile-edit{grid-column:auto}
+  .profile-logout-button{width:auto}
+}
