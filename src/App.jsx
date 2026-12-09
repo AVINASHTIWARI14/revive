@@ -277,6 +277,10 @@ function App({ user: externalUser }) {
       const response = await fetch("/api/recipes/from-ingredients", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ingredients,mealType:mealKey,dietPreference:dietPreferences.includes("all")?"all":dietPreferences.join(", ")})});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not generate a recipe. Please try again.");
+      if (data.message) {
+        setIngredientConversations(v => ({...v,[mealKey]:[...(v[mealKey]||[]),{role:"greeting",text:data.message}]}));
+        return;
+      }
       setIngredientGenerated(v => ({...v,[mealKey]:data.recipe}));
       setIngredientConversations(v => ({...v,[mealKey]:[...(v[mealKey]||[]),{role:"luu",recipe:data.recipe}]}));
     } catch (error) {
