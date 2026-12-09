@@ -795,7 +795,7 @@ function App({ user: externalUser }) {
       <div className="daily-steps-content">
         <h3>Daily Step Goal</h3>
         <p>Scroll to choose a comfortable daily walking target.</p>
-        <div className="daily-steps-value"><strong>{dailyStepGoal.toLocaleString("en-IN")}</strong><span>steps / day</span></div>
+        <div className="daily-steps-value"><strong style={{color:dailyStepGoal<=4000?"#d94b45":dailyStepGoal<=7500?"#d5a21f":"#2f7548"}}>{dailyStepGoal.toLocaleString("en-IN")}</strong><span>steps / day</span></div>
         <input className="daily-steps-range" type="range" min="1000" max="12000" step="500" value={dailyStepGoal} aria-label="Daily step goal" onChange={e => { const next = Number(e.target.value); setDailyStepGoal(next); localStorage.setItem("revive-daily-step-goal", String(next)); }}/>
         <div className="daily-steps-scale"><span>1,000</span><span>6,000</span><span>12,000</span></div>
       </div>
