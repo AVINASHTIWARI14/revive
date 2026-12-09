@@ -312,8 +312,9 @@ function App({ user: externalUser }) {
     : null;
   const maintenanceCalories = bmrEstimate ? Math.round(bmrEstimate*1.2) : null;
   const proteinTarget = profileWeight>0 ? Math.ceil(profileWeight*(profileAge>=65 ? 1 : 0.8)) : null;
+  const calorieDifference = maintenanceCalories ? Math.abs(dailyCalories-maintenanceCalories) : null;
   const calorieValueStatus = maintenanceCalories
-    ? (Math.abs(dailyCalories-maintenanceCalories)<=Math.max(25,maintenanceCalories*0.02) ? "good" : dailyCalories>maintenanceCalories ? "high" : "low")
+    ? (calorieDifference<=Math.max(25,maintenanceCalories*0.02) ? "good" : calorieDifference<=300 ? "warning" : dailyCalories>maintenanceCalories ? "high" : "low")
     : "unknown";
   const proteinStatus = proteinTarget ? (dailyProtein>=proteinTarget ? "good" : "low") : "unknown";
   const [macroBoostersOpen, setMacroBoostersOpen] = useState(false);
