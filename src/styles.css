@@ -1497,19 +1497,19 @@ button:focus-within{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 -3px 14px rgba(255,255,255,.12);
 }
 .meal-option-wrap.recipe-veg .meal-recipe-toggle{
-  background:rgba(47,117,72,.23);
-  color:#285b36;
-  border-color:rgba(255,255,255,.52);
-}
-.meal-option-wrap.recipe-egg .meal-recipe-toggle{
-  background:rgba(242,201,76,.28);
-  color:#6b4c08;
+  background:rgba(47,117,72,.52);
+  color:#fff;
   border-color:rgba(255,255,255,.58);
 }
+.meal-option-wrap.recipe-egg .meal-recipe-toggle{
+  background:rgba(242,201,76,.58);
+  color:#4e3908;
+  border-color:rgba(255,255,255,.62);
+}
 .meal-option-wrap.recipe-nonveg .meal-recipe-toggle{
-  background:rgba(217,75,69,.24);
-  color:#9e302b;
-  border-color:rgba(255,255,255,.52);
+  background:rgba(217,75,69,.54);
+  color:#fff;
+  border-color:rgba(255,255,255,.58);
 }
 .meal-diet-tag{
   border:1px solid rgba(255,255,255,.58);
