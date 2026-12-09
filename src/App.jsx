@@ -319,18 +319,18 @@ function App({ user: externalUser }) {
   const proteinGap = proteinTarget ? Math.max(0, proteinTarget - dailyProtein) : 0;
   const canShowMacroBoosters = (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02)) || proteinGap > 0;
   const macroFillerOptions = [
-    { id:"curd-bowl", name:"Plain curd", portion:"200 g bowl", calories:120, protein:7, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
-    { id:"roasted-chana", name:"Roasted chana", portion:"50 g handful", calories:190, protein:10, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
-    { id:"paneer-bites", name:"Paneer", portion:"50 g", calories:132, protein:9, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
-    { id:"milk-glass", name:"Milk", portion:"250 ml glass", calories:150, protein:8, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
-    { id:"boiled-eggs", name:"Boiled eggs", portion:"2 eggs", calories:144, protein:12, diets:["egg","nonveg","all"], helps:["protein","calories"] },
-    { id:"chicken-bites", name:"Cooked chicken", portion:"75 g", calories:125, protein:23, diets:["nonveg","all"], helps:["protein"] },
-    { id:"banana-nuts", name:"Banana with nuts", portion:"1 banana + 15 g nuts", calories:190, protein:4, diets:["veg","egg","nonveg","all"], helps:["calories"] },
-    { id:"peanut-chikki", name:"Peanut chikki", portion:"1 small piece (30 g)", calories:160, protein:5, diets:["veg","egg","nonveg","all"], helps:["calories"] }
+    { id:"curd-bowl", name:"Plain curd", portion:"200 g bowl", calories:120, protein:7, diets:["veg","egg","nonveg"], helps:["protein","calories"] },
+    { id:"roasted-chana", name:"Roasted chana", portion:"50 g handful", calories:190, protein:10, diets:["veg","egg","nonveg"], helps:["protein","calories"] },
+    { id:"paneer-bites", name:"Paneer", portion:"50 g", calories:132, protein:9, diets:["veg","egg","nonveg"], helps:["protein","calories"] },
+    { id:"milk-glass", name:"Milk", portion:"250 ml glass", calories:150, protein:8, diets:["veg","egg","nonveg"], helps:["protein","calories"] },
+    { id:"boiled-eggs", name:"Boiled eggs", portion:"2 eggs", calories:144, protein:12, diets:["egg","nonveg"], helps:["protein","calories"] },
+    { id:"chicken-bites", name:"Cooked chicken", portion:"75 g", calories:125, protein:23, diets:["nonveg"], helps:["protein"] },
+    { id:"banana-nuts", name:"Banana with nuts", portion:"1 banana + 15 g nuts", calories:190, protein:4, diets:["veg","egg","nonveg"], helps:["calories"] },
+    { id:"peanut-chikki", name:"Peanut chikki", portion:"1 small piece (30 g)", calories:160, protein:5, diets:["veg","egg","nonveg"], helps:["calories"] }
   ];
-  const activeDietTypes = dietPreferences.includes("all") ? ["all"] : dietPreferences;
+  const activeDietTypes = dietPreferences.includes("all") ? ["veg","egg","nonveg"] : dietPreferences;
   const visibleMacroFillers = macroFillerOptions.filter(item =>
-    (item.diets.includes("all") || activeDietTypes.some(type => item.diets.includes(type))) &&
+    activeDietTypes.some(type => item.diets.includes(type)) &&
     ((proteinGap > 0 && item.helps.includes("protein")) || (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02) && item.helps.includes("calories")))
   );
   const addMacroFiller = (item) => {
