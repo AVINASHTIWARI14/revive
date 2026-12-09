@@ -1675,3 +1675,51 @@ button:focus-within{
 .custom-meal-simple .custom-meal-save{width:100%;min-height:54px;margin-top:20px;border-radius:13px;background:#24583a;color:#fff;font-size:16px}
 .custom-meal-simple .custom-meal-save:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:420px){.custom-meal-simple{padding:15px}}
+
+
+/* Senior-friendly adjustable daily step goal scale */
+.daily-steps-card{
+  grid-column:1/-1;
+  min-height:0;
+  padding:22px;
+}
+.daily-steps-content{min-width:0;width:100%}
+.daily-steps-content h3{font-size:15px;margin:1px 0 6px}
+.daily-steps-content p{font-size:12px;line-height:1.5}
+.daily-steps-value{display:flex;align-items:baseline;gap:9px;margin:15px 0 8px}
+.daily-steps-value strong{color:#285b3a;font:800 32px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.daily-steps-value span{color:#718071;font-size:12px;font-weight:650}
+.daily-steps-range{
+  display:block;
+  width:100%;
+  height:34px;
+  margin:4px 0 0;
+  padding:0;
+  appearance:none;
+  -webkit-appearance:none;
+  background:linear-gradient(to bottom,transparent 15px,#dce8d7 15px,#dce8d7 19px,transparent 19px);
+  cursor:grab;
+  touch-action:pan-y;
+}
+.daily-steps-range:active{cursor:grabbing}
+.daily-steps-range::-webkit-slider-thumb{
+  appearance:none;
+  -webkit-appearance:none;
+  width:25px;height:25px;
+  border:4px solid #fff;
+  border-radius:50%;
+  background:#2f7548;
+  box-shadow:0 1px 6px rgba(25,65,37,.28);
+}
+.daily-steps-range::-moz-range-thumb{
+  width:18px;height:18px;
+  border:4px solid #fff;
+  border-radius:50%;
+  background:#2f7548;
+  box-shadow:0 1px 6px rgba(25,65,37,.28);
+}
+.daily-steps-scale{display:flex;justify-content:space-between;color:#829082;font-size:11px;font-weight:650}
+@media(max-width:560px){
+  .daily-steps-card{padding:18px;gap:10px}
+  .daily-steps-value strong{font-size:29px}
+}
