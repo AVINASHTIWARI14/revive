@@ -350,11 +350,12 @@ function App({ user: externalUser }) {
           const trailing = source.match(/\s*$/)?.[0] || "";
           const content = source.slice(leading.length, source.length - trailing.length);
           const result = await translateText(content);
-          if (active && textNode.isConnected) textNode.nodeValue = leading + result + trailing;
+          const translatedValue = leading + result + trailing;
+          if (active && textNode.isConnected && textNode.nodeValue !== translatedValue) textNode.nodeValue = translatedValue;
         }),
         ...attributes.map(async item => {
           const result = await translateText(item.source);
-          if (active && item.element.isConnected) item.element.setAttribute(item.attribute, result);
+          if (active && item.element.isConnected && item.element.getAttribute(item.attribute) !== result) item.element.setAttribute(item.attribute, result);
         })
       ];
       await Promise.all(jobs);
