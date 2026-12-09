@@ -314,6 +314,32 @@ function App({ user: externalUser }) {
     ? (Math.abs(dailyCalories-maintenanceCalories)<=Math.max(25,maintenanceCalories*0.02) ? "good" : dailyCalories>maintenanceCalories ? "high" : "low")
     : "unknown";
   const proteinStatus = proteinTarget ? (dailyProtein>=proteinTarget ? "good" : "low") : "unknown";
+  const [macroBoostersOpen, setMacroBoostersOpen] = useState(false);
+  const calorieGap = maintenanceCalories ? Math.max(0, maintenanceCalories - dailyCalories) : 0;
+  const proteinGap = proteinTarget ? Math.max(0, proteinTarget - dailyProtein) : 0;
+  const canShowMacroBoosters = (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02)) || proteinGap > 0;
+  const macroFillerOptions = [
+    { id:"curd-bowl", name:"Plain curd", portion:"200 g bowl", calories:120, protein:7, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
+    { id:"roasted-chana", name:"Roasted chana", portion:"50 g handful", calories:190, protein:10, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
+    { id:"paneer-bites", name:"Paneer", portion:"50 g", calories:132, protein:9, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
+    { id:"milk-glass", name:"Milk", portion:"250 ml glass", calories:150, protein:8, diets:["veg","egg","nonveg","all"], helps:["protein","calories"] },
+    { id:"boiled-eggs", name:"Boiled eggs", portion:"2 eggs", calories:144, protein:12, diets:["egg","nonveg","all"], helps:["protein","calories"] },
+    { id:"chicken-bites", name:"Cooked chicken", portion:"75 g", calories:125, protein:23, diets:["nonveg","all"], helps:["protein"] },
+    { id:"banana-nuts", name:"Banana with nuts", portion:"1 banana + 15 g nuts", calories:190, protein:4, diets:["veg","egg","nonveg","all"], helps:["calories"] },
+    { id:"peanut-chikki", name:"Peanut chikki", portion:"1 small piece (30 g)", calories:160, protein:5, diets:["veg","egg","nonveg","all"], helps:["calories"] }
+  ];
+  const activeDietTypes = dietPreferences.includes("all") ? ["all"] : dietPreferences;
+  const visibleMacroFillers = macroFillerOptions.filter(item =>
+    (item.diets.includes("all") || activeDietTypes.some(type => item.diets.includes(type))) &&
+    ((proteinGap > 0 && item.helps.includes("protein")) || (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02) && item.helps.includes("calories")))
+  );
+  const addMacroFiller = (item) => {
+    const id = `macro-filler-${item.id}-${Date.now()}`;
+    setWeeklyDiet(current => {
+      const day = current[selectedDietDay] || {};
+      return { ...current, [selectedDietDay]: { ...day, luuRecipes: [...(day.luuRecipes || []), { id, title:item.name, subtitle:item.portion, calories:item.calories, protein:item.protein }] } };
+    });
+  };
   const updateDietMeal = (meal, field, value) => {
     setWeeklyDiet(current => {
       const day = current[selectedDietDay] || {};
@@ -663,6 +689,23 @@ function App({ user: externalUser }) {
         <div className={`daily-macro-item ${proteinStatus}`}><strong>{dailyProtein} <small>g</small></strong><span>Protein</span>{proteinTarget ? <em>Target: {proteinTarget} g</em> : <em>Add weight in profile</em>}</div>
         <div className="daily-macro-item"><strong>{mealsSelected} <small>/ 4</small></strong><span>Meals selected</span></div>
       </div>
+      {canShowMacroBoosters && <div className="macro-boosters">
+        <button type="button" className="macro-boosters-toggle" onClick={()=>setMacroBoostersOpen(open=>!open)} aria-expanded={macroBoostersOpen}>
+          {macroBoostersOpen ? "Hide goal boosters" : "Need help reaching your goals? Get food suggestions"}
+        </button>
+        {macroBoostersOpen && <div className="macro-boosters-panel">
+          <h5>Small additions that can help</h5>
+          {calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02) && <p><strong>Calories:</strong> approximately {Math.round(calorieGap)} kcal below your estimated daily target.</p>}
+          {proteinGap > 0 && <p><strong>Protein:</strong> approximately {Math.round(proteinGap)} g below your estimated daily target.</p>}
+          <div className="macro-filler-list">
+            {visibleMacroFillers.map(item=><div className="macro-filler-item" key={item.id}>
+              <div><strong>{item.name}</strong><span>{item.portion} · ~{item.calories} kcal · {item.protein} g protein</span></div>
+              <button type="button" onClick={()=>addMacroFiller(item)}>Add to macros</button>
+            </div>)}
+          </div>
+          <p className="macro-boosters-disclaimer">Estimates vary by brand and portion. Choose foods that suit your appetite, allergies and dietary advice. These are optional additions, not medical recommendations.</p>
+        </div>}
+      </div>}
       <p className="daily-macros-note">Targets are estimates: maintenance calories use the Mifflin–St Jeor equation with a sedentary activity assumption; protein uses 0.8 g/kg for adults and 1.0 g/kg from age 65. Medical conditions may require an individual target.</p>
     </section>
     <div className="daily-meal-stack">
