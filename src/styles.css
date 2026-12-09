@@ -1602,3 +1602,24 @@ button:focus-within{
 
 /* Round all four corners of every Luu reply bubble consistently. */
 .ingredient-chat-row.luu .ingredient-luu-bubble{border-radius:17px!important;}
+
+
+/* Daily macro goal boosters */
+.macro-boosters{margin:18px 0 8px}
+.macro-boosters-toggle{border:0;border-radius:999px;background:#f2c94c;color:#263d2b;padding:11px 18px;font:600 13px inherit;cursor:pointer;transition:background .2s}
+.macro-boosters-toggle:hover{background:#e8bb37}
+.macro-boosters-panel{margin-top:12px;padding:16px;border:1px solid #c9ddc4;border-radius:16px;background:#f8fbf6}
+.macro-boosters-panel h5{margin:0 0 10px;color:#244d30;font-size:15px}
+.macro-boosters-panel>p{margin:6px 0;color:#4b5d4d;font-size:12px;line-height:1.5}
+.macro-filler-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.macro-filler-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #d7e5d2;border-radius:12px;background:#fff;min-width:0}
+.macro-filler-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.macro-filler-item strong{color:#244d30;font-size:13px}
+.macro-filler-item span{color:#6b786c;font-size:11px;line-height:1.4}
+.macro-filler-item button{flex-shrink:0;border:0;border-radius:999px;background:#285d39;color:#fff;padding:8px 11px;font-size:11px;font-weight:650;cursor:pointer}
+.macro-boosters-disclaimer{margin-top:12px!important;color:#7c887c!important;font-size:10px!important}
+@media(max-width:560px){
+  .macro-filler-list{grid-template-columns:1fr}
+  .macro-filler-item{align-items:flex-start}
+  .macro-boosters-toggle{width:100%;line-height:1.4}
+}
