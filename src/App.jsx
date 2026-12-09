@@ -274,9 +274,11 @@ function App({ user: externalUser }) {
     try { localStorage.setItem("revive-weekly-diet", JSON.stringify(weeklyDiet)); } catch {}
   }, [weeklyDiet]);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
-  const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = code; };
+  const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = "en"; document.documentElement.setAttribute("translate", "yes"); };
   useEffect(() => {
-    document.documentElement.lang = language;
+    // Keep the source language accurate so Chrome can detect and offer its built-in page translation.
+    document.documentElement.lang = "en";
+    document.documentElement.setAttribute("translate", "yes");
     const translatePage = () => {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
