@@ -276,34 +276,80 @@ function App({ user: externalUser }) {
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = "en"; document.documentElement.setAttribute("translate", "yes"); };
   useEffect(() => {
-    // Keep the source language accurate so Chrome can detect and offer its built-in page translation.
     document.documentElement.lang = "en";
     document.documentElement.setAttribute("translate", "yes");
-    const translatePage = () => {
+    const originalNodes = new WeakMap();
+    const originalAttributes = new WeakMap();
+    const cache = new Map();
+    let active = true;
+    let applying = false;
+
+    const translateText = async (source) => {
+      if (language === "en") return source;
+      if (language === "hi") return hindiTranslations[source] || source;
+      const key = language + "::" + source;
+      if (cache.has(key)) return cache.get(key);
+      try {
+        const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + encodeURIComponent(language) + "&dt=t&q=" + encodeURIComponent(source);
+        const response = await fetch(url);
+        if (!response.ok) return source;
+        const data = await response.json();
+        const result = Array.isArray(data?.[0]) ? data[0].map(part => part?.[0] || "").join("") : source;
+        cache.set(key, result || source);
+        return result || source;
+      } catch {
+        return source;
+      }
+    };
+
+    const translatePage = async () => {
+      if (applying || !active) return;
+      applying = true;
+      const nodes = [];
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
-        if (!node.nodeValue.trim()) continue;
-        const leading = node.nodeValue.match(/^\s*/)?.[0] || "";
-        const trailing = node.nodeValue.match(/\s*$/)?.[0] || "";
-        const content = node.nodeValue.slice(leading.length, node.nodeValue.length - trailing.length);
-        const translated = translateHindiText(content, language);
-        if (translated !== content) node.nodeValue = leading + translated + trailing;
+        if (!node.nodeValue.trim() || node.parentElement?.closest(".recipe-open")) continue;
+        if (!originalNodes.has(node)) originalNodes.set(node, node.nodeValue);
+        nodes.push(node);
       }
+      const attributes = [];
       document.querySelectorAll("input[placeholder],textarea[placeholder],input[aria-label],button[aria-label],[title]").forEach(element => {
+        if (element.closest(".recipe-open")) return;
         ["placeholder","aria-label","title"].forEach(attribute => {
           const value = element.getAttribute(attribute);
-          if (value) {
-            const translated = translateHindiText(value, language);
-            if (translated !== value) element.setAttribute(attribute, translated);
-          }
+          if (value == null) return;
+          let saved = originalAttributes.get(element);
+          if (!saved) { saved = {}; originalAttributes.set(element, saved); }
+          if (!(attribute in saved)) saved[attribute] = value;
+          attributes.push({element, attribute, source: saved[attribute]});
         });
       });
+
+      const jobs = [
+        ...nodes.map(async textNode => {
+          const source = originalNodes.get(textNode);
+          const leading = source.match(/^\s*/)?.[0] || "";
+          const trailing = source.match(/\s*$/)?.[0] || "";
+          const content = source.slice(leading.length, source.length - trailing.length);
+          const result = await translateText(content);
+          if (active && textNode.isConnected) textNode.nodeValue = leading + result + trailing;
+        }),
+        ...attributes.map(async item => {
+          const result = await translateText(item.source);
+          if (active && item.element.isConnected) item.element.setAttribute(item.attribute, result);
+        })
+      ];
+      await Promise.all(jobs);
+      applying = false;
     };
+
     translatePage();
-    const observer = new MutationObserver(translatePage);
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder","aria-label","title"] });
-    return () => observer.disconnect();
+    const observer = new MutationObserver(() => {
+      if (!applying) translatePage();
+    });
+    observer.observe(document.body, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
+    return () => { active = false; observer.disconnect(); };
   }, [language]);
   useEffect(() => {
     if (!settingsOpen) return;
