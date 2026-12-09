@@ -26,15 +26,16 @@ app.post("/api/recipes/from-ingredients", async (req, res) => {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: `Create one practical Indian ${mealType} recipe using these available ingredients: ${ingredients.trim()}.
+      contents: `First classify the user's message. If it is about available food ingredients, cooking, meals, or asking for a food/recipe suggestion, set intent to "recipe" and create one practical Indian ${mealType} recipe using the message as the available ingredients/context. If it is unrelated to food, cooking, meals, or ingredients (for example jokes, maths, coding, general knowledge, or random conversation), set intent to "other" and do not create a recipe.
 Diet preference: ${dietPreference}. Respect this preference strictly. If there are not enough ingredients, suggest only a few common additions and clearly list them.
-Make it suitable as a general, senior-friendly meal: simple steps, moderate seasoning, soft/easy-to-chew texture where appropriate. Do not give medical treatment claims or medication advice.
-Return only a recipe matching the required JSON schema. Nutrition is an estimate, not a medical calculation.`,
+For recipes, make the meal suitable as a general, senior-friendly option: simple steps, moderate seasoning, soft/easy-to-chew texture where appropriate. Do not give medical treatment claims or medication advice.
+Return JSON matching the schema. Nutrition is an estimate, not a medical calculation.`,
       config: {
         responseMimeType: "application/json",
         responseSchema: {
           type: "OBJECT",
           properties: {
+            intent: { type: "STRING", enum: ["recipe", "other"] },
             title: { type: "STRING" },
             subtitle: { type: "STRING" },
             portion: { type: "STRING" },
@@ -46,12 +47,15 @@ Return only a recipe matching the required JSON schema. Nutrition is an estimate
             ingredients: { type: "ARRAY", items: { type: "STRING" } },
             steps: { type: "ARRAY", items: { type: "STRING" } }
           },
-          required: ["title", "subtitle", "portion", "calories", "protein", "carbs", "fat", "diet", "ingredients", "steps"]
+          required: ["intent"]
         }
       }
     });
     const generated = JSON.parse(response.text);
-    if (!generated.title || !Array.isArray(generated.ingredients) || !Array.isArray(generated.steps)) {
+    if (generated.intent === "other") {
+      return res.json({ message: "What are we cooking today? Tell me what ingredients you have, and I’ll help you make something delicious." });
+    }
+    if (generated.intent !== "recipe" || !generated.title || !Array.isArray(generated.ingredients) || !Array.isArray(generated.steps)) {
       throw new Error("Gemini returned an incomplete recipe.");
     }
     const recipe = {
