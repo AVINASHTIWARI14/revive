@@ -380,7 +380,7 @@ function App({ user: externalUser }) {
             const renderOptions = options => <div className="meal-choice-grid">{options.map(option => {
               const recipeKey = meal.key + ":" + option.id;
               const recipeOpen = !!openRecipes[recipeKey];
-              return <article key={option.id} className={"meal-option-wrap " + (selected.id === option.id ? "selected " : "") + (recipeOpen ? "recipe-open" : "")}>
+              return <article key={option.id} className={"meal-option-wrap " + (selected.id === option.id ? "selected " : "") + (recipeOpen ? "recipe-open " + (option.diet === "egg" ? "recipe-egg" : option.diet === "nonveg" ? "recipe-nonveg" : "recipe-veg") : "")}>
                 <button type="button" className="meal-option-card" style={{backgroundImage:'linear-gradient(180deg,rgba(10,24,15,.05) 5%,rgba(8,23,14,.82) 100%),url("' + (option.image || ("/images/" + option.id + ".png")) + '")'}} onClick={() => updateDietMeal(meal.key,"selection",{...option,completed:selected.completed||false})} aria-pressed={selected.id === option.id}>
                   <span className="meal-option-check">{selected.id===option.id?"✓":"＋"}</span>
                   <span className="meal-option-copy"><strong>{option.title}</strong><small>{option.subtitle}</small><span className="meal-option-macros">{option.calories} kcal · P {option.protein}g · C {option.carbs}g · F {option.fat}g</span></span>
