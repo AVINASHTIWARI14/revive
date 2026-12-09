@@ -298,9 +298,11 @@ function App({ user: externalUser }) {
   });
   const selectedDayMeals = weeklyDiet[selectedDietDay] || {};
   const mealKeys = ["breakfast","lunch","dinner","snacks","beverage"];
-  const dailyCalories = mealKeys.reduce((sum,key)=>sum+(Number(selectedDayMeals[key]?.calories)||0),0) + (selectedDayMeals.luuRecipes || []).reduce((sum,recipe)=>sum+(Number(recipe.calories)||0),0);
-  const dailyProtein = mealKeys.reduce((sum,key)=>sum+(Number(selectedDayMeals[key]?.protein)||0),0) + (selectedDayMeals.luuRecipes || []).reduce((sum,recipe)=>sum+(Number(recipe.protein)||0),0);
   const mealsSelected = mealKeys.filter(key=>!!selectedDayMeals[key]?.id).length;
+  const selectedMealCalories = mealKeys.reduce((sum,key)=>sum+(selectedDayMeals[key]?.id ? (Number(selectedDayMeals[key]?.calories)||0) : 0),0);
+  const selectedMealProtein = mealKeys.reduce((sum,key)=>sum+(selectedDayMeals[key]?.id ? (Number(selectedDayMeals[key]?.protein)||0) : 0),0);
+  const dailyCalories = selectedMealCalories + (selectedDayMeals.luuRecipes || []).reduce((sum,recipe)=>sum+(Number(recipe.calories)||0),0);
+  const dailyProtein = selectedMealProtein + (selectedDayMeals.luuRecipes || []).reduce((sum,recipe)=>sum+(Number(recipe.protein)||0),0);
   const profileWeight = Number(profile.weight);
   const profileHeight = Number(profile.height);
   const profileAge = Number(profile.age);
