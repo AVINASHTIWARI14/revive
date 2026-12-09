@@ -791,7 +791,7 @@ function App({ user: externalUser }) {
   </div>
   <div className="feature-grid">
     <article className="feature-card daily-steps-card">
-      <span className="feature-icon"><Icon name="activity"/></span>
+      <span className="feature-icon"><img src="/images/footstep.png" alt="" /></span>
       <div className="daily-steps-content">
         <h3>Daily Step Goal</h3>
         <p>Scroll to choose a comfortable daily walking target.</p>
