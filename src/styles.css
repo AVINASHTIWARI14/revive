@@ -1319,3 +1319,95 @@ button:focus-within{
 @media(max-width:700px){
   .profile-actions{min-width:164px}
 }
+
+
+/* Ensure the selected profile image fills and clips cleanly to the entire circle */
+.profile-avatar{
+  display:block;
+  position:relative;
+  flex:0 0 auto;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  aspect-ratio:1/1;
+  line-height:0;
+}
+.profile-avatar img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center;
+  border-radius:50%!important;
+}
+
+/* Manual square crop tool for profile photos */
+.photo-crop-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(9,27,17,.68);
+  backdrop-filter:blur(7px);
+}
+.photo-crop-modal{
+  width:min(520px,100%);
+  max-height:92vh;
+  overflow:auto;
+  padding:24px;
+  border:1px solid #dce7d9;
+  border-radius:20px;
+  background:#fbfcf8;
+  color:#294333;
+  box-shadow:0 26px 90px rgba(0,0,0,.3);
+}
+.photo-crop-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.photo-crop-heading span{font-size:9px;font-weight:800;letter-spacing:1.6px;color:#73916f}
+.photo-crop-heading h2{margin:5px 0 6px;font:700 23px Manrope,sans-serif;color:#294333}
+.photo-crop-heading p{margin:0;color:#718071;font-size:12px;line-height:1.55}
+.photo-crop-heading>button{width:34px;height:34px;flex:0 0 auto;border:0;border-radius:50%;background:#edf3e9;color:#426348;font-size:23px;cursor:pointer}
+.photo-crop-stage{max-height:55vh;overflow:auto;border-radius:12px;background:#17291e;overscroll-behavior:contain}
+.photo-crop-image-wrap{position:relative;width:100%;line-height:0}
+.photo-crop-image-wrap>img{display:block;width:100%;height:auto;max-width:100%;user-select:none;-webkit-user-drag:none}
+.photo-crop-selection{
+  position:absolute;
+  z-index:2;
+  box-sizing:border-box;
+  border:2px solid #fff;
+  border-radius:2px;
+  background:rgba(255,255,255,.07);
+  box-shadow:0 0 0 9999px rgba(5,18,10,.58),0 0 0 1px rgba(20,45,28,.35);
+  cursor:move;
+  touch-action:none;
+  display:grid;
+  place-items:center;
+}
+.photo-crop-selection span{
+  padding:7px 9px;
+  border-radius:5px;
+  background:rgba(15,39,25,.78);
+  color:#fff;
+  font:800 8px "DM Sans",sans-serif;
+  letter-spacing:1px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.photo-crop-zoom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;margin:18px 0;color:#47664a;font-size:11px;font-weight:700}
+.photo-crop-zoom input{width:100%;accent-color:#2f7548;cursor:pointer}
+.photo-crop-actions{display:flex;justify-content:flex-end;gap:10px}
+.photo-crop-actions button{min-height:42px;padding:0 17px;border:0;border-radius:10px;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+.photo-crop-cancel{background:#edf3e9;color:#426348}
+.photo-crop-save{background:#2f7548;color:#fff}
+.photo-crop-save:hover{background:#245f39}
+.photo-crop-save:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){
+  .photo-crop-backdrop{padding:12px}
+  .photo-crop-modal{padding:18px;border-radius:16px}
+  .photo-crop-heading h2{font-size:20px}
+}
