@@ -280,8 +280,8 @@ function App({ user: externalUser }) {
       let node;
       while ((node = walker.nextNode())) {
         if (!node.nodeValue.trim()) continue;
-        const leading = node.nodeValue.match(/^\\s*/)?.[0] || "";
-        const trailing = node.nodeValue.match(/\\s*$/)?.[0] || "";
+        const leading = node.nodeValue.match(/^\s*/)?.[0] || "";
+        const trailing = node.nodeValue.match(/\s*$/)?.[0] || "";
         const content = node.nodeValue.slice(leading.length, node.nodeValue.length - trailing.length);
         const translated = translateHindiText(content, language);
         if (translated !== content) node.nodeValue = leading + translated + trailing;
