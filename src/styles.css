@@ -190,6 +190,8 @@
 .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .feature-card{min-width:0;background:#fff;border:1px solid #e8ede6;border-radius:11px;padding:17px;display:grid;grid-template-columns:37px 1fr;gap:12px;align-items:start;position:relative;min-height:132px}
 .feature-icon{width:36px;height:36px;border-radius:9px;background:#eff4eb;color:#55775b;display:grid;place-items:center;flex:none}
+.daily-steps-card .feature-icon{overflow:hidden}
+.daily-steps-card .feature-icon img{display:block;width:22px;height:22px;max-width:100%;max-height:100%;object-fit:contain}
 .feature-card h3,.nutrition-card h3{font:700 12px Manrope,sans-serif;color:#3a5140;margin:1px 0 6px}
 .feature-card p,.nutrition-card p{font-size:10px;line-height:1.65;color:#8a9689;margin:0}
 .coming-soon{font-size:7px;letter-spacing:1px;color:#9aa88f;background:#f4f7f1;border-radius:20px;padding:5px 7px;white-space:nowrap;font-weight:700}
