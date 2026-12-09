@@ -12,18 +12,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.json({ limit: "1mb" }));
 
 // Deterministic handling for short ingredient lists before Gemini intent classification.
-const FOOD_WORDS = new Set("bread egg eggs milk curd yogurt yoghurt paneer cheese butter ghee oil rice dal lentil lentils atta flour roti chapati paratha poori poha oats vermicelli semiya suji rava besan chickpea chickpeas chana rajma beans bean peas matar potato potatoes aloo tomato tomatoes onion onions garlic ginger spinach palak carrot carrots cabbage cauliflower gobi capsicum pepper cucumber beetroot pumpkin lauki bhindi okra brinjal baingan eggplant broccoli corn mushroom mushrooms chicken fish prawns shrimp meat mutton tofu soy soya nuts almonds cashews peanuts seeds fruit banana apple mango papaya guava orange lemon coconut dates raisins jaggery sugar salt cumin jeera mustard turmeric haldi chili chilli coriander dhania mint pudina curry leaves herbs spices water stock broth wheat millet ragi jowar bajra quinoa pasta noodles macaroni honey".split(/\\s+/));
-const INGREDIENT_CONNECTORS = new Set("and with plus n some a an the of my have got ive i available ingredients ingredient use using make cook cooking recipe meal for breakfast lunch dinner snack snacks beverage drink please fresh raw boiled cooked roasted grilled steamed chopped sliced diced cup cups tbsp teaspoon teaspoons tablespoon tablespoons tsp grams gram g kg ml litre liter pinch handful pieces piece small medium large little few".split(/\\s+/));
-const CLEARLY_UNRELATED = /\\b(joke|jokes|math|mathematics|solve|equation|coding|code|programming|weather|capital of|who is|when was|explain|translate|news|football|cricket|movie|song|poem)\\b/i;
+const FOOD_WORDS = new Set("bread egg eggs milk curd yogurt yoghurt paneer cheese butter ghee oil rice dal lentil lentils atta flour roti chapati paratha poori poha oats vermicelli semiya suji rava besan chickpea chickpeas chana rajma beans bean peas matar potato potatoes aloo tomato tomatoes onion onions garlic ginger spinach palak carrot carrots cabbage cauliflower gobi capsicum pepper cucumber beetroot pumpkin lauki bhindi okra brinjal baingan eggplant broccoli corn mushroom mushrooms chicken fish prawns shrimp meat mutton tofu soy soya nuts almonds cashews peanuts seeds fruit banana apple mango papaya guava orange lemon coconut dates raisins jaggery sugar salt cumin jeera mustard turmeric haldi chili chilli coriander dhania mint pudina curry leaves herbs spices water stock broth wheat millet ragi jowar bajra quinoa pasta noodles macaroni honey".split(/\s+/));
+const INGREDIENT_CONNECTORS = new Set("and with plus n some a an the of my have got ive i available ingredients ingredient use using make cook cooking recipe meal for breakfast lunch dinner snack snacks beverage drink please fresh raw boiled cooked roasted grilled steamed chopped sliced diced cup cups tbsp teaspoon teaspoons tablespoon tablespoons tsp grams gram g kg ml litre liter pinch handful pieces piece small medium large little few".split(/\s+/));
+const CLEARLY_UNRELATED = /\b(joke|jokes|math|mathematics|solve|equation|coding|code|programming|weather|capital of|who is|when was|explain|translate|news|football|cricket|movie|song|poem)\b/i;
 function isLikelyIngredientList(value) {
-  const words = value.toLowerCase().match(/[a-z]+|\\d+(?:\\.\\d+)?/g) || [];
+  const words = value.toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) || [];
   if (!words.length || words.length > 18 || CLEARLY_UNRELATED.test(value)) return false;
-  return words.some(word => FOOD_WORDS.has(word)) && words.every(word => FOOD_WORDS.has(word) || INGREDIENT_CONNECTORS.has(word) || /^\\d+(?:\\.\\d+)?$/.test(word));
+  return words.some(word => FOOD_WORDS.has(word)) && words.every(word => FOOD_WORDS.has(word) || INGREDIENT_CONNECTORS.has(word) || /^\d+(?:\.\d+)?$/.test(word));
 }
 function isExplicitFoodRequest(value) {
   if (CLEARLY_UNRELATED.test(value)) return false;
   const words = value.toLowerCase().match(/[a-z]+/g) || [];
-  return words.some(word => FOOD_WORDS.has(word)) && /\\b(i have|ive got|i got|available|ingredients|what can i make|what should i cook|what can i cook|make .* with|cook .* with|recipe with|suggest .* meal)\\b/i.test(value);
+  return words.some(word => FOOD_WORDS.has(word)) && /\b(i have|ive got|i got|available|ingredients|what can i make|what should i cook|what can i cook|make .* with|cook .* with|recipe with|suggest .* meal)\b/i.test(value);
 }
 app.post("/api/recipes/from-ingredients", async (req, res) => {
   try {
