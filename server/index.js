@@ -11,6 +11,20 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.json({ limit: "1mb" }));
 
+// Deterministic handling for short ingredient lists before Gemini intent classification.
+const FOOD_WORDS = new Set("bread egg eggs milk curd yogurt yoghurt paneer cheese butter ghee oil rice dal lentil lentils atta flour roti chapati paratha poori poha oats vermicelli semiya suji rava besan chickpea chickpeas chana rajma beans bean peas matar potato potatoes aloo tomato tomatoes onion onions garlic ginger spinach palak carrot carrots cabbage cauliflower gobi capsicum pepper cucumber beetroot pumpkin lauki bhindi okra brinjal baingan eggplant broccoli corn mushroom mushrooms chicken fish prawns shrimp meat mutton tofu soy soya nuts almonds cashews peanuts seeds fruit banana apple mango papaya guava orange lemon coconut dates raisins jaggery sugar salt cumin jeera mustard turmeric haldi chili chilli coriander dhania mint pudina curry leaves herbs spices water stock broth wheat millet ragi jowar bajra quinoa pasta noodles macaroni honey".split(/\\s+/));
+const INGREDIENT_CONNECTORS = new Set("and with plus n some a an the of my have got ive i available ingredients ingredient use using make cook cooking recipe meal for breakfast lunch dinner snack snacks beverage drink please fresh raw boiled cooked roasted grilled steamed chopped sliced diced cup cups tbsp teaspoon teaspoons tablespoon tablespoons tsp grams gram g kg ml litre liter pinch handful pieces piece small medium large little few".split(/\\s+/));
+const CLEARLY_UNRELATED = /\\b(joke|jokes|math|mathematics|solve|equation|coding|code|programming|weather|capital of|who is|when was|explain|translate|news|football|cricket|movie|song|poem)\\b/i;
+function isLikelyIngredientList(value) {
+  const words = value.toLowerCase().match(/[a-z]+|\\d+(?:\\.\\d+)?/g) || [];
+  if (!words.length || words.length > 18 || CLEARLY_UNRELATED.test(value)) return false;
+  return words.some(word => FOOD_WORDS.has(word)) && words.every(word => FOOD_WORDS.has(word) || INGREDIENT_CONNECTORS.has(word) || /^\\d+(?:\\.\\d+)?$/.test(word));
+}
+function isExplicitFoodRequest(value) {
+  if (CLEARLY_UNRELATED.test(value)) return false;
+  const words = value.toLowerCase().match(/[a-z]+/g) || [];
+  return words.some(word => FOOD_WORDS.has(word)) && /\\b(i have|ive got|i got|available|ingredients|what can i make|what should i cook|what can i cook|make .* with|cook .* with|recipe with|suggest .* meal)\\b/i.test(value);
+}
 app.post("/api/recipes/from-ingredients", async (req, res) => {
   try {
     const { ingredients, mealType, dietPreference = "all" } = req.body || {};
@@ -26,10 +40,7 @@ app.post("/api/recipes/from-ingredients", async (req, res) => {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: `First classify the user's message. A bare list or short phrase of food items/ingredients MUST be classified as intent "recipe", even if it has no verb, no question, or only two items (for example "bread and eggs", "potato onion", "rice, dal", "paneer"). If the message names one or more edible ingredients or foods that could be cooked into a meal, set intent to "recipe" and create one practical Indian ${mealType} recipe using those items as the available ingredients. Do not reject an ingredient list because it is short or lacks context. Classify as intent "other" only when the message is clearly unrelated to food or cooking (for example "tell me a joke", a maths problem, coding help, or general knowledge question).
-Diet preference: ${dietPreference}. Respect this preference strictly. If there are not enough ingredients, suggest only a few common additions and clearly list them.
-For recipes, make the meal suitable as a general, senior-friendly option: simple steps, moderate seasoning, soft/easy-to-chew texture where appropriate. Do not give medical treatment claims or medication advice.
-Return JSON matching the schema. Nutrition is an estimate, not a medical calculation.`,
+      contents: `${isLikelyIngredientList(ingredients) || isExplicitFoodRequest(ingredients) ? "The input has already been identified as a food/ingredient request. You MUST set intent to recipe and generate a recipe from the listed foods. Do not return intent other." : "Classify the message. If it is clearly about ingredients, food, cooking, meals, or a recipe, set intent recipe and generate a recipe. If it is clearly unrelated (such as jokes, maths, coding, or general knowledge), set intent other."} A short list of edible foods is always a recipe request, even with no verb or question. User message: ${ingredients.trim()}\nMeal type: ${mealType}. Use the named ingredients as the main ingredients; if only a few are supplied, add a small number of common pantry ingredients and clearly list them. Diet preference: ${dietPreference}. Respect this preference strictly. Make the meal practical and senior-friendly: simple steps, moderate seasoning, and soft/easy-to-chew texture where appropriate. Do not give medical treatment claims or medication advice. Return JSON matching the schema. Nutrition is an estimate, not a medical calculation.,
       config: {
         responseMimeType: "application/json",
         responseSchema: {
@@ -52,7 +63,7 @@ Return JSON matching the schema. Nutrition is an estimate, not a medical calcula
       }
     });
     const generated = JSON.parse(response.text);
-    if (generated.intent === "other") {
+    if (generated.intent === "other" && !isLikelyIngredientList(ingredients) && !isExplicitFoodRequest(ingredients)) {
       return res.json({ message: "What are we cooking today? Tell me what ingredients you have, and I’ll help you make something delicious." });
     }
     if (generated.intent !== "recipe" || !generated.title || !Array.isArray(generated.ingredients) || !Array.isArray(generated.steps)) {
