@@ -1494,28 +1494,31 @@ button:focus-within{
 .meal-select-from-recipe:hover{background:#c9e4b6}
 
 
-/* Extra profile context to balance the health card without shrinking it */
-.profile-completion-row{
-  grid-column:1/-1;
-  display:grid;
-  grid-template-columns:minmax(180px,.85fr) minmax(240px,1.15fr);
-  gap:22px;
-  align-items:center;
-  padding-top:17px;
-  border-top:1px solid rgba(235,245,229,.18);
+
+
+
+/* Use the existing profile details to fill the card; no additional panels. */
+.profile-overview{
+  min-height:260px;
+  align-content:space-between;
+  row-gap:24px;
 }
-.profile-completion{min-width:0}
-.profile-completion-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
-.profile-completion-heading span{font-size:9px;font-weight:800;letter-spacing:1.25px;color:#c4d8bd}
-.profile-completion-heading strong{font:700 14px Manrope,sans-serif;color:#f5f8ef}
-.profile-completion-track{height:6px;border-radius:20px;background:rgba(231,243,222,.18);overflow:hidden}
-.profile-completion-track span{display:block;height:100%;border-radius:inherit;background:#c3dc9e;transition:width .25s ease}
-.profile-completion>small{display:block;margin-top:7px;color:#c5d6bf;font-size:10px}
-.profile-insight{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 14px;border:1px solid rgba(231,243,222,.16);border-radius:10px;background:rgba(239,247,232,.08)}
-.profile-insight-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:rgba(198,222,173,.17);color:#d8e9c7}
-.profile-insight>div{display:grid;gap:4px;min-width:0}
-.profile-insight strong{font:700 11px Manrope,sans-serif;color:#f2f6ed}
-.profile-insight small{font-size:9px;line-height:1.5;color:#c6d7bf}
-@media(max-width:560px){
-  .profile-completion-row{grid-template-columns:1fr;gap:13px;padding-top:14px}
+.profile-avatar{width:96px;height:96px}
+.profile-main h2{font-size:30px}
+.profile-main p{font-size:16px}
+.profile-edit{font-size:13px;padding:14px 20px}
+.profile-stats{padding:30px 0 22px}
+.profile-stats>div{min-height:100px;gap:12px}
+.profile-stats span{font-size:12px}
+.profile-stats strong{font-size:34px}
+@media(max-width:900px){
+  .profile-overview{min-height:245px;row-gap:20px}
+  .profile-avatar{width:82px;height:82px}
+  .profile-stats>div{min-height:88px}
+}
+@media(max-width:700px){
+  .profile-overview{min-height:0;row-gap:17px}
+  .profile-avatar{width:64px;height:64px}
+  .profile-stats{padding:20px 0}
+  .profile-stats>div{min-height:76px}
 }
