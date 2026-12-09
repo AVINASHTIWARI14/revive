@@ -1231,3 +1231,14 @@ button:focus-within{
     max-height:190px !important;
   }
 }
+
+
+/* Recipe strip colour follows the meal category */
+.meal-option-wrap .meal-recipe-toggle{background:#2f7548;color:#fff;border-top:0;border-radius:0 0 12px 12px;font-weight:900}
+.meal-option-wrap .meal-recipe-toggle:hover{background:#28663e}
+.meal-option-wrap.recipe-veg .meal-recipe-toggle{background:#2f7548;color:#fff}
+.meal-option-wrap.recipe-veg .meal-recipe-toggle:hover{background:#28663e}
+.meal-option-wrap.recipe-egg .meal-recipe-toggle{background:#f2c94c;color:#29452f}
+.meal-option-wrap.recipe-egg .meal-recipe-toggle:hover{background:#e9bd35}
+.meal-option-wrap.recipe-nonveg .meal-recipe-toggle{background:#d94b45;color:#fff}
+.meal-option-wrap.recipe-nonveg .meal-recipe-toggle:hover{background:#c63d38}
