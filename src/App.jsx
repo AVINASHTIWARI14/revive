@@ -118,6 +118,91 @@ const mealOptions = {
   ]
 };
 
+
+const hindiTranslations = {
+  "Dashboard":"डैशबोर्ड","Feed":"फ़ीड","Settings":"सेटिंग्स","Language":"भाषा","Log out":"लॉग आउट",
+  "Choose your preferred Indian language for REVIVE.":"REVIVE के लिए अपनी पसंदीदा भारतीय भाषा चुनें।",
+  "Feeling good":"अच्छा महसूस कर रहे हैं","Your profile":"आपकी प्रोफ़ाइल","Age not added":"उम्र नहीं जोड़ी गई",
+  "Edit profile":"प्रोफ़ाइल संपादित करें","Complete profile":"प्रोफ़ाइल पूरी करें","WEIGHT":"वज़न","HEIGHT":"लंबाई","BLOOD GROUP":"ब्लड ग्रुप",
+  "Add height & weight":"लंबाई और वज़न जोड़ें","Underweight":"कम वज़न","Healthy":"स्वस्थ","Overweight":"अधिक वज़न","Obesity":"मोटापा",
+  "Diet":"आहार","Veg":"शाकाहारी","Eggetarian":"अंडा शाकाहारी","Non-Veg":"मांसाहारी","This week":"इस सप्ताह",
+  "Monday":"सोमवार","Tuesday":"मंगलवार","Wednesday":"बुधवार","Thursday":"गुरुवार","Friday":"शुक्रवार","Saturday":"शनिवार","Sunday":"रविवार",
+  "Mon":"सोम","Tue":"मंगल","Wed":"बुध","Thu":"गुरु","Fri":"शुक्र","Sat":"शनि","Sun":"रवि",
+  "Daily macros":"दैनिक पोषण","Calories":"कैलोरी","Protein":"प्रोटीन","Meals selected":"चुने गए भोजन",
+  "Target: ~":"लक्ष्य: लगभग ","Target: ":"लक्ष्य: ","kcal":"किलो कैलोरी","Add age, gender, height & weight in profile":"प्रोफ़ाइल में उम्र, लिंग, लंबाई और वज़न जोड़ें",
+  "Add weight in profile":"प्रोफ़ाइल में वज़न जोड़ें",
+  "Breakfast":"नाश्ता","Lunch":"दोपहर का भोजन","Dinner":"रात का भोजन","Snacks":"हल्का नाश्ता","Beverages":"पेय पदार्थ",
+  "Between meals":"भोजन के बीच","Throughout the day":"दिनभर","Suggest Meal":"भोजन सुझाएँ","Create Your Own Meal":"अपना भोजन बनाएँ",
+  "Use Available Ingredients":"मौजूद सामग्री इस्तेमाल करें","View recipe":"रेसिपी देखें","Hide recipe":"रेसिपी छिपाएँ",
+  "Ingredients":"सामग्री","Preparation":"बनाने की विधि","CONTAINS EGG":"अंडा शामिल है","NON-VEG":"मांसाहारी","VEG":"शाकाहारी",
+  "What ingredients do you have?":"आपके पास कौन-सी सामग्री है?","Find matching meal ideas":"मिलते-जुलते भोजन खोजें",
+  "Meal ideas based on your ingredients":"आपकी सामग्री के अनुसार भोजन के सुझाव",
+  "No close match in the current meal list. Try a main ingredient such as oats, dal, rice, paneer, egg or chicken.":"मौजूदा सूची में मिलता-जुलता भोजन नहीं मिला। ओट्स, दाल, चावल, पनीर, अंडा या चिकन जैसी मुख्य सामग्री आज़माएँ।",
+  "Meal name":"भोजन का नाम","Serving size":"परोसने की मात्रा","Calories (kcal)":"कैलोरी (किलो कैलोरी)","Protein (g)":"प्रोटीन (ग्राम)","Carbs (g)":"कार्बोहाइड्रेट (ग्राम)","Fat (g)":"वसा (ग्राम)",
+  "Add to Breakfast":"नाश्ते में जोड़ें","Add to Lunch":"दोपहर के भोजन में जोड़ें","Add to Dinner":"रात के भोजन में जोड़ें","Add to Snacks":"हल्के नाश्ते में जोड़ें","Add to Beverages":"पेय पदार्थों में जोड़ें",
+  "Selected:":"चुना गया:","Mark completed":"पूरा हुआ चिह्नित करें","Remove":"हटाएँ",
+  "Nutrition values are approximate per suggested serving and can vary by recipe, ingredients and portion size. These options are general ideas, not personalised medical diets.":"पोषण संबंधी मान सुझाई गई मात्रा के अनुमान हैं और रेसिपी, सामग्री तथा परोसने की मात्रा के अनुसार बदल सकते हैं। ये सामान्य सुझाव हैं, व्यक्तिगत चिकित्सीय आहार नहीं।",
+  "PROFILE PHOTO":"प्रोफ़ाइल फ़ोटो","Adjust your photo":"अपनी फ़ोटो ठीक करें","Drag the square to choose exactly what appears in your circular profile.":"वर्ग को खींचकर चुनें कि आपकी गोल प्रोफ़ाइल में कौन-सा हिस्सा दिखेगा।",
+  "DRAG TO REPOSITION":"जगह बदलने के लिए खींचें","Crop size":"क्रॉप का आकार","Cancel":"रद्द करें","Use this photo":"यह फ़ोटो इस्तेमाल करें",
+  "Personal health profile":"व्यक्तिगत स्वास्थ्य प्रोफ़ाइल","Full name":"पूरा नाम","Enter full name":"पूरा नाम लिखें","Age":"उम्र","Years":"वर्ष","Gender":"लिंग",
+  "Select gender":"लिंग चुनें","Male":"पुरुष","Female":"महिला","Other":"अन्य","Prefer not to say":"बताना नहीं चाहते",
+  "Weight (kg)":"वज़न (किलो)","Height (cm)":"लंबाई (सेमी)","Blood group":"ब्लड ग्रुप","Select blood group":"ब्लड ग्रुप चुनें",
+  "Your details are saved in this browser on this device. BMI is calculated from height and weight.":"आपकी जानकारी इसी डिवाइस के ब्राउज़र में सेव होती है। BMI की गणना लंबाई और वज़न से होती है।",
+  "Save profile":"प्रोफ़ाइल सेव करें","Your health reports":"आपकी स्वास्थ्य रिपोर्ट","Add lab reports and keep your health records together.":"लैब रिपोर्ट जोड़ें और अपने स्वास्थ्य रिकॉर्ड एक जगह रखें।",
+  "Add report":"रिपोर्ट जोड़ें","New report? Bring it to REVIVE.":"नई रिपोर्ट? इसे REVIVE में जोड़ें।",
+  "Upload a PDF or image. Report extraction, explanations and comparisons will be enabled here.":"PDF या इमेज अपलोड करें। यहाँ रिपोर्ट से जानकारी निकालने, समझाने और तुलना करने की सुविधा मिलेगी।",
+  "Selected:":"चुना गया:","LIFESTYLE & HEALTHY AGEING":"जीवनशैली और स्वस्थ बुढ़ापा","Lifestyle & healthy ageing":"जीवनशैली और स्वस्थ उम्र बढ़ना",
+  "A holistic view of the everyday factors that shape your wellbeing.":"आपकी सेहत को प्रभावित करने वाले रोज़मर्रा के पहलुओं की समग्र जानकारी।",
+  "Current lifestyle":"वर्तमान जीवनशैली","Activity, sleep, nutrition, hydration and daily habits.":"गतिविधि, नींद, पोषण, पानी और रोज़मर्रा की आदतें।",
+  "Healthy ageing insights":"स्वस्थ उम्र बढ़ने की जानकारी","Understand modifiable risk factors and areas to focus on.":"बदले जा सकने वाले जोखिमों और ध्यान देने योग्य पहलुओं को समझें।",
+  "Longevity insights":"दीर्घायु संबंधी जानकारी","Evidence-based population insights, not a lifespan countdown.":"शोध पर आधारित जनसंख्या संबंधी जानकारी, जीवनकाल की उलटी गिनती नहीं।",
+  "COMING SOON":"जल्द आ रहा है","Your personal action plan":"आपकी व्यक्तिगत कार्य योजना",
+  "Small, practical steps that support healthier everyday routines.":"स्वस्थ दिनचर्या के लिए छोटे और व्यावहारिक कदम।",
+  "Your weekly health goals":"आपके साप्ताहिक स्वास्थ्य लक्ष्य","Activity, sleep, nutrition and preventive-care goals will be organized here.":"गतिविधि, नींद, पोषण और बचाव संबंधी स्वास्थ्य लक्ष्य यहाँ व्यवस्थित होंगे।",
+  "Movement & mobility":"चलना-फिरना और गतिशीलता","Balanced nutrition":"संतुलित पोषण","Sleep & hydration":"नींद और पानी","Preventive checkups":"निवारक जाँच",
+  "Health trends & progress":"स्वास्थ्य के रुझान और प्रगति","Follow changes in your health indicators over time.":"समय के साथ अपने स्वास्थ्य संकेतकों में बदलाव देखें।",
+  "Your health timeline":"आपकी स्वास्थ्य समयरेखा","Compare measurements and reports over time to understand what is changing.":"बदलाव समझने के लिए समय के साथ माप और रिपोर्ट की तुलना करें।",
+  "WEIGHT ":"वज़न ","BLOOD PRESSURE ":"ब्लड प्रेशर ","BLOOD SUGAR ":"ब्लड शुगर ","CHOLESTEROL ":"कोलेस्ट्रॉल ",
+  "Your progress charts will appear when data is available.":"डेटा उपलब्ध होने पर आपकी प्रगति के चार्ट यहाँ दिखेंगे।",
+  "More ways REVIVE can help":"REVIVE की मदद के और तरीके","Additional tools designed around the needs of healthy ageing.":"स्वस्थ उम्र बढ़ने की ज़रूरतों के लिए बनाए गए अतिरिक्त टूल।",
+  "Medication reminders":"दवाइयों की याद दिलाना","Keep track of prescribed medicine schedules.":"डॉक्टर द्वारा बताई गई दवाइयों का समय याद रखें।",
+  "Keep screening and follow-up reminders in one place.":"स्क्रीनिंग और फ़ॉलो-अप की याद दिलाने वाली सूचनाएँ एक जगह रखें।",
+  "Cognitive wellness":"मानसिक और संज्ञानात्मक स्वास्थ्य","Explore memory activities and cognitive wellbeing.":"याददाश्त से जुड़ी गतिविधियाँ और मानसिक स्वास्थ्य बेहतर बनाएँ।",
+  "Mobility & fall prevention":"गतिशीलता और गिरने से बचाव","Support balance, strength and safe movement.":"संतुलन, ताकत और सुरक्षित गतिविधि को बढ़ावा दें।",
+  "AI health assistant":"AI स्वास्थ्य सहायक","Ask questions about reports, nutrition and healthy habits.":"रिपोर्ट, पोषण और स्वस्थ आदतों के बारे में सवाल पूछें।",
+  "Family & caregiver access":"परिवार और देखभालकर्ता की पहुँच","Share selected health updates with trusted people.":"चुने हुए स्वास्थ्य अपडेट भरोसेमंद लोगों के साथ साझा करें।",
+  "KNOWLEDGE & DISCOVERY":"ज्ञान और नई जानकारी","Research feed":"रिसर्च फ़ीड","A space for evidence, discoveries and updates that support healthier ageing.":"स्वस्थ उम्र बढ़ने में मददगार शोध, खोजों और अपडेट की जगह।",
+  "Latest updates":"नवीनतम अपडेट","Research and data stories, all in one place.":"शोध और डेटा से जुड़ी जानकारी, एक ही जगह।","ALL UPDATES":"सभी अपडेट",
+  "A FRESH START":"एक नई शुरुआत","Your feed is taking a breath.":"आपकी फ़ीड अभी तैयार हो रही है।",
+  "There are no updates yet. When research, datasets and new insights are added, they’ll find a home here.":"अभी कोई अपडेट नहीं है। शोध, डेटासेट और नई जानकारी जुड़ने पर वे यहाँ दिखाई देंगे।",
+  "GOOD THINGS ARE GROWING":"अच्छी चीज़ें आगे बढ़ रही हैं",
+  "Main navigation":"मुख्य नेविगेशन","Live well.":"स्वस्थ रहें।","Age well.":"अच्छी उम्र जिएँ।",
+  "Designed for the golden years. A thoughtful approach to healthier living, everyday wellbeing, and ageing well.":"जीवन के सुनहरे वर्षों के लिए। स्वस्थ जीवन, रोज़मर्रा की सेहत और बेहतर उम्र बढ़ने का एक सोच-समझकर बनाया गया तरीका।",
+  "Get started":"शुरू करें","Log in":"लॉग इन","Create your account":"अपना खाता बनाएँ","Welcome back":"वापसी पर स्वागत है",
+  "Choose account action":"खाते का विकल्प चुनें","Sign up":"साइन अप","Your name":"आपका नाम","Email address":"ईमेल पता","Password":"पासवर्ड",
+  "Enter your password":"अपना पासवर्ड दर्ज करें","Create account":"खाता बनाएँ","For testing, use the demo password 12345.":"टेस्ट करने के लिए डेमो पासवर्ड 12345 इस्तेमाल करें।",
+  "OR CONTINUE WITH":"या इसके साथ जारी रखें","Continue with Google":"Google के साथ जारी रखें","Close":"बंद करें",
+  "Take a photo":"फ़ोटो लें","Choose from device":"डिवाइस से चुनें","Remove photo":"फ़ोटो हटाएँ","Capture photo":"फ़ोटो कैप्चर करें",
+  "Could not read this image. Please try another file.":"यह इमेज पढ़ी नहीं जा सकी। कोई दूसरी फ़ाइल चुनें।",
+  "Please choose an image file.":"कृपया इमेज फ़ाइल चुनें।","Choose an image smaller than 2.5 MB.":"2.5 MB से छोटी इमेज चुनें।",
+  "Could not save this photo. Try again with a smaller image.":"यह फ़ोटो सेव नहीं हो सकी। छोटी इमेज के साथ फिर कोशिश करें।",
+  "Could not save this crop. Try choosing a smaller image.":"यह क्रॉप सेव नहीं हो सका। छोटी इमेज चुनकर देखें।",
+  "Camera is still starting. Try again in a moment.":"कैमरा शुरू हो रहा है। थोड़ी देर बाद फिर कोशिश करें।",
+  "No camera was found on this device.":"इस डिवाइस पर कैमरा नहीं मिला।",
+  "Could not open the camera. Check that it is connected and not being used by another app.":"कैमरा नहीं खुल सका। जाँचें कि वह जुड़ा है और किसी अन्य ऐप में इस्तेमाल नहीं हो रहा।",
+  "Camera permission was blocked. Allow camera access in your browser settings and try again.":"कैमरे की अनुमति नहीं मिली। ब्राउज़र सेटिंग्स में कैमरा एक्सेस की अनुमति देकर फिर कोशिश करें।",
+  "Camera access needs HTTPS or localhost. Open REVIVE on localhost or a secure connection.":"कैमरा इस्तेमाल करने के लिए HTTPS या localhost ज़रूरी है। REVIVE को localhost या सुरक्षित कनेक्शन पर खोलें।",
+  "Add":"जोड़ें","Edit":"संपादित करें","Save":"सेव करें"
+};
+const translateHindiText = (value, language) => {
+  if (language === "hi") return hindiTranslations[value] || value;
+  if (language === "en") {
+    const english = Object.entries(hindiTranslations).find(([, hindi]) => hindi === value)?.[0];
+    return english || value;
+  }
+  return value;
+};
+
 function App({ user: externalUser }) {
   const [demoUser, setDemoUser] = useState(() => {
     try { return JSON.parse(localStorage.getItem('revive-demo-user') || 'null'); }
@@ -188,7 +273,34 @@ function App({ user: externalUser }) {
   }, [weeklyDiet]);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = code; };
-  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  useEffect(() => {
+    document.documentElement.lang = language;
+    const translatePage = () => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue.trim()) continue;
+        const leading = node.nodeValue.match(/^\\s*/)?.[0] || "";
+        const trailing = node.nodeValue.match(/\\s*$/)?.[0] || "";
+        const content = node.nodeValue.slice(leading.length, node.nodeValue.length - trailing.length);
+        const translated = translateHindiText(content, language);
+        if (translated !== content) node.nodeValue = leading + translated + trailing;
+      }
+      document.querySelectorAll("input[placeholder],textarea[placeholder],input[aria-label],button[aria-label],[title]").forEach(element => {
+        ["placeholder","aria-label","title"].forEach(attribute => {
+          const value = element.getAttribute(attribute);
+          if (value) {
+            const translated = translateHindiText(value, language);
+            if (translated !== value) element.setAttribute(attribute, translated);
+          }
+        });
+      });
+    };
+    translatePage();
+    const observer = new MutationObserver(translatePage);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder","aria-label","title"] });
+    return () => observer.disconnect();
+  }, [language]);
   useEffect(() => {
     if (!settingsOpen) return;
     const handleOutsideClick = event => {
