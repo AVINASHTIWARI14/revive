@@ -903,6 +903,7 @@
 .diet-section-divider{height:1px;width:100%;background:linear-gradient(90deg,rgba(58,112,69,.08),rgba(58,112,69,.32),rgba(58,112,69,.08));margin-bottom:28px}
 .diet-section .dash-section-heading{margin-bottom:18px}
 .diet-section .dash-section-heading h2{font-size:27px;font-weight:800}
+.physical-wellness-section .dash-section-heading h2{font-size:27px;font-weight:800}
 @media(max-width:700px){.diet-section{margin:26px 0 34px}.diet-section-divider{margin-bottom:22px}}
 
 
