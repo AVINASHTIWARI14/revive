@@ -334,12 +334,22 @@ function App({ user: externalUser }) {
     ((proteinGap > 0 && item.helps.includes("protein")) || (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02) && item.helps.includes("calories")))
   );
   const addMacroFiller = (item) => {
-    const id = `macro-filler-${item.id}-${Date.now()}`;
+    const id = `macro-filler-${item.id}`;
     setWeeklyDiet(current => {
       const day = current[selectedDietDay] || {};
-      return { ...current, [selectedDietDay]: { ...day, luuRecipes: [...(day.luuRecipes || []), { id, title:item.name, subtitle:item.portion, calories:item.calories, protein:item.protein }] } };
+      const luuRecipes = day.luuRecipes || [];
+      if (luuRecipes.some(recipe => recipe.id === id)) return current;
+      return { ...current, [selectedDietDay]: { ...day, luuRecipes: [...luuRecipes, { id, title:item.name, subtitle:item.portion, calories:item.calories, protein:item.protein }] } };
     });
   };
+  const removeMacroFiller = (item) => {
+    const id = `macro-filler-${item.id}`;
+    setWeeklyDiet(current => {
+      const day = current[selectedDietDay] || {};
+      return { ...current, [selectedDietDay]: { ...day, luuRecipes: (day.luuRecipes || []).filter(recipe => recipe.id !== id) } };
+    });
+  };
+  const isMacroFillerAdded = (item) => (selectedDayMeals.luuRecipes || []).some(recipe => recipe.id === `macro-filler-${item.id}`);
   const updateDietMeal = (meal, field, value) => {
     setWeeklyDiet(current => {
       const day = current[selectedDietDay] || {};
@@ -700,7 +710,14 @@ function App({ user: externalUser }) {
           <div className="macro-filler-list">
             {visibleMacroFillers.map(item=><div className="macro-filler-item" key={item.id}>
               <div><strong>{item.name}</strong><span>{item.portion} · ~{item.calories} kcal · {item.protein} g protein</span></div>
-              <button type="button" onClick={()=>addMacroFiller(item)}>Add to macros</button>
+              <div className="macro-filler-actions">
+                <button type="button" className="macro-filler-icon-button" onClick={()=>addMacroFiller(item)} disabled={isMacroFillerAdded(item)} aria-label={isMacroFillerAdded(item) ? `${item.name} already added to macros` : `Add ${item.name} to macros`} title={isMacroFillerAdded(item) ? "Already added" : "Add to macros"}>
+                  <img src="/images/add.png" alt="" />
+                </button>
+                <button type="button" className="macro-filler-icon-button macro-filler-delete" onClick={()=>removeMacroFiller(item)} disabled={!isMacroFillerAdded(item)} aria-label={`Remove ${item.name} from macros`} title="Remove from macros">
+                  <img src="/images/delete.png" alt="" />
+                </button>
+              </div>
             </div>)}
           </div>
           <p className="macro-boosters-disclaimer">Estimates vary by brand and portion. Choose foods that suit your appetite, allergies and dietary advice. These are optional additions, not medical recommendations.</p>
