@@ -1655,3 +1655,22 @@ button:focus-within{
 .custom-meal-note{display:block;margin-top:12px}
 @media(max-width:700px){.custom-meal-quick-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.custom-meal-simple{padding:15px}.custom-meal-pick{font-size:13px;min-height:50px}}
+
+
+/* Clean manual-entry custom meal form */
+.custom-meal-simple{padding:22px;background:#f5f8f1;border:1px solid #dce8d8;border-radius:18px}
+.custom-meal-intro{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.custom-meal-intro strong{font-size:20px;color:#234d35}
+.custom-meal-intro span{font-size:14px;line-height:1.5;color:#657568}
+.custom-meal-label{display:block;margin:15px 0 8px;color:#294b35;font-size:15px;font-weight:750}
+.custom-meal-optional{font-size:12px;font-weight:500;color:#718074}
+.custom-meal-name-input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #d5e2d1;border-radius:12px;background:#fff;color:#263b2d;font:inherit;font-size:16px}
+.custom-meal-name-input:focus{outline:3px solid rgba(57,123,84,.14);border-color:#397b54}
+.custom-meal-macro-heading{margin:20px 0 10px;color:#294b35;font-size:16px;font-weight:800}
+.custom-meal-nutrition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.custom-meal-nutrition-grid label{display:flex;flex-direction:column;gap:7px;color:#435747;font-size:14px;font-weight:700}
+.custom-meal-nutrition-grid input{width:100%;min-height:50px;padding:11px 12px;border:1.5px solid #d5e2d1;border-radius:11px;background:#fff;color:#263b2d;font:inherit;font-size:16px}
+.custom-meal-nutrition-grid input:focus{outline:3px solid rgba(57,123,84,.14);border-color:#397b54}
+.custom-meal-simple .custom-meal-save{width:100%;min-height:54px;margin-top:20px;border-radius:13px;background:#24583a;color:#fff;font-size:16px}
+.custom-meal-simple .custom-meal-save:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:420px){.custom-meal-simple{padding:15px}}
