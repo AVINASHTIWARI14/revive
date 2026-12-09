@@ -785,9 +785,7 @@ function App({ user: externalUser }) {
   <div className="diet-section-divider"></div>
   <div className="dash-section-heading">
     <div>
-      <span className="section-eyebrow">02 / MOVE & STAY ACTIVE</span>
       <h2>Physical Wellness</h2>
-      <p>Simple ways to stay active, build strength and maintain mobility.</p>
     </div>
   </div>
   <div className="feature-grid">
