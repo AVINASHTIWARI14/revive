@@ -275,11 +275,15 @@ function App({ user: externalUser }) {
   }, [weeklyDiet]);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = "en"; document.documentElement.setAttribute("translate", "yes"); };
+  // Keep the first-render English strings across language changes so switching
+  // back to English never treats an already-translated string as the source.
+  const originalNodesRef = useRef(new WeakMap());
+  const originalAttributesRef = useRef(new WeakMap());
   useEffect(() => {
     document.documentElement.lang = "en";
     document.documentElement.setAttribute("translate", "yes");
-    const originalNodes = new WeakMap();
-    const originalAttributes = new WeakMap();
+    const originalNodes = originalNodesRef.current;
+    const originalAttributes = originalAttributesRef.current;
     const cache = new Map();
     let active = true;
     let applying = false;
