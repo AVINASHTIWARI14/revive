@@ -14,7 +14,9 @@
     "sql.js": "^1.13.0",
     "express": "^4.21.2",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "@google/genai": "^1.30.0",
+    "dotenv": "^16.4.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
