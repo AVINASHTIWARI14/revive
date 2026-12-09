@@ -127,6 +127,7 @@ function App({ user: externalUser }) {
   const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState("dashboard");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsContainerRef = useRef(null);
   const [language, setLanguage] = useState(() => localStorage.getItem("revive-language") || "en");
   const [authMode, setAuthMode] = useState("");
   const [feed, setFeed] = useState([]);
@@ -188,6 +189,14 @@ function App({ user: externalUser }) {
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = code; };
   useEffect(() => { document.documentElement.lang = language; }, [language]);
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const handleOutsideClick = event => {
+      if (settingsContainerRef.current && !settingsContainerRef.current.contains(event.target)) setSettingsOpen(false);
+    };
+    document.addEventListener("pointerdown", handleOutsideClick);
+    return () => document.removeEventListener("pointerdown", handleOutsideClick);
+  }, [settingsOpen]);
   const [photoError, setPhotoError] = useState("");
   const [cameraStream, setCameraStream] = useState(null);
   const [cropImage, setCropImage] = useState("");
@@ -506,8 +515,8 @@ function App({ user: externalUser }) {
           <button className={activeTab === "dashboard" ? "bottom-nav-item active" : "bottom-nav-item"} onClick={() => setActiveTab("dashboard")}><Icon name="grid" size={21}/><span>Dashboard</span></button>
           <button className={activeTab === "feed" ? "bottom-nav-item active" : "bottom-nav-item"} onClick={() => setActiveTab("feed")}><Icon name="feed" size={21}/><span>Feed</span></button>
         </div>
-        <div className="bottom-nav-settings">
-          {settingsOpen && <section className="settings-card" role="region" aria-labelledby="settings-title"><div className="settings-card-heading"><h3 id="settings-title">Settings</h3><button type="button" onClick={() => setSettingsOpen(false)} aria-label="Close settings">×</button></div><label className="settings-language-field">Language<select value={language} onChange={e => updateLanguage(e.target.value)}>{indianLanguages.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label><p className="settings-language-note">Choose your preferred Indian language for REVIVE.</p><button type="button" className="settings-logout-button" onClick={() => { localStorage.removeItem("revive-demo-user"); setDemoUser(null); setAuthMode(""); setActiveTab("dashboard"); setSettingsOpen(false); }}>Log out <span aria-hidden="true">↗</span></button></section>}
+        <div className="bottom-nav-settings" ref={settingsContainerRef}>
+          {settingsOpen && <section className="settings-card" role="region" aria-labelledby="settings-title"><div className="settings-card-heading"><h3 id="settings-title">Settings</h3></div><label className="settings-language-field">Language<select value={language} onChange={e => updateLanguage(e.target.value)}>{indianLanguages.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label><p className="settings-language-note">Choose your preferred Indian language for REVIVE.</p><button type="button" className="settings-logout-button" onClick={() => { localStorage.removeItem("revive-demo-user"); setDemoUser(null); setAuthMode(""); setActiveTab("dashboard"); setSettingsOpen(false); }}>Log out <span aria-hidden="true">↗</span></button></section>}
           <button type="button" className="profile-settings-button footer-settings-button" onClick={() => setSettingsOpen(open => !open)} aria-label="Settings" title="Settings" aria-expanded={settingsOpen}><Icon name="settings" size={19}/></button>
         </div>
       </nav>
