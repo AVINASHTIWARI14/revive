@@ -1536,8 +1536,8 @@ button:focus-within{
 
 /* Luu ingredient chat conversation */
 .ingredient-chat-row{display:flex;align-items:flex-start;gap:11px;width:100%;margin:12px 0}
-.ingredient-chat-row.user{justify-content:flex-end}
-.ingredient-user-bubble{max-width:min(78%,520px);padding:11px 15px;border:1.5px solid #b9d8b4;border-radius:17px 17px 4px 17px;background:#fff;color:#315b3d;font-size:12px;line-height:1.55;box-shadow:0 3px 10px rgba(53,105,62,.06);overflow-wrap:anywhere}
+.ingredient-chat-row.user{justify-content:flex-start}
+.ingredient-user-bubble{max-width:min(78%,520px);padding:11px 15px;border:1.5px solid #b9d8b4;border-radius:17px 17px 17px 4px;background:#fff;color:#315b3d;font-size:12px;line-height:1.55;box-shadow:0 3px 10px rgba(53,105,62,.06);overflow-wrap:anywhere}
 .ingredient-chat-row.luu{justify-content:flex-start}
 .ingredient-chat-row.luu>img{flex:0 0 66px;width:66px;height:66px;object-fit:contain;object-position:center top;filter:drop-shadow(0 3px 3px rgba(35,83,49,.12))}
 .ingredient-luu-bubble{position:relative;min-width:0;max-width:calc(100% - 77px);padding:13px 16px;border:1.5px solid #b9d8b4;border-radius:17px 17px 17px 4px;background:#fff;color:#344b37;box-shadow:0 4px 12px rgba(53,105,62,.07);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
