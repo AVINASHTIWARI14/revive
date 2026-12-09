@@ -1482,3 +1482,13 @@ button:focus-within{
   .footer-settings-button{width:42px;height:42px}
   .bottom-nav-links{transform:translateX(-12px)}
 }
+
+/* Keep meal selection available while the recipe view is open */
+.meal-option-wrap.recipe-open .meal-recipe-scroll{padding-bottom:48px}
+.meal-select-from-recipe{
+  position:absolute;left:12px;right:12px;bottom:8px;z-index:3;
+  min-height:32px;border:0;border-radius:8px;
+  background:#d9edc9;color:#294d32;font-size:11px;font-weight:900;
+  cursor:pointer;
+}
+.meal-select-from-recipe:hover{background:#c9e4b6}
