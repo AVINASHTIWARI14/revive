@@ -1629,3 +1629,29 @@ button:focus-within{
   .macro-filler-item{align-items:flex-start}
   .macro-boosters-toggle{width:100%;line-height:1.4}
 }
+
+
+/* Simple, senior-friendly custom meal builder */
+.custom-meal-simple{padding:22px;background:#f5f8f1;border:1px solid #dce8d8;border-radius:18px}
+.custom-meal-intro{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.custom-meal-intro strong{font-size:20px;color:#234d35}
+.custom-meal-intro span,.custom-meal-note{font-size:13px;line-height:1.55;color:#657568}
+.custom-meal-label{display:block;margin:16px 0 9px;color:#294b35;font-size:15px;font-weight:750}
+.custom-meal-quick-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.custom-meal-pick{min-height:52px;padding:12px 10px;border:1.5px solid #d5e2d1;border-radius:12px;background:#fff;color:#31563b;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+.custom-meal-pick:hover,.custom-meal-pick.selected{border-color:#397b54;background:#e5f1e3;color:#24583a}
+.custom-meal-or{display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:#788579;font-size:11px;font-weight:800;letter-spacing:.08em}
+.custom-meal-or:before,.custom-meal-or:after{content:"";height:1px;flex:1;background:#dce5d8}
+.custom-meal-name-input,.custom-meal-portion-select{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #d5e2d1;border-radius:12px;background:#fff;color:#263b2d;font:inherit;font-size:16px}
+.custom-meal-name-input:focus,.custom-meal-portion-select:focus{outline:3px solid rgba(57,123,84,.14);border-color:#397b54}
+.custom-meal-nutrition-details{margin-top:18px;padding:14px;border:1px solid #dce6d8;border-radius:12px;background:#fff}
+.custom-meal-nutrition-details summary{color:#31563b;font-size:14px;font-weight:700;cursor:pointer}
+.custom-meal-nutrition-details p{margin:10px 0;color:#6d796e;font-size:13px;line-height:1.5}
+.custom-meal-nutrition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.custom-meal-nutrition-grid label{display:flex;flex-direction:column;gap:6px;color:#435747;font-size:13px;font-weight:650}
+.custom-meal-nutrition-grid input{width:100%;min-height:46px;padding:10px;border:1px solid #d5e2d1;border-radius:10px;font:inherit;font-size:15px}
+.custom-meal-simple .custom-meal-save{width:100%;min-height:54px;margin-top:18px;border-radius:13px;background:#24583a;font-size:16px}
+.custom-meal-simple .custom-meal-save:disabled{opacity:.45;cursor:not-allowed}
+.custom-meal-note{display:block;margin-top:12px}
+@media(max-width:700px){.custom-meal-quick-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.custom-meal-simple{padding:15px}.custom-meal-pick{font-size:13px;min-height:50px}}
