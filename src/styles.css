@@ -1550,8 +1550,11 @@ button:focus-within{
 .ingredient-luu-bubble small{display:block;margin-top:10px;color:#8a6b43;font-size:10px;line-height:1.5}
 @media(max-width:520px){.ingredient-chat-row{gap:7px;margin:10px 0}.ingredient-chat-row.user{width:100%;margin-left:0;margin-right:0}.ingredient-chat-row.luu{width:100%;min-height:96px;padding-right:103px}.ingredient-chat-row.luu>img{right:-5px;width:96px;height:96px}.ingredient-luu-bubble{width:100%;max-width:none;padding:11px 12px}.ingredient-user-bubble{min-width:150px;min-height:82px;max-width:88%;padding:16px 18px;font-size:14px}}
 
-/* Keep the first-time Luu welcome bubble compact instead of stretching across the reserved mascot space. */
-.ingredient-demo-message .ingredient-luu-bubble{width:fit-content;max-width:100%;}
+/* Keep the welcome bubble directly beside Luu; align the pair together on the right. */
+.ingredient-chat-row.ingredient-demo-message{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:132px;padding-right:0;}
+.ingredient-chat-row.ingredient-demo-message>img{position:static;flex:0 0 132px;width:132px;height:132px;}
+.ingredient-demo-message .ingredient-luu-bubble{width:fit-content;max-width:calc(100% - 140px);}
+@media(max-width:520px){.ingredient-chat-row.ingredient-demo-message{min-height:96px;gap:7px}.ingredient-chat-row.ingredient-demo-message>img{flex-basis:96px;width:96px;height:96px}.ingredient-demo-message .ingredient-luu-bubble{max-width:calc(100% - 103px)}}
 
 /* Keep the Luu chat composer fixed-size; override the general meal textarea rule. */
 .ingredient-meal-finder .ingredient-chat-input textarea{resize:none!important;}
