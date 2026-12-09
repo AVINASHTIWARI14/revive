@@ -317,7 +317,7 @@ function App({ user: externalUser }) {
   const [macroBoostersOpen, setMacroBoostersOpen] = useState(false);
   const calorieGap = maintenanceCalories ? Math.max(0, maintenanceCalories - dailyCalories) : 0;
   const proteinGap = proteinTarget ? Math.max(0, proteinTarget - dailyProtein) : 0;
-  const canShowMacroBoosters = (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02)) || proteinGap > 0;
+  const canShowMacroBoosters = !!maintenanceCalories || !!proteinTarget;
   const macroFillerOptions = [
     { id:"curd-bowl", name:"Plain curd", portion:"200 g bowl", calories:120, protein:7, diets:["veg","egg","nonveg"], helps:["protein","calories"] },
     { id:"roasted-chana", name:"Roasted chana", portion:"50 g handful", calories:190, protein:10, diets:["veg","egg","nonveg"], helps:["protein","calories"] },
@@ -329,9 +329,10 @@ function App({ user: externalUser }) {
     { id:"peanut-chikki", name:"Peanut chikki", portion:"1 small piece (30 g)", calories:160, protein:5, diets:["veg","egg","nonveg"], helps:["calories"] }
   ];
   const activeDietTypes = dietPreferences.includes("all") ? ["veg","egg","nonveg"] : dietPreferences;
+  const hasMacroGap = proteinGap > 0 || calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02);
   const visibleMacroFillers = macroFillerOptions.filter(item =>
     activeDietTypes.some(type => item.diets.includes(type)) &&
-    ((proteinGap > 0 && item.helps.includes("protein")) || (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02) && item.helps.includes("calories")))
+    (!hasMacroGap || (proteinGap > 0 && item.helps.includes("protein")) || (calorieGap > Math.max(25, (maintenanceCalories || 0) * 0.02) && item.helps.includes("calories")))
   );
   const addMacroFiller = (item) => {
     const id = `macro-filler-${item.id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
