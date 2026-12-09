@@ -1454,3 +1454,22 @@ button:focus-within{
   .profile-primary-actions{justify-content:flex-start}
   .profile-actions .profile-edit{min-width:164px}
 }
+
+
+/* Settings shortcut lives at the far-right of the fixed bottom navigation */
+.bottom-nav{justify-content:center}
+.bottom-nav-settings{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;align-items:center}
+.footer-settings-button{width:46px;height:46px}
+.bottom-nav-settings .settings-card{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 14px);
+  margin:0;
+  width:min(320px,calc(100vw - 28px));
+  z-index:30;
+}
+@media(max-width:700px){
+  .bottom-nav-settings{right:10px}
+  .footer-settings-button{width:42px;height:42px}
+  .bottom-nav-links{transform:translateX(-12px)}
+}
