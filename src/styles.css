@@ -1437,11 +1437,14 @@ button:focus-within{
 .settings-card-heading>button{width:28px;height:28px;border:0;border-radius:50%;background:#e8f0e3;color:#426348;font-size:20px;cursor:pointer}
 .settings-language-field{display:grid;gap:9px;font-size:12px;font-weight:800;color:#426348}
 .settings-language-field select{
-  width:100%;min-height:48px;padding:0 14px;border:1px solid #d8e3d3;border-radius:11px;
-  background:#315c3b;color:#fff;font:600 13px "DM Sans",sans-serif;outline:none;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  width:100%;min-height:48px;padding:0 42px 0 14px;border:1px solid #d8e3d3;border-radius:11px;
+  background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23426348' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;color:#426348;
+  font:600 13px "DM Sans",sans-serif;outline:none;cursor:pointer;
 }
 .settings-language-field select:focus{border-color:#6d9a6b;box-shadow:0 0 0 3px rgba(109,154,107,.2)}
-.settings-language-field select option{background:#315c3b;color:#fff}
+.settings-language-field select option{background:#fff;color:#426348}
 .settings-language-note{margin:9px 0 22px;color:#7b8979;font-size:11px;line-height:1.6}
 .settings-logout-button{
   width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;
