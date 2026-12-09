@@ -1056,9 +1056,14 @@
 .ingredient-meal-finder textarea{width:100%;min-height:76px;resize:vertical;padding:11px 13px;border:1px solid #d9e4d5;border-radius:10px;background:#fff;color:#344b37;font:inherit;font-size:12px;outline:none}
 .ingredient-meal-finder textarea:focus{border-color:#83a985;box-shadow:0 0 0 3px rgba(57,123,84,.1)}
 .ingredient-meal-finder>button{justify-self:start;min-height:39px;padding:0 16px;border:0;border-radius:9px;background:#397b54;color:#fff;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
-.ingredient-results{display:grid;gap:12px;margin-top:5px}
-.ingredient-results>strong{color:#405c43;font-size:12px}
-.ingredient-results>p{margin:0;color:#8a6b43;font-size:11px;line-height:1.6}
+.ingredient-results{display:grid;gap:12px;margin-top:5px;padding:4px 2px;color:#344b37}
+.ingredient-results h3{margin:0;color:#285b3a;font-size:17px;font-weight:800}
+.ingredient-results .ingredient-recipe-meta{margin:-6px 0 2px;color:#75816f;font-size:11px}
+.ingredient-results>div{display:grid;gap:5px}
+.ingredient-results>div>strong{color:#405c43;font-size:12px}
+.ingredient-results ul,.ingredient-results ol{margin:0;padding-left:21px;color:#425344;font-size:12px;line-height:1.75}
+.ingredient-results li{padding-left:3px}
+.ingredient-results>small{color:#8a6b43;font-size:10px;line-height:1.5}
 @media(max-width:700px){.diet-heading-row{align-items:flex-start;flex-direction:column}.diet-preference-switch{width:100%}.diet-preference-switch button{flex:1;padding:0 8px;font-size:10px}.meal-mode-actions{display:grid;grid-template-columns:1fr}.meal-mode-actions button{width:100%}}
 
 
