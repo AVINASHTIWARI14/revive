@@ -1598,3 +1598,7 @@ button:focus-within{
 
 /* Keep every Luu reply grouped against her mascot instead of stretching from the left. */
 .ingredient-chat-row.luu .ingredient-luu-bubble{width:fit-content;max-width:100%;margin-left:auto;}
+
+
+/* Round all four corners of every Luu reply bubble consistently. */
+.ingredient-chat-row.luu .ingredient-luu-bubble{border-radius:17px!important;}
