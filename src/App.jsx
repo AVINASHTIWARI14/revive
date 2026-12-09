@@ -180,6 +180,12 @@ function App({ user: externalUser }) {
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const [photoError, setPhotoError] = useState("");
   const [cameraStream, setCameraStream] = useState(null);
+  const [cropImage, setCropImage] = useState("");
+  const [cropRect, setCropRect] = useState(null);
+  const [cropZoom, setCropZoom] = useState(72);
+  const cropImageRef = useRef(null);
+  const cropBoundsRef = useRef({ width: 0, height: 0 });
+  const cropDragRef = useRef(null);
   const videoRef = useRef(null);
   const avatarMenuRef = useRef(null);
   useEffect(() => {
@@ -237,16 +243,65 @@ function App({ user: externalUser }) {
     if (file.size > 2.5 * 1024 * 1024) { setPhotoError("Choose an image smaller than 2.5 MB."); setAvatarMenuOpen(true); return; }
     const reader = new FileReader();
     reader.onload = () => {
-      try {
-        const next = { ...profile, photoDataUrl: reader.result };
-        setProfile(next);
-        localStorage.setItem("revive-health-profile", JSON.stringify(next));
-        setPhotoError("");
-        setAvatarMenuOpen(false);
-      } catch { setPhotoError("Could not save this image. Try a smaller photo."); setAvatarMenuOpen(true); }
+      setCropImage(String(reader.result || ""));
+      setCropRect(null);
+      setCropZoom(72);
+      setAvatarMenuOpen(false);
+      setPhotoError("");
     };
+    reader.onerror = () => { setPhotoError("Could not read this image. Please try another file."); setAvatarMenuOpen(true); };
     reader.readAsDataURL(file);
   };
+  const initialiseCrop = (event) => {
+    const image = event.currentTarget;
+    const width = image.clientWidth;
+    const height = image.clientHeight;
+    const size = Math.min(width, height) * (cropZoom / 100);
+    cropBoundsRef.current = { width, height };
+    setCropRect({ x: (width - size) / 2, y: (height - size) / 2, size });
+  };
+  const moveCropSelection = (event) => {
+    if (!cropDragRef.current || !cropRect) return;
+    const { width, height } = cropBoundsRef.current;
+    const drag = cropDragRef.current;
+    const x = Math.max(0, Math.min(width - cropRect.size, drag.originX + event.clientX - drag.startX));
+    const y = Math.max(0, Math.min(height - cropRect.size, drag.originY + event.clientY - drag.startY));
+    setCropRect(current => current ? { ...current, x, y } : current);
+  };
+  const resizeCropSelection = (value) => {
+    setCropZoom(value);
+    const { width, height } = cropBoundsRef.current;
+    if (!width || !height) return;
+    setCropRect(current => {
+      const size = Math.min(width, height) * (value / 100);
+      const centerX = current ? current.x + current.size / 2 : width / 2;
+      const centerY = current ? current.y + current.size / 2 : height / 2;
+      return { size, x: Math.max(0, Math.min(width - size, centerX - size / 2)), y: Math.max(0, Math.min(height - size, centerY - size / 2)) };
+    });
+  };
+  const applyProfilePhotoCrop = () => {
+    const image = cropImageRef.current;
+    const rect = cropRect;
+    const bounds = cropBoundsRef.current;
+    if (!image || !rect || !bounds.width || !bounds.height) return;
+    const scaleX = image.naturalWidth / bounds.width;
+    const scaleY = image.naturalHeight / bounds.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, rect.x * scaleX, rect.y * scaleY, rect.size * scaleX, rect.size * scaleY, 0, 0, 512, 512);
+    const photoDataUrl = canvas.toDataURL("image/jpeg", 0.86);
+    try {
+      const next = { ...profile, photoDataUrl };
+      localStorage.setItem("revive-health-profile", JSON.stringify(next));
+      setProfile(next);
+      setCropImage("");
+      setCropRect(null);
+      setPhotoError("");
+    } catch { setPhotoError("Could not save this crop. Try choosing a smaller image."); }
+  };
+  const cancelProfilePhotoCrop = () => { setCropImage(""); setCropRect(null); };
   const removeProfilePhoto = () => {
     const next = { ...profile, photoDataUrl: "" };
     setProfile(next);
@@ -402,7 +457,7 @@ function App({ user: externalUser }) {
     <p className="diet-planner-disclaimer">Nutrition values are approximate per suggested serving and can vary by recipe, ingredients and portion size. These options are general ideas, not personalised medical diets.</p>
   </div>
 </section>
-{editingProfile && <div className="profile-modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setEditingProfile(false); }}><form className="profile-modal" onSubmit={saveProfile}><div className="profile-modal-heading"><div><h2>Personal health profile</h2></div><button type="button" className="modal-close" onClick={() => setEditingProfile(false)} aria-label="Close">×</button></div><div className="profile-form-grid"><label>Full name<input value={profileDraft.name} onChange={e => setProfileDraft({...profileDraft,name:e.target.value})} placeholder="Enter full name"/></label><label>Age<input type="number" min="1" max="120" value={profileDraft.age} onChange={e => setProfileDraft({...profileDraft,age:e.target.value})} placeholder="Years"/></label><label>Gender<select value={profileDraft.gender || ""} onChange={e => setProfileDraft({...profileDraft,gender:e.target.value})}><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></label><label>Weight (kg)<input type="number" min="1" step="0.1" value={profileDraft.weight} onChange={e => setProfileDraft({...profileDraft,weight:e.target.value})} placeholder="e.g. 65"/></label><label>Height (cm)<input type="number" min="1" step="0.1" value={profileDraft.height} onChange={e => setProfileDraft({...profileDraft,height:e.target.value})} placeholder="e.g. 165"/></label><label>Blood group<select value={profileDraft.bloodGroup} onChange={e => setProfileDraft({...profileDraft,bloodGroup:e.target.value})}><option value="">Select blood group</option>{["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(group => <option key={group}>{group}</option>)}</select></label></div><p className="profile-privacy-note">Your details are saved in this browser on this device. BMI is calculated from height and weight.</p><div className="profile-modal-actions"><button type="button" className="modal-cancel" onClick={() => setEditingProfile(false)}>Cancel</button><button type="submit" className="modal-save">Save profile <Icon name="arrow" size={15}/></button></div></form></div>}
+{cropImage && <div className="photo-crop-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) cancelProfilePhotoCrop(); }}><section className="photo-crop-modal" role="dialog" aria-modal="true" aria-labelledby="photo-crop-title"><div className="photo-crop-heading"><div><span>PROFILE PHOTO</span><h2 id="photo-crop-title">Adjust your photo</h2><p>Drag the square to choose exactly what appears in your circular profile.</p></div><button type="button" onClick={cancelProfilePhotoCrop} aria-label="Close crop tool">×</button></div><div className="photo-crop-stage">{cropImage && <img ref={cropImageRef} src={cropImage} alt="Choose the area for your profile photo" onLoad={initialiseCrop}/ >}{cropRect && <div className="photo-crop-selection" style={{left:cropRect.x,top:cropRect.y,width:cropRect.size,height:cropRect.size}} onPointerDown={e => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); cropDragRef.current={startX:e.clientX,startY:e.clientY,originX:cropRect.x,originY:cropRect.y}; }} onPointerMove={moveCropSelection} onPointerUp={() => { cropDragRef.current=null; }} onPointerCancel={() => { cropDragRef.current=null; }}><span>DRAG TO REPOSITION</span></div>}</div><label className="photo-crop-zoom">Crop size <input type="range" min="35" max="95" value={cropZoom} onChange={e => resizeCropSelection(Number(e.target.value))}/></label><div className="photo-crop-actions"><button type="button" className="photo-crop-cancel" onClick={cancelProfilePhotoCrop}>Cancel</button><button type="button" className="photo-crop-save" onClick={applyProfilePhotoCrop} disabled={!cropRect}>Use this photo</button></div></section></div>}{editingProfile && <div className="profile-modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setEditingProfile(false); }}><form className="profile-modal" onSubmit={saveProfile}><div className="profile-modal-heading"><div><h2>Personal health profile</h2></div><button type="button" className="modal-close" onClick={() => setEditingProfile(false)} aria-label="Close">×</button></div><div className="profile-form-grid"><label>Full name<input value={profileDraft.name} onChange={e => setProfileDraft({...profileDraft,name:e.target.value})} placeholder="Enter full name"/></label><label>Age<input type="number" min="1" max="120" value={profileDraft.age} onChange={e => setProfileDraft({...profileDraft,age:e.target.value})} placeholder="Years"/></label><label>Gender<select value={profileDraft.gender || ""} onChange={e => setProfileDraft({...profileDraft,gender:e.target.value})}><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></label><label>Weight (kg)<input type="number" min="1" step="0.1" value={profileDraft.weight} onChange={e => setProfileDraft({...profileDraft,weight:e.target.value})} placeholder="e.g. 65"/></label><label>Height (cm)<input type="number" min="1" step="0.1" value={profileDraft.height} onChange={e => setProfileDraft({...profileDraft,height:e.target.value})} placeholder="e.g. 165"/></label><label>Blood group<select value={profileDraft.bloodGroup} onChange={e => setProfileDraft({...profileDraft,bloodGroup:e.target.value})}><option value="">Select blood group</option>{["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(group => <option key={group}>{group}</option>)}</select></label></div><p className="profile-privacy-note">Your details are saved in this browser on this device. BMI is calculated from height and weight.</p><div className="profile-modal-actions"><button type="button" className="modal-cancel" onClick={() => setEditingProfile(false)}>Cancel</button><button type="submit" className="modal-save">Save profile <Icon name="arrow" size={15}/></button></div></form></div>}
 <div className="dash-section-heading"><div><span className="section-eyebrow">01 / REPORTS</span><h2>Your health reports</h2><p>Add lab reports and keep your health records together.</p></div><label className="outline-action upload-label"><Icon name="plus" size={15}/> Add report<input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={e => setSelectedReport(e.target.files?.[0]?.name || "")}/></label></div>
 <div className="reports-panel"><div className="report-icon"><Icon name="feed" size={23}/></div><div className="report-copy"><h3>New report? Bring it to REVIVE.</h3><p>Upload a PDF or image. Report extraction, explanations and comparisons will be enabled here.</p>{selectedReport && <span className="selected-file">Selected: {selectedReport}</span>}</div><div className="report-plus"><Icon name="plus" size={24}/></div></div>
 <div className="dash-section-heading"><div><span className="section-eyebrow">02 / UNDERSTAND</span><h2>Lifestyle & healthy ageing</h2><p>A holistic view of the everyday factors that shape your wellbeing.</p></div></div>
