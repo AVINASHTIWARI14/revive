@@ -1594,3 +1594,7 @@ button:focus-within{
   .ingredient-chat-row.luu .ingredient-add-macros{top:3px;right:3px;width:23px;height:23px}
 }
 
+
+
+/* Keep every Luu reply grouped against her mascot instead of stretching from the left. */
+.ingredient-chat-row.luu .ingredient-luu-bubble{width:fit-content;max-width:100%;margin-left:auto;}
