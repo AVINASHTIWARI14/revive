@@ -920,16 +920,7 @@
 @media(max-width:560px){.week-strip-card{padding:15px 10px}.week-strip-days{gap:5px}.week-strip-day{min-height:68px;border-radius:8px}.week-strip-day span{font-size:12px}.week-strip-day strong{font-size:15px}}
 
 /* Matching divider at the end of the diet section */
-.diet-section::after{
-  content:"";
-  display:block;
-  height:1px;
-  margin-top:28px;
-  background:linear-gradient(90deg,rgba(58,112,69,.08),rgba(58,112,69,.32),rgba(58,112,69,.08));
-}
-@media(max-width:700px){
-  .diet-section::after{height:82px;margin-top:14px}
-}  
+  
 
 /* Individual breakfast, lunch and dinner planner */
 .week-strip-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
