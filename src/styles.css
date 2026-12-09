@@ -1539,7 +1539,7 @@ button:focus-within{
 .ingredient-chat-row.user{justify-content:flex-start}
 .ingredient-user-bubble{max-width:min(78%,520px);padding:11px 15px;border:1.5px solid #b9d8b4;border-radius:17px 17px 17px 4px;background:#fff;color:#315b3d;font-size:12px;line-height:1.55;box-shadow:0 3px 10px rgba(53,105,62,.06);overflow-wrap:anywhere}
 .ingredient-chat-row.luu{justify-content:flex-start}
-.ingredient-chat-row.luu>img{flex:0 0 66px;width:66px;height:66px;object-fit:contain;object-position:center top;filter:drop-shadow(0 3px 3px rgba(35,83,49,.12))}
+.ingredient-chat-row.luu>img{flex:0 0 132px;width:132px;height:132px;object-fit:contain;object-position:center top;filter:drop-shadow(0 3px 3px rgba(35,83,49,.12))}
 .ingredient-luu-bubble{position:relative;min-width:0;max-width:calc(100% - 77px);padding:13px 16px;border:1.5px solid #b9d8b4;border-radius:17px 17px 17px 4px;background:#fff;color:#344b37;box-shadow:0 4px 12px rgba(53,105,62,.07);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .ingredient-luu-bubble:before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;background:#fff;border-left:1.5px solid #b9d8b4;border-bottom:1.5px solid #b9d8b4;transform:rotate(45deg)}
 .ingredient-luu-bubble h3{margin:0 0 5px;color:#285b3a;font-size:16px;font-weight:850}
@@ -1548,4 +1548,4 @@ button:focus-within{
 .ingredient-luu-bubble ul,.ingredient-luu-bubble ol{margin:0;padding-left:19px;color:#425344;font-size:12px;line-height:1.7}
 .ingredient-luu-bubble li{padding-left:2px;margin:2px 0}
 .ingredient-luu-bubble small{display:block;margin-top:10px;color:#8a6b43;font-size:10px;line-height:1.5}
-@media(max-width:520px){.ingredient-chat-row{gap:7px;margin:10px 0}.ingredient-chat-row.luu>img{flex-basis:48px;width:48px;height:48px}.ingredient-luu-bubble{max-width:calc(100% - 55px);padding:11px 12px}.ingredient-user-bubble{max-width:88%}}
+@media(max-width:520px){.ingredient-chat-row{gap:7px;margin:10px 0}.ingredient-chat-row.luu>img{flex-basis:96px;width:96px;height:96px}.ingredient-luu-bubble{max-width:calc(100% - 55px);padding:11px 12px}.ingredient-user-bubble{max-width:88%}}
