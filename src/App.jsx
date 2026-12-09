@@ -185,6 +185,7 @@ function App({ user: externalUser }) {
   }, [weeklyDiet]);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const updateLanguage = (code) => { setLanguage(code); localStorage.setItem("revive-language", code); document.documentElement.lang = code; };
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
   const [photoError, setPhotoError] = useState("");
   const [cameraStream, setCameraStream] = useState(null);
   const [cropImage, setCropImage] = useState("");
