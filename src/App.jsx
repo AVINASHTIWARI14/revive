@@ -366,7 +366,10 @@ function App({ user: externalUser }) {
     const observer = new MutationObserver(() => {
       if (!applying) translatePage();
     });
-    observer.observe(document.body, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
+    // Watch only React-created/removed elements. Observing characterData and
+    // translated attributes makes the observer react to its own DOM writes,
+    // repeatedly translating the page and interfering with React updates.
+    observer.observe(document.body, {childList:true,subtree:true});
     return () => { active = false; observer.disconnect(); };
   }, [language]);
   useEffect(() => {
