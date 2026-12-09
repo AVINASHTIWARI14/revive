@@ -1186,6 +1186,7 @@ button:focus-within{
 .daily-macro-item strong small{font-size:clamp(18px,1.7vw,25px);font-weight:650;letter-spacing:-.3px;color:inherit}
 .daily-macro-item span{font-size:15px;font-weight:500;letter-spacing:0;color:#171d18}
 .daily-macro-item.good strong{color:#218044}
+.daily-macro-item.warning strong{color:#d69a18}
 .daily-macro-item.low strong,.daily-macro-item.high strong{color:#d0443e}
 .daily-macro-item em{margin-top:3px;color:#788579;font-size:11px;font-style:normal;line-height:1.4}
 .daily-macros-note{margin:14px 0 0;color:#899489;font-size:10px;line-height:1.5}
