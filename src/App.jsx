@@ -10,7 +10,7 @@ const Icon = ({ name, size = 19 }) => {
     heart: <><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></>,
     clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
     plus: <><path d="M12 5v14M5 12h14"/></>,
-    camera: <><path d="M14 5l1.5 2H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4.5L10 5z"/><circle cx="12" cy="13" r="3.2"/></>
+    camera: <><path d="M14 5l1.5 2H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4.5L10 5z"/><circle cx="12" cy="13" r="3.2"/></>,
     settings: <><path d="M12 2.8 13.6 4.1l2.05-.15.95 1.82 1.9.8-.15 2.05L19.9 12l-1.55 1.8.15 2.05-1.9.8-.95 1.82-2.05-.15L12 19.65l-1.6-1.33-2.05.15-.95-1.82-1.9-.8.15-2.05L4.1 12l1.55-1.8-.15-2.05 1.9-.8.95-1.82 2.05.15L12 2.8Z"/><circle cx="12" cy="12" r="3"/></>
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
