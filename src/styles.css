@@ -1042,6 +1042,10 @@
 .diet-preference-switch .veg{background:#e0f0df;color:#27663b;border-color:transparent}
 .diet-preference-switch .egg{background:#fff1c8;color:#8a6410;border-color:transparent}
 .diet-preference-switch .nonveg{background:#f9dfdc;color:#a33731;border-color:transparent}
+.diet-preference-switch .all.active{background:#405844;color:#fff}
+.diet-preference-switch .veg.active{background:#27663b;color:#fff}
+.diet-preference-switch .egg.active{background:#8a6410;color:#fff}
+.diet-preference-switch .nonveg.active{background:#a33731;color:#fff}
 .meal-mode-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
 .meal-mode-actions button{min-height:39px;padding:0 14px;border:0;outline:none;border-radius:10px;background:#fff;color:#5b705b;font:inherit;font-size:11px;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s}
 .meal-mode-actions button.suggest.active{background:#fff3c9;border-color:transparent;color:#705414;box-shadow:0 0 0 2px rgba(244,200,75,.15)}
