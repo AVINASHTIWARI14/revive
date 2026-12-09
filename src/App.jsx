@@ -231,6 +231,7 @@ function App({ user: externalUser }) {
   const dietDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   const todayDietDay = (new Date().getDay() + 6) % 7;
   const [selectedDietDay, setSelectedDietDay] = useState(todayDietDay);
+  const [dailyStepGoal, setDailyStepGoal] = useState(() => Number(localStorage.getItem("revive-daily-step-goal")) || 6000);
   const [dietPreferences, setDietPreferences] = useState(["all"]);
   const toggleDietPreference = (preference) => setDietPreferences(current => {
     if (preference === "all") return ["all"];
@@ -789,10 +790,15 @@ function App({ user: externalUser }) {
     </div>
   </div>
   <div className="feature-grid">
-    <article className="feature-card">
+    <article className="feature-card daily-steps-card">
       <span className="feature-icon"><Icon name="activity"/></span>
-      <div><h3>Daily Activity</h3><p>Keep an eye on everyday movement and walking habits.</p></div>
-      <span className="coming-soon">COMING SOON</span>
+      <div className="daily-steps-content">
+        <h3>Daily Step Goal</h3>
+        <p>Scroll to choose a comfortable daily walking target.</p>
+        <div className="daily-steps-value"><strong>{dailyStepGoal.toLocaleString("en-IN")}</strong><span>steps / day</span></div>
+        <input className="daily-steps-range" type="range" min="1000" max="12000" step="500" value={dailyStepGoal} aria-label="Daily step goal" onChange={e => { const next = Number(e.target.value); setDailyStepGoal(next); localStorage.setItem("revive-daily-step-goal", String(next)); }}/>
+        <div className="daily-steps-scale"><span>1,000</span><span>6,000</span><span>12,000</span></div>
+      </div>
     </article>
     <article className="feature-card">
       <span className="feature-icon"><Icon name="heart"/></span>
