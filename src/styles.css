@@ -1686,7 +1686,7 @@ button:focus-within{
   padding:22px;
 }
 .daily-steps-card{overflow:hidden;background:#fff}
-.daily-steps-card::before{content:"";position:absolute;inset:-8px;background:url("https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MW92amduNjRtNnVzYTd0aWsyajRqaXdub2p4NXdwOXpnanRlcDNpdyZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/xUOwGmOUgRs31v1RM4/giphy.gif") center/cover no-repeat;filter:blur(4px);opacity:.28;pointer-events:none}
+.daily-steps-card::before{content:"";position:absolute;inset:-8px;background:url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDNrN294aTJwc3JzeXFwMjAyYzQ3dDd0bW56bnpveWpnZmM4Z2liOCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/3ohs4ibPSerSeIdooU/giphy.gif") center/cover no-repeat;filter:blur(4px);opacity:.28;pointer-events:none}
 .daily-steps-card::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.68);pointer-events:none}
 .daily-steps-card>*{position:relative;z-index:1}
 .daily-steps-content{min-width:0;width:100%}
