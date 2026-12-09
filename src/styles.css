@@ -1093,22 +1093,22 @@
 
 /* Dark filled state for the selected dietary preference */
 .diet-preference-switch .veg.active{
-  background:#27663b;
-  border-color:#1e512f;
+  background:#55a86b;
+  border-color:#46975b;
   color:#fff;
-  box-shadow:0 0 0 3px rgba(39,102,59,.18);
+  box-shadow:0 0 0 3px rgba(85,168,107,.16);
 }
 .diet-preference-switch .egg.active{
-  background:#9a6a08;
-  border-color:#805706;
-  color:#fff;
-  box-shadow:0 0 0 3px rgba(154,106,8,.18);
+  background:#e8b943;
+  border-color:#d7a832;
+  color:#49370d;
+  box-shadow:0 0 0 3px rgba(232,185,67,.18);
 }
 .diet-preference-switch .nonveg.active{
-  background:#a33731;
-  border-color:#842a25;
+  background:#e56b63;
+  border-color:#d75a52;
   color:#fff;
-  box-shadow:0 0 0 3px rgba(163,55,49,.18);
+  box-shadow:0 0 0 3px rgba(229,107,99,.16);
 }
 
 
