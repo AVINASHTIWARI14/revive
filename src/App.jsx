@@ -362,15 +362,12 @@ function App({ user: externalUser }) {
       applying = false;
     };
 
+    // Translate the mounted page once when the language changes. Do not
+    // observe React's live DOM: rescanning and rewriting the whole page after
+    // every state update makes selection controls lag and can desynchronise
+    // React-managed text nodes from the rendered UI.
     translatePage();
-    const observer = new MutationObserver(() => {
-      if (!applying) translatePage();
-    });
-    // Watch only React-created/removed elements. Observing characterData and
-    // translated attributes makes the observer react to its own DOM writes,
-    // repeatedly translating the page and interfering with React updates.
-    observer.observe(document.body, {childList:true,subtree:true});
-    return () => { active = false; observer.disconnect(); };
+    return () => { active = false; };
   }, [language]);
   useEffect(() => {
     if (!settingsOpen) return;
