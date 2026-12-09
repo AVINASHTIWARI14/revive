@@ -256,7 +256,7 @@ function App({ user: externalUser }) {
   const generateMealFromIngredients = async (mealKey) => {
     const ingredients = (ingredientDrafts[mealKey] || "").trim();
     if (!ingredients) { setIngredientErrors(v => ({...v,[mealKey]:"Enter a message first."})); return; }
-    if (/^(hi|hello|hey|hii|heyy|good morning|good afternoon|good evening)[!.,\s]*$/i.test(ingredients)) {
+    if (/^(hi|hello|heelo|hlo|hey|hii|heyy|gm|good morning|goodmorning|good afternoon|good evening)[!.,\s]*$/i.test(ingredients)) {
       const greetings = {
         breakfast: "Good morning! ☀️ What are you thinking for breakfast today? Tell me what you have, and I’ll help you make something delicious.",
         lunch: "Hello! 🌿 What are you thinking for lunch today? Tell me what ingredients you have, and we’ll plan something tasty.",
