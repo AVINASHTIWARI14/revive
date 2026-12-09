@@ -1242,3 +1242,10 @@ button:focus-within{
 .meal-option-wrap.recipe-egg .meal-recipe-toggle:hover{background:#e9bd35}
 .meal-option-wrap.recipe-nonveg .meal-recipe-toggle{background:#d94b45;color:#fff}
 .meal-option-wrap.recipe-nonveg .meal-recipe-toggle:hover{background:#c63d38}
+
+
+/* Small dietary marker on meal cards, placed beside the add button */
+.meal-diet-tag{position:absolute;top:17px;right:51px;z-index:1;padding:5px 8px;border-radius:20px;background:rgba(15,40,24,.68);color:#fff;font-size:8px;font-weight:900;letter-spacing:.7px;line-height:1;backdrop-filter:blur(5px)}
+.meal-option-wrap.recipe-veg .meal-diet-tag{background:rgba(47,117,72,.92)}
+.meal-option-wrap.recipe-egg .meal-diet-tag{background:rgba(242,201,76,.96);color:#29452f}
+.meal-option-wrap.recipe-nonveg .meal-diet-tag{background:rgba(217,75,69,.94);color:#fff}
