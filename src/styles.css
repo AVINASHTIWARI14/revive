@@ -1522,3 +1522,7 @@ button:focus-within{
   .profile-stats{padding:20px 0}
   .profile-stats>div{min-height:76px}
 }
+
+
+.ingredient-meal-finder>button:disabled{opacity:.65;cursor:wait}
+.ingredient-error{margin:0;color:#a33b32;font-size:12px;line-height:1.5}
