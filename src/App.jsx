@@ -640,8 +640,10 @@ function App({ user: externalUser }) {
               <h1>Live well.<br/><em>Age well.</em></h1>
               <p className="landing-description">Designed for the golden years. A thoughtful approach to healthier living, everyday wellbeing, and ageing well.</p>
               <div className="landing-actions">
-                <button className="landing-primary" type="button" onClick={() => setAuthMode("signup")}><span>Get started</span></button>
-                <button className="landing-secondary" type="button" onClick={() => setAuthMode("login")}>Log in</button>
+                <button className="cta" type="button" onClick={() => setAuthMode("signup")}>
+                  <span className="hover-underline-animation">GET STARTED</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </button>
               </div>
             </div>
             <div className="landing-image-panel" aria-hidden="true">
