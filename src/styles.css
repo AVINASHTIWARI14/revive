@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap");
 
 /* Indian meal suggestion cards with expandable, scrollable recipes */
 .meal-option-wrap{min-width:0;overflow:hidden;border:1px solid #e3ebdf;border-radius:14px;background:#fff;display:flex;flex-direction:column}
@@ -1720,3 +1721,8 @@ button:focus-within{
   .daily-steps-card{padding:18px;gap:10px}
   .daily-steps-value strong{font-size:29px}
 }
+
+
+/* Project-wide typography: Playfair Display everywhere, preserving Lobster headings. */
+html,body,body *{font-family:"Playfair Display",serif!important}
+.dashboard-greeting h1,.dashboard-greeting h1 .greeting-name,.landing-content h1{font-family:"Lobster",cursive!important}
