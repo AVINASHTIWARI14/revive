@@ -771,6 +771,10 @@
 .landing-auth-switch button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.landing-auth-switch::before,.landing-auth-switch button{transition:none}}
 .landing-auth-form{display:grid;gap:14px}
+.landing-auth-name-field{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .28s ease}
+.landing-auth-name-field>div{min-height:0;overflow:hidden}
+.landing-auth-name-field.is-visible{grid-template-rows:1fr;opacity:1}
+@media(prefers-reduced-motion:reduce){.landing-auth-name-field{transition:none}}
 .landing-auth-form label{display:grid;gap:7px;color:#536b57;font:700 14px "DM Sans",sans-serif;letter-spacing:.25px}
 .landing-auth-form input{box-sizing:border-box;width:100%;height:46px;padding:0 13px;border:0;border-radius:10px;outline:none;background:rgba(255,255,255,.8);color:#294433;font:500 12px "DM Sans",sans-serif;transition:background .18s}
 .landing-auth-form input::placeholder{color:#a6b0a1}
