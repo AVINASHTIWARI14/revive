@@ -216,7 +216,7 @@ function App({ user: externalUser }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsContainerRef = useRef(null);
   const [language, setLanguage] = useState(() => localStorage.getItem("revive-language") || "en");
-  const [authMode, setAuthMode] = useState("signup");
+  const [authMode, setAuthMode] = useState(null);
   const [feed, setFeed] = useState([]);
   const [metrics, setMetrics] = useState([]);
   const [apiStatus, setApiStatus] = useState("checking");
