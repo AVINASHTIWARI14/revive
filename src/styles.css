@@ -652,8 +652,11 @@
 .landing-description{max-width:440px;color:rgba(237,244,230,.78);font-family:"Lexend Deca",sans-serif;font-size:14px;line-height:1.9;margin:0}
 .landing-actions{display:flex;align-items:center;gap:12px;margin-top:34px}
 .landing-primary,.landing-secondary{min-height:48px;border-radius:999px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:transform .2s,background .2s}
-.landing-primary{border:1px solid #d6e5bd;background:#d6e5bd;color:#214832}
-.landing-primary:hover{background:#e6efcf;transform:translateY(-2px)}
+.landing-primary{display:inline-block;width:130px;min-height:0;margin:5px;padding:16px;border:0;border-radius:4px;background:#3d405b;color:#fff;text-align:center;font-size:17px;font-weight:400;letter-spacing:0;line-height:normal;cursor:pointer;transition:all .5s}
+.landing-primary span{display:inline-block;position:relative;cursor:pointer;transition:.5s}
+.landing-primary span:after{content:"»";position:absolute;opacity:0;top:0;right:-15px;transition:.5s}
+.landing-primary:hover span{padding-right:15px}
+.landing-primary:hover span:after{opacity:1;right:0}
 .landing-secondary{border:1px solid rgba(232,241,223,.42);background:transparent;color:#f4f7ed}
 .landing-secondary:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 .landing-note{display:flex;align-items:center;gap:10px;margin-top:48px;color:rgba(229,239,218,.65);font-size:10px;letter-spacing:.2px}
