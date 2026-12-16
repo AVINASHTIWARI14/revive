@@ -682,7 +682,6 @@ function App({ user: externalUser }) {
                 </button>
               </form>
             </section>
-          </section>
           </div>}
         </main>
       </div>
