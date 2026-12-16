@@ -1726,3 +1726,6 @@ button:focus-within{
 /* Project-wide typography: Playfair Display everywhere, preserving Lobster headings. */
 html,body,body *{font-family:"Playfair Display",serif!important}
 .dashboard-greeting h1,.dashboard-greeting h1 .greeting-name,.landing-content h1,.landing-content h1 em{font-family:"Lobster",cursive!important}
+
+/* Explicitly keep the highlighted “Age well.” line in Lobster. */
+html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!important;font-style:normal!important;font-weight:400!important}
