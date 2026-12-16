@@ -655,7 +655,7 @@ function App({ user: externalUser }) {
             </div>
           </section>
           <section className="landing-auth-section" id="landing-auth-section">
-            <section className="landing-auth-card" role="dialog" aria-modal="true" aria-labelledby="landing-auth-title">
+            <section className="landing-auth-card" role="region" aria-labelledby="landing-auth-title">
               <h2 id="landing-auth-title">{authMode === "signup" ? "Create your account" : "Welcome back"}</h2>
               <div className={`landing-auth-switch ${authMode === "signup" ? "is-signup" : "is-login"}`} role="group" aria-label="Choose account action">
                 <button type="button" className={authMode === "login" ? "active" : ""} onClick={() => setAuthMode("login")}>Log in</button>
