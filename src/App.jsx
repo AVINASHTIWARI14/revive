@@ -216,7 +216,7 @@ function App({ user: externalUser }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsContainerRef = useRef(null);
   const [language, setLanguage] = useState(() => localStorage.getItem("revive-language") || "en");
-  const [authMode, setAuthMode] = useState("");
+  const [authMode, setAuthMode] = useState("signup");
   const [feed, setFeed] = useState([]);
   const [metrics, setMetrics] = useState([]);
   const [apiStatus, setApiStatus] = useState("checking");
@@ -636,7 +636,7 @@ function App({ user: externalUser }) {
               <h1>Live well.<br/><em>Age well.</em></h1>
               <p className="landing-description">Designed for the golden years. A thoughtful approach to healthier living, everyday wellbeing, and ageing well.</p>
               <div className="landing-actions">
-                <button className="cta" type="button" onClick={() => { const pageScroller = document.scrollingElement || document.documentElement; pageScroller.scrollTo({ top: 0, behavior: "smooth" }); window.scrollTo({ top: 0, behavior: "smooth" }); window.setTimeout(() => setAuthMode("signup"), 550); }}>
+                <button className="cta" type="button" onClick={() => { setAuthMode("signup"); document.getElementById("landing-auth-section")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
                   <span className="hover-underline-animation">GET STARTED</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
@@ -654,14 +654,14 @@ function App({ user: externalUser }) {
               <span className="landing-leaf leaf-four" />
             </div>
           </section>
-          {authMode && <div className="landing-auth-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthMode(""); }}>
+          <section className="landing-auth-section" id="landing-auth-section">
             <section className="landing-auth-card" role="dialog" aria-modal="true" aria-labelledby="landing-auth-title">
               <h2 id="landing-auth-title">{authMode === "signup" ? "Create your account" : "Welcome back"}</h2>
               <div className={`landing-auth-switch ${authMode === "signup" ? "is-signup" : "is-login"}`} role="group" aria-label="Choose account action">
                 <button type="button" className={authMode === "login" ? "active" : ""} onClick={() => setAuthMode("login")}>Log in</button>
                 <button type="button" className={authMode === "signup" ? "active" : ""} onClick={() => setAuthMode("signup")}>Sign up</button>
               </div>
-              <form className="landing-auth-form" onSubmit={e => { e.preventDefault(); const form = new FormData(e.currentTarget); const email = String(form.get("email") || "").trim(); const password = String(form.get("password") || ""); const name = String(form.get("name") || "").trim(); if (password !== "12345") { setAuthError("For testing, use the demo password 12345."); return; } const demoAccount = { name: name || email.split("@")[0] || "REVIVE User", email }; localStorage.setItem("revive-demo-user", JSON.stringify(demoAccount)); setDemoUser(demoAccount); setAuthError(""); setAuthMode(""); }}>
+              <form className="landing-auth-form" onSubmit={e => { e.preventDefault(); const form = new FormData(e.currentTarget); const email = String(form.get("email") || "").trim(); const password = String(form.get("password") || ""); const name = String(form.get("name") || "").trim(); if (password !== "12345") { setAuthError("For testing, use the demo password 12345."); return; } const demoAccount = { name: name || email.split("@")[0] || "REVIVE User", email }; localStorage.setItem("revive-demo-user", JSON.stringify(demoAccount)); setDemoUser(demoAccount); setAuthError(""); setAuthMode("signup"); }}>
                 <div className={`landing-auth-name-field ${authMode === "signup" ? "is-visible" : ""}`} aria-hidden={authMode !== "signup"}><div><label>Full name<input name="name" type="text" placeholder="Your name" autoComplete="name" required={authMode === "signup"} disabled={authMode !== "signup"} tabIndex={authMode === "signup" ? 0 : -1} /></label></div></div>
                 <label>Email address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
                 <label>Password<input name="password" type="password" placeholder="Enter your password" autoComplete={authMode === "signup" ? "new-password" : "current-password"} required /></label>
@@ -678,7 +678,7 @@ function App({ user: externalUser }) {
                 </button>
               </form>
             </section>
-          </div>}
+          </section>
         </main>
       </div>
     );
