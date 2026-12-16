@@ -661,7 +661,7 @@ function App({ user: externalUser }) {
                 {authMode === "signup" && <label>Full name<input name="name" type="text" placeholder="Your name" autoComplete="name" required /></label>}
                 <label>Email address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
                 <label>Password<input name="password" type="password" placeholder="Enter your password" autoComplete={authMode === "signup" ? "new-password" : "current-password"} required /></label>
-                <button className="landing-auth-submit" type="submit">{authMode === "signup" ? "Create account" : "Log in"} <Icon name="arrow" size={16}/></button>
+                <button className="landing-auth-submit" type="submit">{authMode === "signup" ? "Create account" : "Log in"}</button>
                 {authError && <p className="landing-auth-error" role="alert">{authError}</p>}
                 <button className="landing-google-button" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 256 262" className="landing-google-svg" aria-hidden="true">
