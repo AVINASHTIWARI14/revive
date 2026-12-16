@@ -106,7 +106,8 @@
   .topbar::after{height:104px;bottom:-62px}
 }
 @media(prefers-reduced-motion:reduce){
-  .topbar::before,.topbar::after{animation:none.landing-auth-section .landing-auth-card{animation:none}}
+  .topbar::before,.topbar::after{animation:none}
+  .landing-auth-section .landing-auth-card{animation:none}
 }
 
 
@@ -926,7 +927,7 @@
   .landing-auth-card{padding:32px 23px 25px;border-radius:20px}
   .landing-auth-card h2{font-size:32px}
 }
-@media(prefers-reduced-motion:reduce){.landing-auth-backdrop,.landing-auth-card{animation:none}}
+@media(prefers-reduced-motion:reduce){.landing-auth-backdrop,.landing-auth-card,.landing-auth-section .landing-auth-card{animation:none}}
 
 
 /* Google sign-in option (UI only; provider hookup will be added later) */
