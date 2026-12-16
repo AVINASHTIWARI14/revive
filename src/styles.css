@@ -652,7 +652,7 @@
 .landing-description{max-width:440px;color:rgba(237,244,230,.78);font-family:"Lexend Deca",sans-serif;font-size:14px;line-height:1.9;margin:0}
 .landing-actions{display:flex;align-items:center;margin-top:34px}
 .cta{border:none;background:none;color:#f6f8ef;cursor:pointer;padding:0;font-family:inherit}
-.cta span{padding-bottom:7px;letter-spacing:4px;font-size:17px;padding-right:15px;text-transform:uppercase}
+.cta span{padding-bottom:7px;letter-spacing:4px;font-size:17px;font-weight:700;padding-right:15px;text-transform:uppercase}
 .cta svg{width:18px;height:18px;position:relative;top:2px;transform:translateX(-8px);transition:all .3s ease;vertical-align:baseline}
 .cta:hover svg{transform:translateX(0)}
 .cta:active svg{transform:scale(.9)}
