@@ -650,11 +650,11 @@
 .landing-content h1{font:400 clamp(70px,9.5vw,124px)/1.08 "Lobster",cursive;letter-spacing:0;margin:28px 0 20px;color:#f7f8f0}
 .landing-content h1 em{font-weight:400;color:#c9dca9}
 .landing-description{max-width:440px;color:rgba(237,244,230,.78);font-family:"Lexend Deca",sans-serif;font-size:14px;line-height:1.9;margin:0}
-.landing-actions{display:flex;align-items:center;gap:12px;margin-top:34px}
+.landing-actions{display:flex;align-items:center;gap:18px;margin-top:34px}
 .landing-primary,.landing-secondary{min-height:48px;border-radius:999px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:transform .2s,background .2s}
-.landing-primary{display:inline-block;width:130px;min-height:0;margin:5px;padding:16px;border:0;border-radius:4px;background:#3d405b;color:#fff;text-align:center;font-size:17px;font-weight:400;letter-spacing:0;line-height:normal;cursor:pointer;transition:all .5s}
-.landing-primary span{display:inline-block;position:relative;cursor:pointer;transition:.5s}
-.landing-primary span:after{content:"»";position:absolute;opacity:0;top:0;right:-15px;transition:.5s}
+.landing-primary{display:inline-flex;align-items:center;justify-content:center;flex:0 0 150px;box-sizing:border-box;width:150px;height:52px;min-height:52px;margin:0;padding:0 16px;border:0;border-radius:4px;background:#3d405b;color:#fff;text-align:center;font-size:17px;font-weight:400;letter-spacing:0;line-height:1;white-space:nowrap;vertical-align:middle;cursor:pointer;transition:background-color .3s}
+.landing-primary span{display:inline-block;position:relative;line-height:1;cursor:pointer;transition:padding-right .35s}
+.landing-primary span:after{content:"»";position:absolute;opacity:0;top:50%;right:-15px;transform:translateY(-50%);transition:opacity .35s,right .35s}
 .landing-primary:hover span{padding-right:15px}
 .landing-primary:hover span:after{opacity:1;right:0}
 .landing-secondary{border:1px solid rgba(232,241,223,.42);background:transparent;color:#f4f7ed}
@@ -683,8 +683,9 @@
  .landing-bottomline{left:27px;right:27px;bottom:20px;font-size:7px}
 }
 @media(max-width:420px){
- .landing-actions{gap:8px;flex-wrap:wrap}
- .landing-primary,.landing-secondary{min-height:45px;padding:0 18px}
+ .landing-actions{gap:12px;flex-wrap:wrap}
+ .landing-primary{flex-basis:150px;width:150px;height:48px;min-height:48px}
+ .landing-secondary{min-height:48px;padding:0 18px}
  .landing-auth-card{padding:30px 24px}
 }
 
