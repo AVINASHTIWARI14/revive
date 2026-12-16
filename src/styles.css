@@ -713,7 +713,7 @@
   image-rendering:auto;
   transform:scale(0.9);
   transform-origin:center right;
-  margin-right:28px;
+  margin-right:42px;
   backface-visibility:visible;
   filter:none;
 }
