@@ -764,7 +764,7 @@
 .landing-auth-card h2{margin:12px 0 5px;font:600 36px/1.1 "Cormorant Garamond",serif;color:#234632}
 .landing-auth-card .landing-auth-subtitle{margin:0;color:#788777;font-size:12px;line-height:1.7}
 .landing-auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:25px 0 20px;border-radius:12px;background:#e8eee2}
-.landing-auth-switch button{border:0;border-radius:9px;padding:11px;background:transparent;color:#71816e;font:700 11px "DM Sans",sans-serif;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.landing-auth-switch button{border:0;border-radius:9px;padding:11px;background:transparent;color:#71816e;font:700 14px "DM Sans",sans-serif;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
 .landing-auth-switch button.active{background:#fff;color:#28543b;box-shadow:0 2px 9px rgba(34,69,42,.1)}
 .landing-auth-form{display:grid;gap:14px}
 .landing-auth-form label{display:grid;gap:7px;color:#536b57;font-size:10px;font-weight:700;letter-spacing:.25px}
