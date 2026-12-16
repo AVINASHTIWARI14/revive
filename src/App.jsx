@@ -640,7 +640,7 @@ function App({ user: externalUser }) {
               <h1>Live well.<br/><em>Age well.</em></h1>
               <p className="landing-description">Designed for the golden years. A thoughtful approach to healthier living, everyday wellbeing, and ageing well.</p>
               <div className="landing-actions">
-                <button className="landing-primary" type="button" onClick={() => setAuthMode("signup")}>Get started <Icon name="arrow" size={17}/></button>
+                <button className="landing-primary" type="button" onClick={() => setAuthMode("signup")}><span>Get started</span></button>
                 <button className="landing-secondary" type="button" onClick={() => setAuthMode("login")}>Log in</button>
               </div>
             </div>
