@@ -668,9 +668,6 @@
 .landing-orb{position:absolute;z-index:0;border-radius:50%;pointer-events:none;filter:blur(1px)}
 .landing-orb-one{width:360px;height:360px;left:-210px;bottom:-230px;background:rgba(120,166,101,.13)}
 .landing-orb-two{width:260px;height:260px;right:-150px;top:-170px;border:1px solid rgba(218,234,197,.12)}
-.landing-header-stop{min-height:100svh;background:#173f30;display:flex;flex-direction:column;scroll-margin-top:0}
-.landing-header-stop .topbar{width:100%;flex:0 0 76px}
-.landing-header-stop .topbar-right{margin-left:auto}
 .landing-auth-section .landing-auth-card{animation:landing-auth-rise .72s cubic-bezier(.18,.82,.22,1) both}
 @keyframes landing-auth-rise{0%{opacity:0;transform:translateY(34px) scale(.975)}65%{opacity:1;transform:translateY(-4px) scale(1.006)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
