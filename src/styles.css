@@ -1898,6 +1898,7 @@ button:focus-within{
 /* Project-wide typography: Lexend Deca everywhere, preserving Lobster headings. */
 html,body,body *{font-family:"Lexend Deca",sans-serif!important}
 .dashboard-greeting h1,.dashboard-greeting h1 .greeting-name,.landing-content h1,.landing-content h1 em{font-family:"Lobster",cursive!important}
+.ingredient-meal-finder label.ingredient-ask-label,.ingredient-meal-finder label.ingredient-ask-label *{font-family:"Lobster",cursive!important}
 
 /* Explicitly keep the highlighted “Age well.” line in Lobster. */
 html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!important;font-style:normal!important;font-weight:400!important}
