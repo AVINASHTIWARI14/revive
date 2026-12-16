@@ -106,7 +106,7 @@
   .topbar::after{height:104px;bottom:-62px}
 }
 @media(prefers-reduced-motion:reduce){
-  .topbar::before,.topbar::after{animation:none}
+  .topbar::before,.topbar::after{animation:none.landing-auth-backdrop,.landing-auth-backdrop .landing-auth-card{animation:none}}
 }
 
 
@@ -667,7 +667,11 @@
 .landing-orb{position:absolute;z-index:0;border-radius:50%;pointer-events:none;filter:blur(1px)}
 .landing-orb-one{width:360px;height:360px;left:-210px;bottom:-230px;background:rgba(120,166,101,.13)}
 .landing-orb-two{width:260px;height:260px;right:-150px;top:-170px;border:1px solid rgba(218,234,197,.12)}
-.landing-auth-backdrop{position:fixed;inset:0;z-index:60;background:rgba(6,25,16,.66);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.landing-auth-backdrop{position:fixed;inset:0;z-index:60;background:rgba(6,25,16,.66);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;animation:landing-auth-backdrop-in .55s ease both}
+.landing-auth-backdrop .landing-auth-card{animation:landing-auth-rise .72s cubic-bezier(.18,.82,.22,1) both}
+@keyframes landing-auth-backdrop-in{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(8px)}}
+@keyframes landing-auth-rise{0%{opacity:0;transform:translateY(72px) scale(.965)}65%{opacity:1;transform:translateY(-5px) scale(1.008)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
 .landing-auth-card{position:relative;width:min(430px,100%);padding:38px;background:#f8faf3;color:#294433;border-radius:20px;box-shadow:0 25px 90px rgba(0,0,0,.3)}
 .landing-auth-card .landing-kicker{color:#718b6d}
 .landing-auth-card h2{font:600 34px "Cormorant Garamond",serif;margin:15px 0 8px}
