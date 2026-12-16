@@ -749,6 +749,12 @@
   right:34%;
   animation:landing-cloud-drift-b 6.5s ease-in-out infinite alternate;
 }
+.landing-image-panel .landing-cloud-third{
+  width:clamp(82px,10vw,130px);
+  top:10%;
+  left:43%;
+  animation:landing-cloud-drift-a 7s ease-in-out infinite alternate;
+}
 @keyframes landing-cloud-drift-a{
   from{transform:translate3d(0,-13px,0) scale(.985)}
   to{transform:translate3d(0,13px,0) scale(1.045)}
@@ -835,6 +841,7 @@
   .landing-image-panel img{object-position:58% center}
   .landing-image-panel .landing-cloud-large{width:clamp(112px,28vw,165px);top:8%;right:3%}
   .landing-image-panel .landing-cloud-small{width:clamp(82px,21vw,125px);top:3%;right:38%}
+  .landing-image-panel .landing-cloud-third{width:clamp(68px,17vw,105px);top:10%;left:37%}
 }
 
 
