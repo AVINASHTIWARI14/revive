@@ -711,7 +711,7 @@
   object-fit:contain;
   object-position:center;
   image-rendering:auto;
-  transform:scale(1.08);
+  transform:scale(0.9);
   transform-origin:center right;
   backface-visibility:visible;
   filter:none;
