@@ -644,6 +644,7 @@ function App({ user: externalUser }) {
             </div>
             <div className="landing-image-panel" aria-hidden="true">
               <img src="/images/landing-image.webp" alt="" fetchPriority="high" />
+              <span className="landing-sun-glow" />
               <img className="landing-cloud landing-cloud-large" src="/images/cloud.png" alt="" />
               <img className="landing-cloud landing-cloud-small" src="/images/cloud.png" alt="" />
               <img className="landing-cloud landing-cloud-third" src="/images/cloud.png" alt="" />
