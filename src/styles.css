@@ -801,7 +801,7 @@
   align-items:center;
   justify-content:center;
   gap:10px;
-  border:2px solid #1d241f;
+  border:0;
   border-radius:35px;
   outline:none;
   background:#fff;
