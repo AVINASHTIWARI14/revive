@@ -653,7 +653,7 @@ function App({ user: externalUser }) {
           {authMode && <div className="landing-auth-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthMode(""); }}>
             <section className="landing-auth-card" role="dialog" aria-modal="true" aria-labelledby="landing-auth-title">
               <h2 id="landing-auth-title">{authMode === "signup" ? "Create your account" : "Welcome back"}</h2>
-              <div className="landing-auth-switch" role="group" aria-label="Choose account action">
+              <div className={`landing-auth-switch ${authMode === "signup" ? "is-signup" : "is-login"}`} role="group" aria-label="Choose account action">
                 <button type="button" className={authMode === "login" ? "active" : ""} onClick={() => setAuthMode("login")}>Log in</button>
                 <button type="button" className={authMode === "signup" ? "active" : ""} onClick={() => setAuthMode("signup")}>Sign up</button>
               </div>
