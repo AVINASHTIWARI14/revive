@@ -720,7 +720,7 @@
   object-fit:cover;
   object-position:center;
   image-rendering:auto;
-  transform:scale(.985);
+  transform:scale(.995);
   filter:saturate(.98);
 }
 .landing-content{width:min(560px,64%);transform:translateX(52px)}
