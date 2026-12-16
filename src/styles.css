@@ -711,6 +711,49 @@
   pointer-events:none;
 }
 .landing-image-panel::after{content:none}
+.landing-ambient-cloud{
+  position:absolute;
+  z-index:1;
+  display:block;
+  height:15px;
+  border-radius:999px;
+  background:rgba(255,239,196,.48);
+  filter:blur(1.5px);
+  pointer-events:none;
+  animation:revive-cloud-drift 54s ease-in-out infinite alternate;
+}
+.landing-ambient-cloud::before,.landing-ambient-cloud::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  border-radius:50%;
+  background:inherit;
+}
+.landing-ambient-cloud::before{width:24px;height:24px;left:16px}
+.landing-ambient-cloud::after{width:18px;height:18px;right:15px}
+.landing-ambient-cloud-one{top:19%;left:43%;width:66px;opacity:.42}
+.landing-ambient-cloud-two{top:13%;right:8%;width:52px;opacity:.3;animation-delay:-23s;animation-duration:68s}
+.landing-ambient-leaf{
+  position:absolute;
+  z-index:1;
+  width:10px;
+  height:5px;
+  border-radius:100% 0 100% 0;
+  background:rgba(173,207,91,.72);
+  pointer-events:none;
+  animation:revive-leaf-drift 17s ease-in-out infinite;
+}
+.landing-ambient-leaf-one{top:24%;left:27%;animation-delay:-4s}
+.landing-ambient-leaf-two{top:38%;left:53%;width:7px;height:4px;animation-delay:-11s;animation-duration:21s}
+.landing-ambient-leaf-three{top:17%;right:22%;width:8px;height:4px;animation-delay:-8s;animation-duration:19s}
+@keyframes revive-cloud-drift{
+  from{transform:translate3d(-9px,0,0)}
+  to{transform:translate3d(13px,3px,0)}
+}
+@keyframes revive-leaf-drift{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg);opacity:.35}
+  50%{transform:translate3d(13px,17px,0) rotate(24deg);opacity:.78}
+}
 .landing-image-panel img{
   position:absolute;
   inset:0;
