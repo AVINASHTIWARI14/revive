@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700;800&display=swap");
 
 /* Indian meal suggestion cards with expandable, scrollable recipes */
 .meal-option-wrap{min-width:0;overflow:hidden;border:1px solid #e3ebdf;border-radius:14px;background:#fff;display:flex;flex-direction:column}
@@ -649,7 +649,7 @@
 .landing-kicker i{width:7px;height:7px;border-radius:50%;background:#c9dfa9;box-shadow:0 0 0 5px rgba(201,223,169,.12)}
 .landing-content h1{font:400 clamp(70px,9.5vw,124px)/1.08 "Lobster",cursive;letter-spacing:0;margin:28px 0 20px;color:#f7f8f0}
 .landing-content h1 em{font-weight:400;color:#c9dca9}
-.landing-description{max-width:440px;color:rgba(237,244,230,.78);font-family:"Playfair Display",serif;font-size:14px;line-height:1.9;margin:0}
+.landing-description{max-width:440px;color:rgba(237,244,230,.78);font-family:"Lexend Deca",sans-serif;font-size:14px;line-height:1.9;margin:0}
 .landing-actions{display:flex;align-items:center;gap:12px;margin-top:34px}
 .landing-primary,.landing-secondary{min-height:48px;border-radius:999px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:transform .2s,background .2s}
 .landing-primary{border:1px solid #d6e5bd;background:#d6e5bd;color:#214832}
@@ -1723,8 +1723,8 @@ button:focus-within{
 }
 
 
-/* Project-wide typography: Playfair Display everywhere, preserving Lobster headings. */
-html,body,body *{font-family:"Playfair Display",serif!important}
+/* Project-wide typography: Lexend Deca everywhere, preserving Lobster headings. */
+html,body,body *{font-family:"Lexend Deca",sans-serif!important}
 .dashboard-greeting h1,.dashboard-greeting h1 .greeting-name,.landing-content h1,.landing-content h1 em{font-family:"Lobster",cursive!important}
 
 /* Explicitly keep the highlighted “Age well.” line in Lobster. */
