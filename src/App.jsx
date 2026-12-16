@@ -646,6 +646,7 @@ function App({ user: externalUser }) {
               <img src="/images/landing-image.webp" alt="" fetchPriority="high" />
               <img className="landing-cloud landing-cloud-large" src="/images/cloud.png" alt="" />
               <img className="landing-cloud landing-cloud-small" src="/images/cloud.png" alt="" />
+              <img className="landing-cloud landing-cloud-third" src="/images/cloud.png" alt="" />
               <span className="landing-leaf leaf-one" />
               <span className="landing-leaf leaf-two" />
               <span className="landing-leaf leaf-three" />
