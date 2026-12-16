@@ -780,7 +780,7 @@
   .landing-image-panel img{object-position:58% center;animation-duration:44s}
 }
 @media(prefers-reduced-motion:reduce){
-  .landing-image-panel img{animation:none}
+  .landing-image-panel img,.landing-ambient-cloud,.landing-ambient-leaf{animation:none}
 }
 
 /* Centered login / sign-up modal with a full-page frosted backdrop */
