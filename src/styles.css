@@ -691,7 +691,7 @@
   position:absolute;
   z-index:1;
   top:0;
-  right:10%;
+  right:12%;
   width:45%;
   height:100%;
   overflow:visible;
@@ -711,7 +711,7 @@
   object-fit:contain;
   object-position:center;
   image-rendering:auto;
-  transform:scale(0.86);
+  transform:scale(0.89);
   transform-origin:center right;
   backface-visibility:visible;
   filter:none;
