@@ -811,13 +811,6 @@
 }
 .landing-google-svg{position:relative;z-index:6;width:25px;height:25px;flex:none;margin-right:2px}
 .landing-google-text{position:relative;z-index:10;font-size:14px}
-to{color:#fff}}
-  11%{z-index:2;background:#FBBC05;width:0;height:0;opacity:1}
-  35%,39%{z-index:2;background:#FBBC05;width:800px;height:800px;opacity:1}
-  40%{z-index:4;background:#4285F4;width:0;height:0;opacity:1}
-  64%,100%{z-index:4;background:#4285F4;width:800px;height:800px;opacity:1}
-}
-to{filter:brightness(100)}}
 @media(prefers-reduced-motion:reduce){
   .landing-google-button:hover::before,.landing-google-button:hover::after,
   .landing-google-button:hover .landing-google-text,
