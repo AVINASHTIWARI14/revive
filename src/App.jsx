@@ -630,10 +630,6 @@ function App({ user: externalUser }) {
     return (
       <div className="app-shell landing-shell">
         <main className="main-area landing-main">
-          <header className="topbar landing-topbar">
-            <div className="breadcrumb" aria-hidden="true"></div>
-            <div className="topbar-right"><div className="top-brand">REVIVE</div></div>
-          </header>
           <section className="landing-hero">
             <div className="landing-orb landing-orb-one"></div><div className="landing-orb landing-orb-two"></div>
             <div className="landing-content">
