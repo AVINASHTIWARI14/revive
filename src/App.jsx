@@ -648,11 +648,6 @@ function App({ user: externalUser }) {
             </div>
             <div className="landing-image-panel" aria-hidden="true">
               <img src="/images/landing-image.webp" alt="" fetchPriority="high" />
-              <span className="landing-ambient-cloud landing-ambient-cloud-one" />
-              <span className="landing-ambient-cloud landing-ambient-cloud-two" />
-              <span className="landing-ambient-leaf landing-ambient-leaf-one" />
-              <span className="landing-ambient-leaf landing-ambient-leaf-two" />
-              <span className="landing-ambient-leaf landing-ambient-leaf-three" />
             </div>
           </section>
           {authMode && <div className="landing-auth-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthMode(""); }}>
