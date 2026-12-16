@@ -771,51 +771,8 @@
 .landing-auth-form input{box-sizing:border-box;width:100%;height:46px;padding:0 13px;border:0;border-radius:10px;outline:none;background:rgba(255,255,255,.8);color:#294433;font:500 12px "DM Sans",sans-serif;transition:background .18s}
 .landing-auth-form input::placeholder{color:#a6b0a1}
 .landing-auth-form input:focus{border:0;outline:none;box-shadow:none;background:#fff}
-/* Forest-green hover wave for the primary login / signup action */
-.landing-auth-submit{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  height:48px;
-  margin-top:5px;
-  padding:0 20px;
-  border:0;
-  border-radius:999px;
-  background:#254f38;
-  color:#fff;
-  font:700 11px "DM Sans",sans-serif;
-  cursor:pointer;
-}
-.landing-auth-submit > *{position:relative;z-index:2}
-.landing-auth-submit::before,
-.landing-auth-submit::after{
-  content:"";
-  position:absolute;
-  top:50%;
-  left:12%;
-  width:0;
-  height:0;
-  border-radius:50%;
-  opacity:0;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-}
-.landing-auth-submit::before{z-index:0}
-.landing-auth-submit::after{z-index:1}
-.landing-auth-submit:hover::before{animation:authGreenWaveOne .85s ease-out forwards}
-.landing-auth-submit:hover::after{animation:authGreenWaveTwo .95s ease-out .12s forwards}
-@keyframes authGreenWaveOne{
-  0%{width:0;height:0;opacity:1;background:#477b58}
-  100%{width:520px;height:520px;opacity:1;background:#477b58}
-}
-@keyframes authGreenWaveTwo{
-  0%{width:0;height:0;opacity:1;background:#72966b}
-  100%{width:520px;height:520px;opacity:1;background:#72966b}
-}
+.landing-auth-submit{display:flex;align-items:center;justify-content:center;gap:12px;height:48px;margin-top:5px;border:0;border-radius:999px;background:#254f38;color:#fff;font:700 11px "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,background .18s}
+.landing-auth-submit:hover{transform:translateY(-1px);background:#326447}
 .landing-auth-footnote{margin:18px 0 0;text-align:center;color:#9aa596;font-size:9px;line-height:1.6}
 .landing-auth-close{right:17px;top:15px;width:32px;height:32px;border-radius:50%;background:#e9f0e4;color:#557057;font-size:23px;line-height:1}
 .landing-auth-close:hover{background:#dfe9d8}
@@ -854,42 +811,13 @@
 }
 .landing-google-svg{position:relative;z-index:6;width:25px;height:25px;flex:none;margin-right:2px}
 .landing-google-text{position:relative;z-index:10;font-size:14px}
-.landing-google-button:hover .landing-google-text{animation:googleButtonText .3s forwards}
-@keyframes googleButtonText{from{color:#111}to{color:#fff}}
-.landing-google-button::before,
-.landing-google-button::after{
-  content:"";
-  position:absolute;
-  z-index:1;
-  top:50%;
-  left:9%;
-  width:0;
-  height:0;
-  opacity:0;
-  transform:translate(-50%,-50%);
-  border-radius:300px;
-  pointer-events:none;
-}
-.landing-google-button:hover::before{animation:googleWaveOne 2.5s ease-in-out forwards}
-.landing-google-button:hover::after{animation:googleWaveTwo 2.5s ease-in-out forwards}
-@keyframes googleWaveOne{
-  0%,1%{z-index:1;background:#EB4335;width:0;height:0;opacity:1}
-  25%{z-index:1;background:#EB4335;width:800px;height:800px;opacity:1}
-  26%{z-index:3;background:#34A853;width:0;height:0;opacity:1}
-  50%,70%,100%{z-index:3;background:#34A853;width:800px;height:800px;opacity:1}
-}
-@keyframes googleWaveTwo{
-  0%{z-index:2;background:#FBBC05;width:0;height:0;opacity:1}
+to{color:#fff}}
   11%{z-index:2;background:#FBBC05;width:0;height:0;opacity:1}
   35%,39%{z-index:2;background:#FBBC05;width:800px;height:800px;opacity:1}
   40%{z-index:4;background:#4285F4;width:0;height:0;opacity:1}
   64%,100%{z-index:4;background:#4285F4;width:800px;height:800px;opacity:1}
 }
-.landing-google-button:hover .landing-google-svg path:nth-child(4){animation:googleLogoBright .1s forwards .1s}
-.landing-google-button:hover .landing-google-svg path:nth-child(3){animation:googleLogoBright .1s forwards .3s}
-.landing-google-button:hover .landing-google-svg path:nth-child(2){animation:googleLogoBright .1s forwards .7s}
-.landing-google-button:hover .landing-google-svg path:nth-child(1){animation:googleLogoBright .1s forwards 1.1s}
-@keyframes googleLogoBright{from{filter:brightness(1)}to{filter:brightness(100)}}
+to{filter:brightness(100)}}
 @media(prefers-reduced-motion:reduce){
   .landing-google-button:hover::before,.landing-google-button:hover::after,
   .landing-google-button:hover .landing-google-text,
