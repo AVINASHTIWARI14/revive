@@ -1998,3 +1998,26 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
   .footer{justify-content:space-between;gap:10px}
   .footer>span:nth-child(2){max-width:62%;text-align:right;line-height:1.5}
 }
+
+/* REVIVE wordmark belongs inside the fixed bottom navigation beside its controls. */
+.bottom-nav{justify-content:center}
+.bottom-nav-brand{
+  position:absolute;
+  left:5.1%;
+  top:50%;
+  transform:translateY(-50%);
+  color:#244c3b;
+  font:400 23px "Jacques Francois Shadow",serif;
+  letter-spacing:1px;
+  line-height:1;
+  white-space:nowrap;
+}
+@media(max-width:700px){
+  .bottom-nav-brand{left:14px;font-size:18px}
+  .bottom-nav-links{transform:translateX(18px)}
+}
+@media(max-width:420px){
+  .bottom-nav-brand{left:10px;font-size:15px;letter-spacing:.4px}
+  .bottom-nav-links{transform:translateX(22px);gap:12px}
+  .bottom-nav-item{min-width:76px}
+}
