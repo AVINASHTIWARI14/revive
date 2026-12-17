@@ -2278,7 +2278,11 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 /* Enlarge the navbar health metrics and lower them slightly */
 @media(min-width:901px){
   .topbar.profile-topbar .topbar-profile-stats{
-    transform:translateY(24px);
+    position:absolute;
+    left:50%;
+    width:max-content;
+    flex:none;
+    transform:translate(-50%,24px);
     justify-content:center;
   }
   .topbar.profile-topbar .topbar-profile-stats>div{
