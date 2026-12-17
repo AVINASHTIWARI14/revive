@@ -2253,16 +2253,16 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     min-width:480px;
   }
   .topbar.profile-topbar .topbar-profile-main h2{
-    font-size:60px;
-    letter-spacing:-1.2px;
+    font-size:52px;
+    letter-spacing:-1px;
     white-space:nowrap;
   }
   .topbar.profile-topbar .topbar-profile-main h2 span{
-    font-size:38px;
+    font-size:33px;
   }
   .topbar.profile-topbar .topbar-profile-main p{
-    font-size:34px;
-    margin-top:18px;
+    font-size:29px;
+    margin-top:15px;
   }
 }
 
