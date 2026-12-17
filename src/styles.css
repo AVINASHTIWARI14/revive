@@ -2164,3 +2164,40 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
   .topbar.profile-topbar .topbar-profile-main h2 span{font-size:14px}
   .topbar.profile-topbar .topbar-profile-main p{font-size:13px}
 }
+
+
+/* Use the full desktop navbar width and scale profile information to match */
+@media(min-width:901px){
+  .topbar.profile-topbar{padding-left:6.8%!important;padding-right:6.8%!important}
+  .topbar.profile-topbar .topbar-profile{
+    max-width:1600px;
+    gap:30px;
+  }
+  .topbar.profile-topbar .topbar-profile .profile-avatar{
+    width:112px;height:112px;flex-basis:112px;
+  }
+  .topbar.profile-topbar .topbar-profile-main{min-width:260px}
+  .topbar.profile-topbar .topbar-profile-kicker{
+    font-size:11px;letter-spacing:2px;margin-bottom:9px;
+  }
+  .topbar.profile-topbar .topbar-profile-main h2{font-size:30px;letter-spacing:-.6px}
+  .topbar.profile-topbar .topbar-profile-main h2 span{font-size:19px}
+  .topbar.profile-topbar .topbar-profile-main p{font-size:17px;margin-top:9px}
+  .topbar.profile-topbar .topbar-profile-stats{flex:1.15;justify-content:space-between}
+  .topbar.profile-topbar .topbar-profile-stats>div{min-width:100px;padding:5px 22px;gap:8px}
+  .topbar.profile-topbar .topbar-profile-stats span{font-size:10px;letter-spacing:1.4px}
+  .topbar.profile-topbar .topbar-profile-stats strong{font-size:25px}
+  .topbar.profile-topbar .topbar-profile-stats strong small{font-size:12px}
+  .topbar.profile-topbar .topbar-profile-stats .bmi-status{font-size:11px}
+  .topbar.profile-topbar .topbar-profile-edit{min-width:138px;min-height:48px;font-size:16px!important}
+  .topbar.profile-topbar .topbar-week-strip{
+    max-width:1120px;
+    width:calc(100% - 360px);
+    margin-top:24px;
+    padding:17px 22px 19px;
+  }
+  .topbar.profile-topbar .topbar-week-strip .week-strip-heading{font-size:16px}
+  .topbar.profile-topbar .topbar-week-strip .week-strip-day{height:68px;min-height:68px}
+  .topbar.profile-topbar .topbar-week-strip .week-strip-day span{font-size:14px}
+  .topbar.profile-topbar .topbar-week-strip .week-strip-day strong{font-size:21px}
+}
