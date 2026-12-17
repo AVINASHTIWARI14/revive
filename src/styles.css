@@ -2228,3 +2228,11 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     flex-basis:140px;
   }
 }
+
+
+/* Align the enlarged profile photo closer to the navbar's left edge */
+@media(min-width:901px){
+  .topbar.profile-topbar .topbar-profile .profile-avatar-wrap{
+    margin-left:-48px;
+  }
+}
