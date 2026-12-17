@@ -2356,7 +2356,7 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 }
 
 
-/* Give the profile action the same animated text-and-arrow treatment as Get Started. */
+/* Keep profile action static without the breathing animation. */
 @media(min-width:901px){
   .topbar.profile-topbar .topbar-profile-edit.cta{
     position:absolute;
@@ -2402,3 +2402,6 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     padding-right:8px;
   }
 }
+
+@media(min-width:901px){.topbar.profile-topbar .topbar-profile-edit.cta{animation:none!important;}}
+@media(max-width:900px){.topbar.profile-topbar .topbar-profile-edit.cta{animation:none!important;}}
