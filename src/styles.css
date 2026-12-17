@@ -1902,3 +1902,6 @@ html,body,body *{font-family:"Lexend Deca",sans-serif!important}
 
 /* Explicitly keep the highlighted “Age well.” line in Lobster. */
 html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!important;font-style:normal!important;font-weight:400!important}
+
+/* Match profile edit label typography to the login submit button. */
+.profile-actions .profile-edit{font-family:"DM Sans",sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important;line-height:1!important;}
