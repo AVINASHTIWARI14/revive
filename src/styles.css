@@ -2265,3 +2265,11 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     margin-top:18px;
   }
 }
+
+
+/* Raise the profile text block a little more */
+@media(min-width:901px){
+  .topbar.profile-topbar .topbar-profile-main{
+    transform:translateY(-32px);
+  }
+}
