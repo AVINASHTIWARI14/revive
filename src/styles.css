@@ -2077,3 +2077,51 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
   .topbar-week-strip .week-strip-day span{font-size:10px}
   .topbar-week-strip .week-strip-day strong{font-size:15px}
 }
+
+
+/* Keep the weekly selector fully inside the profile header; move the wave below it */
+.topbar.profile-topbar{
+  height:auto!important;
+  min-height:0!important;
+  padding:30px 5.1% 76px!important;
+  overflow:visible!important;
+  clip-path:polygon(
+    0 0,100% 0,100% 96%,
+    96% 97%,92% 98%,88% 99%,84% 100%,
+    80% 99%,76% 98%,72% 97%,68% 96%,
+    64% 97%,60% 98%,56% 99%,52% 100%,
+    48% 100%,44% 99%,40% 98%,36% 97%,
+    32% 96%,28% 97%,24% 98%,20% 99%,
+    16% 100%,12% 99%,8% 98%,4% 97%,0 96%
+  )!important;
+  animation:none!important;
+}
+.topbar.profile-topbar .topbar-profile{flex-shrink:0}
+.topbar.profile-topbar .topbar-week-strip{
+  box-sizing:border-box;
+  margin-top:22px;
+  padding:15px 20px 17px;
+  border-radius:15px;
+  position:relative;
+  z-index:3;
+}
+.topbar.profile-topbar .topbar-week-strip .week-strip-days{gap:12px}
+.topbar.profile-topbar .topbar-week-strip .week-strip-day{
+  height:62px;
+  min-height:62px;
+  overflow:visible;
+  border-radius:12px;
+}
+@media(max-width:900px){
+  .topbar.profile-topbar{padding:26px 4% 68px!important}
+  .topbar.profile-topbar .topbar-week-strip{margin-top:20px}
+}
+@media(max-width:560px){
+  .topbar.profile-topbar{
+    padding:22px 18px 58px!important;
+    clip-path:none!important;
+  }
+  .topbar.profile-topbar .topbar-week-strip{margin-top:16px;padding:12px 9px}
+  .topbar.profile-topbar .topbar-week-strip .week-strip-days{gap:5px}
+  .topbar.profile-topbar .topbar-week-strip .week-strip-day{height:52px;min-height:52px}
+}
