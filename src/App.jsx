@@ -871,9 +871,10 @@ function App({ user: externalUser }) {
             {feed.length === 0 ? <div className="feed-empty"><div className="feed-empty-visual"><div className="empty-orbit orbit-a"></div><div className="empty-orbit orbit-b"></div><div className="empty-spark">✳</div></div><span className="welcome-kicker">A FRESH START</span><h2>Your feed is taking a breath.</h2><p>There are no updates yet. When research, datasets and new insights are added, they’ll find a home here.</p><span className="feed-empty-foot">GOOD THINGS ARE GROWING <span>✳</span></span></div> : <div className="feed-list">{feed.map(item => <article className="feed-item" key={item.id}><span className="feed-category">{item.category}</span><h3>{item.title}</h3><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleDateString()}</small></article>)}</div>}
           </section>
         )}
-        <footer className="footer"><span className="footer-brand">REVIVE</span><span>© 2026 · AI-POWERED PREVENTIVE HEALTHCARE FOR SENIORS</span></footer>
+        <footer className="footer"><span>© 2026 · AI-POWERED PREVENTIVE HEALTHCARE FOR SENIORS</span></footer>
       </main>
       <nav className="bottom-nav" aria-label="Main navigation">
+        <div className="bottom-nav-brand">REVIVE</div>
         <div className="bottom-nav-links">
           <button className={activeTab === "dashboard" ? "bottom-nav-item active" : "bottom-nav-item"} onClick={() => setActiveTab("dashboard")}><Icon name="grid" size={21}/><span>Dashboard</span></button>
           <button className={activeTab === "feed" ? "bottom-nav-item active" : "bottom-nav-item"} onClick={() => setActiveTab("feed")}><Icon name="feed" size={21}/><span>Feed</span></button>
