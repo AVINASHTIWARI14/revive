@@ -1907,3 +1907,13 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 .profile-actions .profile-edit{font-family:"DM Sans",sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important;line-height:1!important;}
 
 .profile-actions .profile-edit{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;}
+
+
+/* Soften the profile card boundary so it blends into the page background. */
+.profile-overview{
+  border:1px solid rgba(49,95,69,.12)!important;
+  box-shadow:
+    0 16px 42px rgba(28,70,45,.10),
+    0 0 34px rgba(64,112,73,.09),
+    0 0 70px rgba(64,112,73,.045)!important;
+}
