@@ -2273,3 +2273,29 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     transform:translateY(-32px);
   }
 }
+
+
+/* Enlarge the navbar health metrics and lower them slightly */
+@media(min-width:901px){
+  .topbar.profile-topbar .topbar-profile-stats{
+    transform:translateY(24px);
+  }
+  .topbar.profile-topbar .topbar-profile-stats>div{
+    min-width:140px;
+    padding:10px 18px;
+    gap:12px;
+  }
+  .topbar.profile-topbar .topbar-profile-stats span{
+    font-size:20px;
+    letter-spacing:1.8px;
+  }
+  .topbar.profile-topbar .topbar-profile-stats strong{
+    font-size:50px;
+  }
+  .topbar.profile-topbar .topbar-profile-stats strong small{
+    font-size:24px;
+  }
+  .topbar.profile-topbar .topbar-profile-stats .bmi-status{
+    font-size:22px;
+  }
+}
