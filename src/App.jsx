@@ -687,15 +687,34 @@ function App({ user: externalUser }) {
   return (
     <div className="app-shell">
       <main className="main-area">
-        <header className="topbar">
-          <div className="breadcrumb" aria-hidden="true"></div>
-          <div className="topbar-right"><div className="top-brand">REVIVE</div></div>
+        <header className="topbar profile-topbar">
+          <div className="topbar-profile">
+            <div className="profile-avatar-wrap" ref={avatarMenuRef}>
+              <button className="profile-avatar" type="button" onClick={() => { setAvatarMenuOpen(open => !open); setPhotoError(""); }} aria-label="Change profile photo" aria-expanded={avatarMenuOpen}>
+                {profile.photoDataUrl ? <img src={profile.photoDataUrl} alt="Your profile"/> : <Icon name="users" size={25}/>}
+                <span className="avatar-camera"><Icon name="plus" size={15}/></span>
+              </button>
+              {avatarMenuOpen && <div className="avatar-menu"><strong>Profile photo</strong>{cameraStream ? <div className="camera-panel"><video ref={videoRef} autoPlay playsInline muted/><div className="camera-actions"><button type="button" onClick={captureCameraPhoto}>Capture photo</button><button type="button" onClick={closeCamera}>Cancel</button></div></div> : <><button type="button" onClick={startCamera}><Icon name="camera" size={17}/> Take a photo</button><label><Icon name="plus" size={17}/> Choose from device<input type="file" accept="image/*" onChange={saveProfilePhoto}/></label>{profile.photoDataUrl && <button type="button" className="remove-photo-button" onClick={removeProfilePhoto}>Remove photo</button>}</>}{photoError && <small>{photoError}</small>}</div>}
+            </div>
+            <div className="topbar-profile-main">
+              <span className="topbar-profile-kicker">YOUR REVIVE PROFILE</span>
+              <h2>{profile.name || "Your profile"}{profile.gender && <span> · {profile.gender}</span>}</h2>
+              <p>{profile.age ? `Age ${profile.age}` : "Age not added"}</p>
+            </div>
+            <div className="topbar-profile-stats">
+              <div><span>WEIGHT</span><strong>{profile.weight || "—"} <small>kg</small></strong></div>
+              <div><span>HEIGHT</span><strong>{profile.height || "—"} <small>cm</small></strong></div>
+              <div><span>BMI</span><strong>{bmi}</strong><small className={`bmi-status ${bmiClass}`}>{bmiCategory}</small></div>
+              <div><span>BLOOD GROUP</span><strong>{profile.bloodGroup || "—"}</strong></div>
+            </div>
+            <button className="outline-action profile-edit topbar-profile-edit" type="button" onClick={() => { setProfileDraft(profile); setEditingProfile(true); }}>{profile.name || profile.age ? "Edit profile" : "Complete profile"}</button>
+          </div>
         </header>
 
         {activeTab === "dashboard" ? (
 <section className="page-content dashboard-content">
 <div className="page-heading-row dashboard-greeting"><div><h1>Feeling good<span className="greeting-name">{profile.name?.trim() ? `, ${profile.name.trim()}` : ""}</span>?</h1></div></div>
-<section className="profile-overview"><div className="profile-avatar-wrap" ref={avatarMenuRef}><button className="profile-avatar" type="button" onClick={() => { setAvatarMenuOpen(open => !open); setPhotoError(""); }} aria-label="Change profile photo" aria-expanded={avatarMenuOpen}>{profile.photoDataUrl ? <img src={profile.photoDataUrl} alt="Your profile"/> : <Icon name="users" size={25}/>}<span className="avatar-camera"><Icon name="plus" size={15}/></span></button>{avatarMenuOpen && <div className="avatar-menu"><strong>Profile photo</strong>{cameraStream ? <div className="camera-panel"><video ref={videoRef} autoPlay playsInline muted/><div className="camera-actions"><button type="button" onClick={captureCameraPhoto}>Capture photo</button><button type="button" onClick={closeCamera}>Cancel</button></div></div> : <><button type="button" onClick={startCamera}><Icon name="camera" size={17}/> Take a photo</button><label><Icon name="plus" size={17}/> Choose from device<input type="file" accept="image/*" onChange={saveProfilePhoto}/></label>{profile.photoDataUrl && <button type="button" className="remove-photo-button" onClick={removeProfilePhoto}>Remove photo</button>}</>}{photoError && <small>{photoError}</small>}</div>}</div><div className="profile-main"><h2>{profile.name || "Your profile"}{profile.gender && <span className="profile-gender"> ({profile.gender})</span>}</h2><p>{profile.age ? `Age ${profile.age}` : "Age not added"}</p></div><div className="profile-actions"><button className="outline-action profile-edit" type="button" onClick={() => { setProfileDraft(profile); setEditingProfile(true); }}>{profile.name || profile.age ? "Edit profile" : "Complete profile"}</button></div><div className="profile-stats"><div><span>WEIGHT</span><strong>{profile.weight || "—"} <small>kg</small></strong></div><div><span>HEIGHT</span><strong>{profile.height || "—"} <small>cm</small></strong></div><div className="bmi-stat"><span>BMI</span><strong>{bmi}</strong><small className={`bmi-status ${bmiClass}`}>{bmiCategory}</small></div><div><span>BLOOD GROUP</span><strong>{profile.bloodGroup || "—"}</strong></div></div></section>
+
 <section className="diet-section">
   <div className="dash-section-heading diet-heading-row"><div><h2>Diet</h2></div></div>
   <div className="week-strip-card">
@@ -852,7 +871,7 @@ function App({ user: externalUser }) {
             {feed.length === 0 ? <div className="feed-empty"><div className="feed-empty-visual"><div className="empty-orbit orbit-a"></div><div className="empty-orbit orbit-b"></div><div className="empty-spark">✳</div></div><span className="welcome-kicker">A FRESH START</span><h2>Your feed is taking a breath.</h2><p>There are no updates yet. When research, datasets and new insights are added, they’ll find a home here.</p><span className="feed-empty-foot">GOOD THINGS ARE GROWING <span>✳</span></span></div> : <div className="feed-list">{feed.map(item => <article className="feed-item" key={item.id}><span className="feed-category">{item.category}</span><h3>{item.title}</h3><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleDateString()}</small></article>)}</div>}
           </section>
         )}
-        {activeTab === "feed" && <footer className="footer"><span>© 2026 REVIVE</span><span>AI-POWERED PREVENTIVE HEALTHCARE FOR SENIORS</span><span>LIVE, YOU DESERVE IT.</span></footer>}
+        <footer className="footer"><span className="footer-brand">REVIVE</span><span>© 2026 · AI-POWERED PREVENTIVE HEALTHCARE FOR SENIORS</span></footer>
       </main>
       <nav className="bottom-nav" aria-label="Main navigation">
         <div className="bottom-nav-links">
