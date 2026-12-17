@@ -2039,3 +2039,41 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 @media(max-width:560px){
   .topbar.profile-topbar{min-height:0;padding-top:23px;padding-bottom:23px}
 }
+
+/* Weekly date selector sits directly beneath the profile details in the top navbar */
+.topbar.profile-topbar{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+.topbar-week-strip{
+  width:100%;
+  max-width:1320px;
+  margin:18px auto 0;
+  padding:13px 18px;
+}
+.topbar-week-strip .week-strip-heading{
+  margin-bottom:9px;
+}
+.topbar-week-strip .week-strip-days{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:10px;
+}
+.topbar-week-strip .week-strip-day{
+  min-height:54px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+}
+.topbar-week-strip .week-strip-day span{font-size:12px;font-weight:700}
+.topbar-week-strip .week-strip-day strong{font-size:17px;font-weight:800}
+@media(max-width:560px){
+  .topbar-week-strip{margin-top:14px;padding:11px 9px}
+  .topbar-week-strip .week-strip-days{gap:5px}
+  .topbar-week-strip .week-strip-day{min-height:48px}
+  .topbar-week-strip .week-strip-day span{font-size:10px}
+  .topbar-week-strip .week-strip-day strong{font-size:15px}
+}
