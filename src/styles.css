@@ -2326,7 +2326,7 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     flex:1 1 560px;
     margin-left:auto;
     align-self:center;
-    transform:translate(55px,-45px);
+    transform:translate(110px,-45px);
     justify-content:space-between;
     gap:4px;
   }
