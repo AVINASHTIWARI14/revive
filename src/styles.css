@@ -1917,3 +1917,84 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     0 0 34px rgba(64,112,73,.09),
     0 0 70px rgba(64,112,73,.045)!important;
 }
+
+
+
+/* Expanded profile information inside the forest-green navigation header */
+.topbar.profile-topbar{
+  height:auto;
+  min-height:158px;
+  padding:24px 5.1%;
+  overflow:visible;
+}
+.topbar.profile-topbar .topbar-profile{
+  width:100%;
+  max-width:1320px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  position:relative;
+  z-index:2;
+}
+.topbar-profile .profile-avatar{
+  width:76px;
+  height:76px;
+  flex:0 0 76px;
+  border:3px solid rgba(239,246,225,.82);
+  box-shadow:0 4px 18px rgba(8,35,21,.2);
+}
+.topbar-profile-main{min-width:190px;flex:1}
+.topbar-profile-kicker{display:block;margin-bottom:7px;color:#c9dfc1;font-size:9px;font-weight:750;letter-spacing:1.8px}
+.topbar-profile-main h2{margin:0;color:#fff;font:600 22px "Lexend Deca",sans-serif;letter-spacing:-.4px}
+.topbar-profile-main h2 span{color:#c7d9c3;font-size:13px;font-weight:450}
+.topbar-profile-main p{margin:6px 0 0;color:#d2e2ce;font-size:12px}
+.topbar-profile-stats{display:flex;align-items:center;gap:0;flex:1;justify-content:space-around;min-width:0}
+.topbar-profile-stats>div{min-width:72px;padding:3px 15px;border-left:1px solid rgba(230,242,221,.2);display:flex;flex-direction:column;gap:6px}
+.topbar-profile-stats>div:first-child{border-left:0}
+.topbar-profile-stats span{color:#c5d9c0;font-size:8px;letter-spacing:1.15px;font-weight:750}
+.topbar-profile-stats strong{color:#fff;font:700 20px "Lexend Deca",sans-serif}
+.topbar-profile-stats strong small{font-size:10px;color:#d1e0cb}
+.topbar-profile-stats .bmi-status{font-size:9px;color:#d9e9cb}
+.topbar-profile-edit{
+  flex:0 0 auto;
+  min-width:112px;
+  min-height:40px;
+  padding:0 16px!important;
+  border:1px solid rgba(239,246,225,.5)!important;
+  border-radius:999px!important;
+  background:rgba(245,249,237,.12)!important;
+  color:#fff!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.topbar-profile-edit:hover{background:rgba(245,249,237,.2)!important}
+.footer{align-items:center}
+.footer-brand{font:800 18px "Manrope",sans-serif;letter-spacing:2.4px;color:#244c3b}
+@media(max-width:900px){
+  .topbar.profile-topbar{padding:22px 4%}
+  .topbar.profile-topbar .topbar-profile{gap:16px;flex-wrap:wrap}
+  .topbar-profile-main{min-width:180px}
+  .topbar-profile-stats{order:4;flex-basis:100%;justify-content:flex-start;padding-left:88px}
+  .topbar-profile-stats>div{flex:1}
+  .topbar-profile-edit{margin-left:auto}
+}
+@media(max-width:560px){
+  .topbar.profile-topbar{min-height:0;padding:20px 18px}
+  .topbar.profile-topbar .topbar-profile{gap:13px}
+  .topbar-profile .profile-avatar{width:62px;height:62px;flex-basis:62px}
+  .topbar-profile-main{min-width:0}
+  .topbar-profile-main h2{font-size:18px}
+  .topbar-profile-kicker{font-size:8px}
+  .topbar-profile-edit{min-width:96px;min-height:36px;font-size:12px!important;padding:0 12px!important}
+  .topbar-profile-stats{padding-left:0;gap:0;flex-wrap:wrap}
+  .topbar-profile-stats>div{min-width:0;flex:1 1 25%;padding:5px 9px}
+  .topbar-profile-stats span{font-size:7px;letter-spacing:.7px}
+  .topbar-profile-stats strong{font-size:17px}
+  .footer{justify-content:space-between;gap:10px}
+  .footer>span:nth-child(2){max-width:62%;text-align:right;line-height:1.5}
+}
