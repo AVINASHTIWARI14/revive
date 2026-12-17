@@ -697,7 +697,7 @@ function App({ user: externalUser }) {
               {avatarMenuOpen && <div className="avatar-menu"><strong>Profile photo</strong>{cameraStream ? <div className="camera-panel"><video ref={videoRef} autoPlay playsInline muted/><div className="camera-actions"><button type="button" onClick={captureCameraPhoto}>Capture photo</button><button type="button" onClick={closeCamera}>Cancel</button></div></div> : <><button type="button" onClick={startCamera}><Icon name="camera" size={17}/> Take a photo</button><label><Icon name="plus" size={17}/> Choose from device<input type="file" accept="image/*" onChange={saveProfilePhoto}/></label>{profile.photoDataUrl && <button type="button" className="remove-photo-button" onClick={removeProfilePhoto}>Remove photo</button>}</>}{photoError && <small>{photoError}</small>}</div>}
             </div>
             <div className="topbar-profile-main">
-              <span className="topbar-profile-kicker">YOUR REVIVE PROFILE</span>
+              
               <h2>{profile.name || "Your profile"}{profile.gender && <span> · {profile.gender}</span>}</h2>
               <p>{profile.age ? `Age ${profile.age}` : "Age not added"}</p>
             </div>
