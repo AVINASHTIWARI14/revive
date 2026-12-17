@@ -2282,7 +2282,7 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     left:50%;
     width:max-content;
     flex:none;
-    transform:translate(-50%,24px);
+    transform:translate(-50%,80px);
     justify-content:center;
   }
   .topbar.profile-topbar .topbar-profile-stats>div{
