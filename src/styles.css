@@ -2279,6 +2279,7 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 @media(min-width:901px){
   .topbar.profile-topbar .topbar-profile-stats{
     transform:translateY(24px);
+    justify-content:center;
   }
   .topbar.profile-topbar .topbar-profile-stats>div{
     min-width:140px;
