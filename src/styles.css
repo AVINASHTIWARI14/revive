@@ -2125,3 +2125,20 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
   .topbar.profile-topbar .topbar-week-strip .week-strip-days{gap:5px}
   .topbar.profile-topbar .topbar-week-strip .week-strip-day{height:52px;min-height:52px}
 }
+
+
+/* Narrow the weekly calendar from the left while keeping its right edge aligned */
+.topbar.profile-topbar .topbar-week-strip{
+  width:calc(100% - 340px);
+  max-width:980px;
+  margin-left:auto;
+  margin-right:0;
+}
+@media(max-width:900px){
+  .topbar.profile-topbar .topbar-week-strip{
+    width:100%;
+    max-width:none;
+    margin-left:auto;
+    margin-right:auto;
+  }
+}
