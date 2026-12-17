@@ -2244,3 +2244,24 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
     margin-left:-72px;
   }
 }
+
+
+/* Enlarge the profile name, gender and age, and lift the text block */
+@media(min-width:901px){
+  .topbar.profile-topbar .topbar-profile-main{
+    transform:translateY(-20px);
+    min-width:480px;
+  }
+  .topbar.profile-topbar .topbar-profile-main h2{
+    font-size:60px;
+    letter-spacing:-1.2px;
+    white-space:nowrap;
+  }
+  .topbar.profile-topbar .topbar-profile-main h2 span{
+    font-size:38px;
+  }
+  .topbar.profile-topbar .topbar-profile-main p{
+    font-size:34px;
+    margin-top:18px;
+  }
+}
