@@ -2359,8 +2359,10 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 /* Give the profile action the same animated text-and-arrow treatment as Get Started. */
 @media(min-width:901px){
   .topbar.profile-topbar .topbar-profile-edit.cta{
-    position:relative;
-    top:24px;
+    position:absolute;
+    right:0;
+    bottom:-58px;
+    top:auto;
     min-width:0;
     min-height:0;
     padding:0!important;
