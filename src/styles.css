@@ -2439,10 +2439,10 @@ html,body,#root{
 }
 
 
-/* Fine-tune profile text position: slightly higher and left */
+/* Fine-tune profile text position: slightly higher */
 @media(min-width:901px){
   .topbar.profile-topbar .topbar-profile-main{
-    transform:translate(-20px,-52px);
+    transform:translate(-10px,-52px);
   }
 }
 
