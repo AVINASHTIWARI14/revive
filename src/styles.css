@@ -2429,3 +2429,11 @@ html,body,#root{
   max-width:100%;
   overflow-x:clip;
 }
+
+
+/* Slightly raise the profile name and age together */
+@media(min-width:901px){
+  .topbar.profile-topbar .topbar-profile-main{
+    transform:translateY(-42px);
+  }
+}
