@@ -652,6 +652,10 @@ function App({ user: externalUser }) {
               <span className="landing-leaf leaf-two" />
               <span className="landing-leaf leaf-three" />
               <span className="landing-leaf leaf-four" />
+              <span className="landing-leaf leaf-five" />
+              <span className="landing-leaf leaf-six" />
+              <span className="landing-leaf leaf-seven" />
+              <span className="landing-leaf leaf-eight" />
             </div>
           </section>
           {authMode && <div className="landing-auth-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthMode(""); }}>
