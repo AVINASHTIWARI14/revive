@@ -2437,3 +2437,11 @@ html,body,#root{
     transform:translateY(-42px);
   }
 }
+
+
+/* Fine-tune profile text position slightly higher */
+@media(min-width:901px){
+  .topbar.profile-topbar .topbar-profile-main{
+    transform:translateY(-52px);
+  }
+}
