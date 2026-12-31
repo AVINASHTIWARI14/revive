@@ -2463,7 +2463,7 @@ html,body,#root{
 }
 .topbar.profile-topbar .topbar-profile-edit{
   position:absolute!important;
-  top:6px;
+  top:-24px;
   right:0!important;
   z-index:5;
   width:40px;
