@@ -711,7 +711,7 @@ function App({ user: externalUser }) {
               <div><span>BMI</span><strong>{bmi}</strong><small className={`bmi-status ${bmiClass}`}>{bmiCategory}</small></div>
               <div><span>BLOOD GROUP</span><strong>{profile.bloodGroup || "—"}</strong></div>
             </div>
-            <button className="cta profile-edit topbar-profile-edit" type="button" onClick={() => { setProfileDraft(profile); setEditingProfile(true); }}><span className="hover-underline-animation">{profile.name || profile.age ? "EDIT PROFILE" : "COMPLETE PROFILE"}</span></button>
+            <button className="topbar-profile-edit" type="button" aria-label="Edit profile" title="Edit profile" onClick={() => { setProfileDraft(profile); setEditingProfile(true); }}><Icon name="pencil" size={19}/></button>
           </div>
         </header>
 
