@@ -2444,6 +2444,9 @@ html,body,#root{
   .topbar.profile-topbar .topbar-profile-main{
     transform:translate(-10px,-52px);
   }
+  .topbar.profile-topbar .topbar-profile-main p{
+    transform:translateX(8px);
+  }
 }
 
 /* Shift the circular profile photo slightly right */
