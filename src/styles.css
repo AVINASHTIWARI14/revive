@@ -2455,3 +2455,31 @@ html,body,#root{
     margin-left:-100px;
   }
 }
+
+
+/* Compact top-right profile edit icon */
+.topbar.profile-topbar{
+  position:relative;
+}
+.topbar.profile-topbar .topbar-profile-edit{
+  position:absolute!important;
+  top:16px;
+  right:4%;
+  z-index:5;
+  width:40px;
+  min-width:40px!important;
+  height:40px;
+  min-height:40px!important;
+  padding:0!important;
+  border:1px solid rgba(239,246,225,.5)!important;
+  border-radius:50%!important;
+  background:rgba(245,249,237,.12)!important;
+  color:#fff!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  cursor:pointer;
+}
+.topbar.profile-topbar .topbar-profile-edit:hover{
+  background:rgba(245,249,237,.24)!important;
+}
