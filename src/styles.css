@@ -2422,3 +2422,10 @@ html body .landing-hero .landing-content h1 em{font-family:"Lobster",cursive!imp
 
 @media(min-width:901px){.topbar.profile-topbar .topbar-profile-edit.cta{animation:none!important;}}
 @media(max-width:900px){.topbar.profile-topbar .topbar-profile-edit.cta{animation:none!important;}}
+
+
+/* Prevent unwanted horizontal page scrolling */
+html,body,#root{
+  max-width:100%;
+  overflow-x:clip;
+}
