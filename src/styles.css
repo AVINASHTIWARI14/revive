@@ -2449,6 +2449,6 @@ html,body,#root{
 /* Shift the circular profile photo left to match the profile text */
 @media(min-width:901px){
   .topbar.profile-topbar .topbar-profile .profile-avatar-wrap{
-    margin-left:-92px;
+    margin-left:-112px;
   }
 }
