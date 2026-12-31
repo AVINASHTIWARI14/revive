@@ -758,7 +758,7 @@
   height:auto;
   object-fit:contain;
   pointer-events:none;
-  opacity:.94;
+  opacity:1;
   filter:none;
   image-rendering:auto;
   will-change:transform;
@@ -767,27 +767,29 @@
   width:clamp(145px,19vw,250px);
   top:7%;
   right:7%;
-  animation:landing-cloud-drift-a 6.5s ease-in-out infinite alternate;
+  animation:landing-cloud-drift-a 4.8s ease-in-out infinite alternate;
 }
 .landing-image-panel .landing-cloud-small{
   width:clamp(105px,13vw,170px);
   top:3%;
   right:34%;
-  animation:landing-cloud-drift-b 6.5s ease-in-out infinite alternate;
+  animation:landing-cloud-drift-b 5.4s ease-in-out infinite alternate;
 }
 .landing-image-panel .landing-cloud-third{
   width:clamp(82px,10vw,130px);
   top:16%;
   left:43%;
-  animation:landing-cloud-drift-a 7s ease-in-out infinite alternate;
+  animation:landing-cloud-drift-a 5.1s ease-in-out -1.7s infinite alternate;
 }
 @keyframes landing-cloud-drift-a{
-  from{transform:translate3d(0,-13px,0) scale(.985)}
-  to{transform:translate3d(0,13px,0) scale(1.045)}
+  0%{transform:translate3d(-22px,-22px,0) scale(.96)}
+  50%{transform:translate3d(8px,5px,0) scale(1.025)}
+  100%{transform:translate3d(27px,25px,0) scale(1.08)}
 }
 @keyframes landing-cloud-drift-b{
-  from{transform:translate3d(0,13px,0) scale(1.045)}
-  to{transform:translate3d(0,-13px,0) scale(.985)}
+  0%{transform:translate3d(23px,23px,0) scale(1.07)}
+  50%{transform:translate3d(-7px,-4px,0) scale(1.02)}
+  100%{transform:translate3d(-25px,-24px,0) scale(.96)}
 }
 
 .landing-image-panel .landing-leaf{
@@ -795,14 +797,15 @@
   z-index:2;
   left:-5%;
   top:4%;
-  width:13px;
-  height:7px;
+  width:16px;
+  height:9px;
   border-radius:100% 0 100% 0;
-  background:linear-gradient(135deg,#c9dca0 0%,#7eaa69 55%,#416f4c 100%);
+  background:linear-gradient(135deg,#e0edb6 0%,#91bd73 52%,#416f4c 100%);
   opacity:0;
   pointer-events:none;
   transform-origin:center;
   will-change:transform,opacity;
+  filter:drop-shadow(0 1px 2px rgba(22,65,35,.28));
 }
 .landing-image-panel .landing-leaf::after{
   content:"";
@@ -811,45 +814,49 @@
   top:48%;
   width:78%;
   height:1px;
-  background:rgba(238,244,205,.72);
+  background:rgba(248,251,220,.9);
   transform:rotate(-12deg);
   transform-origin:left center;
 }
-.landing-image-panel .leaf-one{animation:landing-leaf-path-one 12s linear 0s infinite}
-.landing-image-panel .leaf-two{top:13%;width:10px;height:6px;animation:landing-leaf-path-two 14s linear 2.5s infinite}
-.landing-image-panel .leaf-three{top:22%;width:15px;height:8px;animation:landing-leaf-path-three 13s linear 5.5s infinite}
-.landing-image-panel .leaf-four{top:7%;width:8px;height:5px;animation:landing-leaf-path-four 15s linear 8s infinite}
+.landing-image-panel .leaf-one{animation:landing-leaf-path-one 9.5s linear 0s infinite}
+.landing-image-panel .leaf-two{top:13%;width:13px;height:8px;animation:landing-leaf-path-two 11s linear 1.2s infinite}
+.landing-image-panel .leaf-three{top:22%;width:18px;height:10px;animation:landing-leaf-path-three 10s linear 2.8s infinite}
+.landing-image-panel .leaf-four{top:7%;width:11px;height:7px;animation:landing-leaf-path-four 11.5s linear 4.1s infinite}
+.landing-image-panel .leaf-five{top:17%;width:14px;height:8px;animation:landing-leaf-path-three 10.5s linear 5.2s infinite}
+.landing-image-panel .leaf-six{top:29%;width:10px;height:6px;animation:landing-leaf-path-one 12s linear 6.3s infinite}
+.landing-image-panel .leaf-seven{top:10%;width:17px;height:9px;animation:landing-leaf-path-two 10.8s linear 7.4s infinite}
+.landing-image-panel .leaf-eight{top:25%;width:12px;height:7px;animation:landing-leaf-path-four 11.2s linear 8.5s infinite}
 @keyframes landing-leaf-path-one{
   0%{opacity:0;transform:translate(0,0) rotate(-25deg)}
-  8%{opacity:.72}
-  30%{transform:translate(24vw,24vh) rotate(95deg)}
-  62%{transform:translate(53vw,48vh) rotate(210deg)}
-  88%{opacity:.65;transform:translate(78vw,68vh) rotate(320deg)}
-  100%{opacity:0;transform:translate(91vw,78vh) rotate(390deg)}
+  6%{opacity:.95}
+  28%{transform:translate(24vw,24vh) rotate(115deg)}
+  58%{transform:translate(53vw,48vh) rotate(245deg)}
+  88%{opacity:.88;transform:translate(78vw,68vh) rotate(365deg)}
+  100%{opacity:0;transform:translate(91vw,78vh) rotate(430deg)}
 }
 @keyframes landing-leaf-path-two{
   0%{opacity:0;transform:translate(0,0) rotate(15deg)}
-  8%{opacity:.68}
-  28%{transform:translate(16vw,19vh) rotate(100deg)}
-  58%{transform:translate(39vw,51vh) rotate(205deg)}
-  88%{opacity:.62;transform:translate(54vw,76vh) rotate(300deg)}
-  100%{opacity:0;transform:translate(61vw,91vh) rotate(370deg)}
+  6%{opacity:.9}
+  28%{transform:translate(16vw,19vh) rotate(125deg)}
+  58%{transform:translate(39vw,51vh) rotate(255deg)}
+  88%{opacity:.82;transform:translate(54vw,76vh) rotate(370deg)}
+  100%{opacity:0;transform:translate(61vw,91vh) rotate(440deg)}
 }
 @keyframes landing-leaf-path-three{
   0%{opacity:0;transform:translate(0,0) rotate(-40deg)}
-  8%{opacity:.72}
-  32%{transform:translate(31vw,16vh) rotate(80deg)}
-  60%{transform:translate(66vw,39vh) rotate(195deg)}
-  88%{opacity:.6;transform:translate(91vw,56vh) rotate(300deg)}
-  100%{opacity:0;transform:translate(106vw,65vh) rotate(380deg)}
+  6%{opacity:.95}
+  30%{transform:translate(31vw,16vh) rotate(110deg)}
+  60%{transform:translate(66vw,39vh) rotate(245deg)}
+  88%{opacity:.85;transform:translate(91vw,56vh) rotate(370deg)}
+  100%{opacity:0;transform:translate(106vw,65vh) rotate(450deg)}
 }
 @keyframes landing-leaf-path-four{
   0%{opacity:0;transform:translate(0,0) rotate(25deg)}
-  8%{opacity:.68}
-  30%{transform:translate(10vw,27vh) rotate(110deg)}
-  62%{transform:translate(29vw,57vh) rotate(220deg)}
-  88%{opacity:.6;transform:translate(45vw,78vh) rotate(320deg)}
-  100%{opacity:0;transform:translate(52vw,94vh) rotate(400deg)}
+  6%{opacity:.9}
+  30%{transform:translate(10vw,27vh) rotate(130deg)}
+  62%{transform:translate(29vw,57vh) rotate(260deg)}
+  88%{opacity:.82;transform:translate(45vw,78vh) rotate(380deg)}
+  100%{opacity:0;transform:translate(52vw,94vh) rotate(450deg)}
 }
 @media(prefers-reduced-motion:reduce){
   .landing-image-panel .landing-cloud,.landing-image-panel .landing-leaf,.landing-image-panel .landing-sun-glow{animation:none}
