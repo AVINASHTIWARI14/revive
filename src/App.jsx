@@ -648,9 +648,6 @@ function App({ user: externalUser }) {
               <img className="landing-cloud landing-cloud-large" src="/images/cloud.png" alt="" />
               <img className="landing-cloud landing-cloud-small" src="/images/cloud.png" alt="" />
               <img className="landing-cloud landing-cloud-third" src="/images/cloud.png" alt="" />
-              <span className="landing-wind wind-one" />
-              <span className="landing-wind wind-two" />
-              <span className="landing-wind wind-three" />
               <span className="landing-leaf leaf-one" />
               <span className="landing-leaf leaf-two" />
               <span className="landing-leaf leaf-three" />
